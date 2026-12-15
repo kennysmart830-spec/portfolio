@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- EDIT: your name and a short description (shown in search results and link previews) -->
+  <title>Your Name — Software Developer</title>
+  <meta name="description" content="Portfolio of Your Name, a software developer who builds fast, accessible web apps." />
+  <meta name="theme-color" content="#0a0c10" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230a0c10'/><text x='50' y='66' font-size='52' text-anchor='middle' fill='%2338e0b0' font-family='monospace' font-weight='700'>YN</text></svg>" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ================= NAV ================= -->
+  <header class="nav" id="top">
+    <div class="container nav__inner">
+      <a href="#top" class="nav__logo" aria-label="Home"><span class="accent">&lt;</span>YN<span class="accent">/&gt;</span></a>
+
+      <button class="nav__toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav>
+        <ul class="nav__links" id="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#contact" class="btn btn--small">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="home">
+      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="hero__grid" aria-hidden="true"></div>
+
+      <div class="container hero__content">
+        <p class="mono hero__hello">Hi, my name is</p>
+        <!-- EDIT: your name -->
+        <h1 class="hero__name">Your Name.</h1>
+        <h2 class="hero__role">I build <span class="typed" data-words="web apps.,clean APIs.,fast interfaces.,things people use."></span><span class="caret" aria-hidden="true"></span></h2>
+        <!-- EDIT: one or two sentences about what you do -->
+        <p class="hero__lead">
+          I'm a software developer focused on building fast, accessible and
+          well-crafted products for the web — from the database to the pixels.
+        </p>
+        <div class="hero__cta">
+          <a href="#projects" class="btn">View my work</a>
+          <a href="#contact" class="btn btn--ghost">Get in touch</a>
+        </div>
+
+        <!-- EDIT: replace # with your profile links -->
+        <ul class="socials" aria-label="Social links">
+          <li><a href="#" aria-label="GitHub" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+          </a></li>
+          <li><a href="#" aria-label="LinkedIn" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+          </a></li>
+          <li><a href="#" aria-label="X / Twitter" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z"/></svg>
+          </a></li>
+        </ul>
+      </div>
+
+      <a href="#about" class="hero__scroll" aria-label="Scroll to About"><span></span></a>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section class="section" id="about">
+      <div class="container">
+        <h2 class="section__title reveal"><span class="mono accent">01.</span> About me</h2>
+
+        <div class="about reveal">
+          <div class="about__text">
+            <!-- EDIT: your story -->
+            <p>
+              Hello! I'm <strong>Your Name</strong>, a developer based in <strong>Your City</strong>.
+              I got into programming when I tried to automate a boring task and realised
+              I could build almost anything with code. Since then I've been hooked on
+              turning ideas into real, useful software.
+            </p>
+            <p>
+              Today I work mostly on full-stack web applications — designing APIs,
+              building responsive interfaces and making sure everything is fast,
+              accessible and easy to maintain.
+            </p>
+            <p>When I'm not coding you'll find me reading, hiking or tinkering with side projects.</p>
+
+            <ul class="about__facts">
+              <li><span class="mono accent">▹</span> 3+ years building for the web</li>
+              <li><span class="mono accent">▹</span> 15+ projects shipped</li>
+              <li><span class="mono accent">▹</span> Open to new opportunities</li>
+            </ul>
+          </div>
+
+          <div class="about__photo">
+            <!-- EDIT: replace the placeholder with <img src="images/me.jpg" alt="Your Name"> -->
+            <div class="photo-frame">
+              <div class="photo-placeholder" role="img" aria-label="Photo of Your Name">YN</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROJECTS ================= -->
+    <section class="section" id="projects">
+      <div class="container">
+        <h2 class="section__title reveal"><span class="mono accent">02.</span> Things I've built</h2>
+
+        <!-- Filter buttons: they match the data-tags on each project card -->
+        <div class="filters reveal" role="group" aria-label="Filter projects">
+          <button class="filter is-active" data-filter="all">All</button>
+          <button class="filter" data-filter="frontend">Frontend</button>
+          <button class="filter" data-filter="backend">Backend</button>
+          <button class="filter" data-filter="fullstack">Full-stack</button>
+        </div>
+
+        <div class="projects">
+          <!-- EDIT: one <article> per project. Set data-tags to match the filters above. -->
+          <article class="project reveal" data-tags="fullstack">
+            <div class="project__thumb" style="--hue: 165">
+              <span class="mono">taskflow.app</span>
+            </div>
+            <div class="project__body">
+              <p class="mono project__label">Featured project</p>
+              <h3>TaskFlow</h3>
+              <p>A real-time project management board with drag-and-drop tasks, team workspaces and live collaboration.</p>
+              <ul class="tags"><li>React</li><li>Node.js</li><li>PostgreSQL</li><li>WebSockets</li></ul>
+              <div class="project__links">
+                <a href="#" target="_blank" rel="noopener">Code ↗</a>
+                <a href="#" target="_blank" rel="noopener">Live demo ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project reveal" data-tags="frontend">
+            <div class="project__thumb" style="--hue: 260">
+              <span class="mono">weather-now</span>
+            </div>
+            <div class="project__body">
+              <p class="mono project__label">Web app</p>
+              <h3>Weather Now</h3>
+              <p>A fast, installable weather app with location search, hourly forecasts and offline support.</p>
+              <ul class="tags"><li>TypeScript</li><li>Vite</li><li>PWA</li></ul>
+              <div class="project__links">
+                <a href="#" target="_blank" rel="noopener">Code ↗</a>
+                <a href="#" target="_blank" rel="noopener">Live demo ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project reveal" data-tags="backend">
+            <div class="project__thumb" style="--hue: 20">
+              <span class="mono">api/v1/shorten</span>
+            </div>
+            <div class="project__body">
+              <p class="mono project__label">API</p>
+              <h3>Snip — URL Shortener</h3>
+              <p>A REST API for short links with click analytics, rate limiting and an admin dashboard.</p>
+              <ul class="tags"><li>Python</li><li>FastAPI</li><li>Redis</li><li>Docker</li></ul>
+              <div class="project__links">
+                <a href="#" target="_blank" rel="noopener">Code ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project reveal" data-tags="fullstack">
+            <div class="project__thumb" style="--hue: 320">
+              <span class="mono">shop/checkout</span>
+            </div>
+            <div class="project__body">
+              <p class="mono project__label">E-commerce</p>
+              <h3>Storefront</h3>
+              <p>A small online shop with product search, cart, secure checkout and an order management panel.</p>
+              <ul class="tags"><li>Next.js</li><li>Stripe</li><li>Prisma</li></ul>
+              <div class="project__links">
+                <a href="#" target="_blank" rel="noopener">Code ↗</a>
+                <a href="#" target="_blank" rel="noopener">Live demo ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project reveal" data-tags="frontend">
+            <div class="project__thumb" style="--hue: 200">
+              <span class="mono">ui-kit</span>
+            </div>
+            <div class="project__body">
+              <p class="mono project__label">Open source</p>
+              <h3>Pixel UI Kit</h3>
+              <p>An accessible component library with dark mode, keyboard navigation and full documentation.</p>
+              <ul class="tags"><li>React</li><li>Storybook</li><li>CSS</li></ul>
+              <div class="project__links">
+                <a href="#" target="_blank" rel="noopener">Code ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project reveal" data-tags="backend">
+            <div class="project__thumb" style="--hue: 45">
+              <span class="mono">$ cron-bot run</span>
+            </div>
+            <div class="project__body">
+              <p class="mono project__label">Automation</p>
+              <h3>Cron Bot</h3>
+              <p>A scheduler that runs scripts, monitors failures and sends alerts to chat channels.</p>
+              <ul class="tags"><li>Go</li><li>SQLite</li><li>CLI</li></ul>
+              <div class="project__links">
+                <a href="#" target="_blank" rel="noopener">Code ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SKILLS ================= -->
+    <section class="section" id="skills">
+      <div class="container">
+        <h2 class="section__title reveal"><span class="mono accent">03.</span> Skills</h2>
+
+        <!-- EDIT: your skills -->
+        <div class="skills">
+          <div class="skill-card reveal">
+            <h3><span class="skill-card__icon" aria-hidden="true">◧</span> Frontend</h3>
+            <ul class="tags"><li>HTML</li><li>CSS / Sass</li><li>JavaScript</li><li>TypeScript</li><li>React</li><li>Next.js</li><li>Tailwind</li></ul>
+          </div>
+          <div class="skill-card reveal">
+            <h3><span class="skill-card__icon" aria-hidden="true">⚙</span> Backend</h3>
+            <ul class="tags"><li>Node.js</li><li>Express</li><li>Python</li><li>FastAPI</li><li>REST</li><li>GraphQL</li></ul>
+          </div>
+          <div class="skill-card reveal">
+            <h3><span class="skill-card__icon" aria-hidden="true">▤</span> Data</h3>
+            <ul class="tags"><li>PostgreSQL</li><li>MongoDB</li><li>Redis</li><li>Prisma</li><li>SQL</li></ul>
+          </div>
+          <div class="skill-card reveal">
+            <h3><span class="skill-card__icon" aria-hidden="true">☁</span> Tools &amp; DevOps</h3>
+            <ul class="tags"><li>Git</li><li>Docker</li><li>CI/CD</li><li>Linux</li><li>Vercel</li><li>AWS</li><li>Testing</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= EXPERIENCE ================= -->
+    <section class="section" id="experience">
+      <div class="container">
+        <h2 class="section__title reveal"><span class="mono accent">04.</span> Experience &amp; education</h2>
+
+        <!-- EDIT: your jobs and education, newest first -->
+        <ol class="timeline">
+          <li class="timeline__item reveal">
+            <p class="mono timeline__date">2024 — Present</p>
+            <h3>Software Developer <span class="accent">@ Company Name</span></h3>
+            <ul>
+              <li>Built and maintained customer-facing features used by thousands of users each day.</li>
+              <li>Cut page load times by 40% by reworking data fetching and caching.</li>
+              <li>Mentored new developers and led code reviews.</li>
+            </ul>
+          </li>
+          <li class="timeline__item reveal">
+            <p class="mono timeline__date">2022 — 2024</p>
+            <h3>Junior Web Developer <span class="accent">@ Agency Name</span></h3>
+            <ul>
+              <li>Delivered 10+ client websites and web apps from design to launch.</li>
+              <li>Introduced automated testing and deployment pipelines.</li>
+            </ul>
+          </li>
+          <li class="timeline__item reveal">
+            <p class="mono timeline__date">2018 — 2022</p>
+            <h3>B.Sc. Computer Science <span class="accent">@ University Name</span></h3>
+            <ul>
+              <li>Focus on software engineering, databases and web technologies.</li>
+              <li>Final-year project: a real-time collaborative code editor.</li>
+            </ul>
+          </li>
+        </ol>
+
+        <div class="center reveal">
+          <!-- EDIT: put your CV in the folder as resume.pdf, or change the link -->
+          <a href="resume.pdf" class="btn btn--ghost" download>Download résumé</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section class="section section--contact" id="contact">
+      <div class="container contact">
+        <h2 class="section__title section__title--center reveal"><span class="mono accent">05.</span> Get in touch</h2>
+        <p class="contact__lead reveal">
+          I'm currently open to new opportunities. Whether you have a question, a project
+          idea or just want to say hi, my inbox is always open.
+        </p>
+
+        <!--
+          EDIT: set data-email to your address. The form opens the visitor's email app
+          with the message filled in. To receive messages without an email app, sign up
+          at a form service (e.g. Formspree) and set the form's action to its URL.
+        -->
+        <form class="contact__form reveal" id="contact-form" data-email="you@example.com" novalidate>
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required />
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required />
+          </div>
+          <div class="field field--full">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" required></textarea>
+          </div>
+          <div class="field--full contact__actions">
+            <button type="submit" class="btn">Send message</button>
+            <p class="form-status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>Designed &amp; built by <span class="accent">Your Name</span> · © <span id="year"></span></p>
+      <a href="#top" class="mono">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
