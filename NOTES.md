@@ -34,11 +34,14 @@ Newest session at the top. Update this file at the end of every task or when tol
 - **Not tested:** the contact form only opens the visitor's own email app (mailto), so nothing was sent.
 - **Not tested:** smooth scroll (Lenis from unpkg.com) couldn't load in the cloud sandbox because that host is blocked. The page works without it. Untested in a real browser this session.
 
+### 2026-12-21 update
+- Added `.vercelignore` so NOTES.md stays in GitHub but is no longer published on the live site (it was readable at `/NOTES.md`).
+
 ### Run / test
 - No build step: it's a static site.
 - **Preview locally:** `python3 -m http.server 8000` in the repo root, then open http://localhost:8000. The GitHub repo fetch needs network.
 - **Quick check:** headless Chromium via Playwright. Load `index.html` and confirm there are no `pageerror` events.
-- **Deploy:** push to `main`. Vercel rebuilds production in about a minute. Other branches get preview URLs only.
+- **Deploy:** push to `main`. Files listed in `.vercelignore` are not published. Vercel rebuilds production in about a minute. Other branches get preview URLs only.
 
 ### Working rules
 - Work on a branch.
