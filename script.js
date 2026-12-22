@@ -109,7 +109,7 @@
     const b = p.brand || {};
     return [b.accent, b.gold, b.clay, b.amber, b.pink, b.success, b.sage, b.forest, b.bg].filter((c) => c && c.startsWith("#")).slice(0, 5);
   };
-  const brandBar = (p) => { const c = brandColours(p); return c.length ? `<div class="brand-bar" style="background:linear-gradient(90deg,${c.map(esc).join(",")})"></div>` : ""; };
+  const brandBar = (p) => `<div class="brand-bar" style="background:${esc(accent(p))}"></div>`; // one thin line in the project's own colour
   const brandMark = (p, big) => p.brand && p.brand.logo
     ? `<img class="brand-logo" src="${esc(p.brand.logo)}" alt="" style="--bl-bg:${esc(p.brand.bg || "#fff")}" width="${big ? 52 : 28}" height="${big ? 52 : 28}" loading="lazy" />`
     : "";
@@ -176,21 +176,21 @@
       <svg viewBox="0 0 400 400">
         <ellipse class="shadow" cx="200" cy="350" rx="110" ry="14" fill="var(--shadow)" opacity=".5"/>
         <g class="part p-frame"><rect x="120" y="52" width="160" height="290" rx="28" fill="var(--card-2)" stroke="var(--text)" stroke-width="3"/></g>
-        <g class="part p-board"><rect x="138" y="96" width="124" height="150" rx="8" fill="#1f6f55" stroke="#111" stroke-width="2"/>
-          <path d="M150 120h40M150 136h70M150 152h30M210 152h40M150 220h90M150 204h52" stroke="#2ee59d" stroke-width="2" opacity=".7"/></g>
-        <g class="part p-chip1"><rect x="160" y="166" width="34" height="28" rx="5" fill="var(--b-yellow)" stroke="#111" stroke-width="2"/><circle cx="170" cy="176" r="3" fill="#111"/><circle cx="184" cy="176" r="3" fill="#111"/></g>
-        <g class="part p-chip2"><rect x="206" y="170" width="40" height="22" rx="5" fill="var(--b-blue)" stroke="#111" stroke-width="2"/><circle cx="217" cy="181" r="3" fill="#111"/><circle cx="235" cy="181" r="3" fill="#111"/></g>
-        <g class="part p-chip3"><rect x="176" y="108" width="48" height="20" rx="5" fill="var(--b-pink)" stroke="#111" stroke-width="2"/><circle cx="190" cy="118" r="3" fill="#111"/><circle cx="210" cy="118" r="3" fill="#111"/></g>
-        <g class="part p-batt"><rect x="146" y="254" width="108" height="62" rx="8" fill="var(--b-green)" stroke="#111" stroke-width="2"/><rect x="186" y="246" width="28" height="9" rx="3" fill="#111"/><path d="M196 270l-8 16h12l-6 16" stroke="#111" stroke-width="3" fill="none"/></g>
+        <g class="part p-board"><rect x="138" y="96" width="124" height="150" rx="8" fill="#26262b" stroke="#111" stroke-width="2"/>
+          <path d="M150 120h40M150 136h70M150 152h30M210 152h40M150 220h90M150 204h52" stroke="#55555e" stroke-width="2"/></g>
+        <g class="part p-chip1"><rect x="160" y="166" width="34" height="28" rx="5" fill="#4a4a52" stroke="#111" stroke-width="2"/><circle cx="170" cy="176" r="3" fill="#111"/><circle cx="184" cy="176" r="3" fill="#111"/></g>
+        <g class="part p-chip2"><rect x="206" y="170" width="40" height="22" rx="5" fill="#3a3a41" stroke="#111" stroke-width="2"/><circle cx="217" cy="181" r="3" fill="#111"/><circle cx="235" cy="181" r="3" fill="#111"/></g>
+        <g class="part p-chip3"><rect x="176" y="108" width="48" height="20" rx="5" fill="#5a5a63" stroke="#111" stroke-width="2"/><circle cx="190" cy="118" r="3" fill="#111"/><circle cx="210" cy="118" r="3" fill="#111"/></g>
+        <g class="part p-batt"><rect x="146" y="254" width="108" height="62" rx="8" fill="#33333a" stroke="#111" stroke-width="2"/><rect x="186" y="246" width="28" height="9" rx="3" fill="#111"/><path d="M196 270l-8 16h12l-6 16" stroke="var(--safelight)" stroke-width="3" fill="none"/></g>
         <g class="part p-screen"><rect x="128" y="60" width="144" height="274" rx="22" fill="#0b0b0d" stroke="#111" stroke-width="2"/>
           <g class="part p-ui">
             <rect x="142" y="80" width="70" height="10" rx="3" fill="var(--safelight)"/>
             <rect x="142" y="100" width="116" height="60" rx="8" fill="#26262b"/>
-            <rect x="142" y="168" width="54" height="54" rx="8" fill="var(--b-yellow)"/>
-            <rect x="204" y="168" width="54" height="54" rx="8" fill="var(--b-blue)"/>
+            <rect x="142" y="168" width="54" height="54" rx="8" fill="#3a3a41"/>
+            <rect x="204" y="168" width="54" height="54" rx="8" fill="#2e2e34"/>
             <rect x="142" y="230" width="116" height="12" rx="4" fill="#3a3a40"/>
             <rect x="142" y="250" width="80" height="12" rx="4" fill="#3a3a40"/>
-            <rect x="142" y="290" width="116" height="26" rx="8" fill="var(--b-green)"/>
+            <rect x="142" y="290" width="116" height="26" rx="8" fill="#e8e6e1"/>
           </g></g>
         <g class="part p-bolt1"><circle cx="140" cy="72" r="6" fill="var(--text)"/></g>
         <g class="part p-bolt2"><circle cx="260" cy="322" r="6" fill="var(--text)"/></g>
@@ -199,14 +199,13 @@
   }
 
   /* ---------- experience / education rows ---------- */
-  const markColours = ["var(--b-red)", "var(--b-yellow)", "var(--b-blue)", "var(--b-green)", "var(--b-pink)"];
   $$("[data-rows]").forEach((box) => {
     const items = SITE[box.dataset.rows] || [];
     box.innerHTML = items.map((it, i) => {
       const title = it.role || it.title;
       const sub = [it.org, it.type || it.place].filter(Boolean).join(" · ");
       const more = (it.summary || "") + (it.bullets && it.bullets.length ? "<ul>" + it.bullets.map((b) => `<li>${esc(b)}</li>`).join("") + "</ul>" : "");
-      const head = `<span class="mark" style="--m:${markColours[i % markColours.length]}">${esc(it.mark)}</span>
+      const head = `<span class="mark">${esc(it.mark)}</span>
         <span><span class="row__title">${esc(title)}</span><br><span class="row__sub">${esc(sub)}</span></span>
         <span class="row__dates">${esc(it.dates)}${more ? '<i class="plus" aria-hidden="true"></i>' : ""}</span>`;
       if (!more) return `<div class="row"><div class="row__head">${head}</div></div>`;
@@ -220,7 +219,7 @@
     awards.innerHTML = (SITE.achievements || []).map((a, i) => {
       const cap = a.capstone && PROJECTS.find((p) => p.slug === a.capstone);
       return `<article class="award">
-        <div class="award__top"><span class="mark" style="--m:${markColours[(i + 1) % 5]}">${esc(a.mark)}</span>
+        <div class="award__top"><span class="mark">${esc(a.mark)}</span>
           <div><h3>${esc(a.title)}</h3><p>${esc([a.org, a.date].filter(Boolean).join(" · "))}</p></div></div>
         <p>${esc(a.summary)}</p>
         ${cap ? `<p class="award__capstone">Capstone project: <a href="${projectUrl(cap)}">${esc(cap.name)}</a></p>` : ""}
@@ -318,7 +317,7 @@
         .map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("");
       const post = WRITING.find((w) => w.project === p.slug);
       c("links").innerHTML = [
-        p.repo && !isPrivateRepo(p) ? `<a class="btn btn--ghost btn--sm" href="${esc(p.repo)}" target="_blank" rel="noopener">${icon("github")}GitHub repo</a>` : "",
+        p.repo ? `<a class="btn btn--ghost btn--sm" href="${esc(p.repo)}" target="_blank" rel="noopener">${icon("github")}GitHub repo</a>` : "",
         p.repo && isPrivateRepo(p) ? `<span class="chip private-note">${icon("lock").replace("<svg", '<svg style="width:12px;height:12px"')}Private repository</span>` : "",
         post ? `<a class="link" href="${postUrl(post)}">${icon("read").replace("<svg", '<svg style="width:15px;height:15px"')}Read the story</a>` : "",
       ].join("");
@@ -454,29 +453,29 @@
         <svg class="stack__svg" viewBox="0 0 80 96" role="img" aria-label="Stack, the site's mascot">
           <ellipse cx="40" cy="92" rx="22" ry="3" fill="#000" opacity=".18"/>
           <!-- data block (feet) -->
-          <g class="s-data"><rect x="20" y="66" width="40" height="22" rx="7" fill="var(--b-green)" stroke="#111" stroke-width="2.4"/>
-            <ellipse cx="40" cy="73" rx="9" ry="2.6" fill="none" stroke="#111" stroke-width="1.6" opacity=".55"/><path d="M31 73v6q9 4 18 0v-6" fill="none" stroke="#111" stroke-width="1.6" opacity=".55"/></g>
+          <g class="s-data"><rect x="20" y="66" width="40" height="22" rx="7" fill="#24242a" stroke="#0c0c0e" stroke-width="2.4"/>
+            <ellipse cx="40" cy="73" rx="9" ry="2.6" fill="none" stroke="#d8d6d0" stroke-width="1.6" opacity=".6"/><path d="M31 73v6q9 4 18 0v-6" fill="none" stroke="#d8d6d0" stroke-width="1.6" opacity=".6"/></g>
           <!-- back end block (body + arms) -->
-          <g class="s-body"><rect x="17" y="44" width="46" height="24" rx="7" fill="var(--b-yellow)" stroke="#111" stroke-width="2.4"/>
-            <path d="M28 52l-4 4 4 4M52 52l4 4-4 4" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
-          <rect class="s-arm s-arm-l" x="8" y="48" width="11" height="7" rx="3.5" fill="var(--b-yellow)" stroke="#111" stroke-width="2"/>
-          <rect class="s-arm s-arm-r" x="61" y="48" width="11" height="7" rx="3.5" fill="var(--b-yellow)" stroke="#111" stroke-width="2"/>
+          <g class="s-body"><rect x="17" y="44" width="46" height="24" rx="7" fill="#303037" stroke="#0c0c0e" stroke-width="2.4"/>
+            <path d="M28 52l-4 4 4 4M52 52l4 4-4 4" fill="none" stroke="#d8d6d0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+          <rect class="s-arm s-arm-l" x="8" y="48" width="11" height="7" rx="3.5" fill="#303037" stroke="#0c0c0e" stroke-width="2"/>
+          <rect class="s-arm s-arm-r" x="61" y="48" width="11" height="7" rx="3.5" fill="#303037" stroke="#0c0c0e" stroke-width="2"/>
           <!-- front end block (head) with dot eyes and headset mic -->
-          <g class="s-head"><rect x="14" y="12" width="52" height="34" rx="9" fill="var(--b-blue)" stroke="#111" stroke-width="2.4"/>
-            <rect x="20" y="17" width="40" height="5" rx="2.5" fill="#111" opacity=".16"/>
-            <circle class="s-eye" cx="32" cy="31" r="3.2" fill="#111"/><circle class="s-eye" cx="48" cy="31" r="3.2" fill="#111"/>
-            <path d="M35 38q5 3 10 0" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round"/>
+          <g class="s-head"><rect x="14" y="12" width="52" height="34" rx="9" fill="#3c3c44" stroke="#0c0c0e" stroke-width="2.4"/>
+            <rect x="20" y="17" width="40" height="4" rx="2" fill="#fff" opacity=".12"/>
+            <circle class="s-eye" cx="32" cy="31" r="3.2" fill="#f4f1ea"/><circle class="s-eye" cx="48" cy="31" r="3.2" fill="#f4f1ea"/>
+            <path d="M35 38q5 3 10 0" fill="none" stroke="#f4f1ea" stroke-width="2" stroke-linecap="round"/>
             <path d="M14 24q-5 0-5 7v3" fill="none" stroke="#111" stroke-width="2.4"/><rect x="5" y="25" width="7" height="11" rx="3" fill="#111"/>
-            <path class="s-mic" d="M8 36q0 7 16 6" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round"/><circle class="s-mic" cx="25" cy="42" r="2.6" fill="var(--safelight)" stroke="#111" stroke-width="1.4"/></g>
+            <path class="s-mic" d="M8 36q0 7 16 6" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round"/><circle class="s-mic s-light" cx="25" cy="42" r="2.8" fill="var(--safelight)" stroke="#0c0c0e" stroke-width="1.2"/></g>
           <!-- props, one per action -->
-          <g class="p p-cables"><path d="M-14 60q10-14 22-8" fill="none" stroke="var(--safelight)" stroke-width="3" stroke-linecap="round"/><path d="M94 60q-10-14-22-8" fill="none" stroke="var(--b-pink)" stroke-width="3" stroke-linecap="round"/>
+          <g class="p p-cables"><path d="M-14 60q10-14 22-8" fill="none" stroke="var(--safelight)" stroke-width="3" stroke-linecap="round"/><path d="M94 60q-10-14-22-8" fill="none" stroke="#8a8a93" stroke-width="3" stroke-linecap="round"/>
             <rect class="plug-l" x="2" y="48" width="9" height="7" rx="2" fill="#111"/><rect class="plug-r" x="69" y="48" width="9" height="7" rx="2" fill="#111"/>
-            <path class="spark" d="M40 2l3 6 6-2-4 5 5 4-7-1-2 6-2-6-7 1 5-4-4-5 6 2z" fill="var(--b-yellow)" stroke="#111" stroke-width="1"/></g>
+            <path class="spark" d="M40 2l3 6 6-2-4 5 5 4-7-1-2 6-2-6-7 1 5-4-4-5 6 2z" fill="var(--safelight)" stroke="#0c0c0e" stroke-width="1"/></g>
           <g class="p p-bug"><g class="bug"><ellipse cx="86" cy="34" rx="4" ry="3" fill="#111"/><path d="M82 32l-3-2M82 36l-3 2M90 32l3-2M90 36l3 2" stroke="#111" stroke-width="1.2"/></g>
             <g class="glass"><circle cx="76" cy="28" r="7" fill="rgba(255,255,255,.35)" stroke="#111" stroke-width="2.2"/><path d="M71 33l-5 9" stroke="#111" stroke-width="3" stroke-linecap="round"/></g></g>
-          <g class="p p-blueprint"><g class="roll"><rect x="-26" y="44" width="34" height="22" rx="2" fill="#2f6fde" stroke="#111" stroke-width="1.8"/>
-            <path d="M-22 50h26M-22 55h18M-22 60h22M-12 46v18" stroke="#cfe0ff" stroke-width="1"/></g></g>
-          <g class="p p-block"><g class="brick"><rect x="30" y="1" width="20" height="11" rx="3" fill="var(--b-pink)" stroke="#111" stroke-width="2"/><circle cx="36" cy="1" r="2.2" fill="var(--b-pink)" stroke="#111" stroke-width="1.4"/><circle cx="44" cy="1" r="2.2" fill="var(--b-pink)" stroke="#111" stroke-width="1.4"/></g></g>
+          <g class="p p-blueprint"><g class="roll"><rect x="-26" y="44" width="34" height="22" rx="2" fill="#3c3c44" stroke="#0c0c0e" stroke-width="1.8"/>
+            <path d="M-22 50h26M-22 55h18M-22 60h22M-12 46v18" stroke="#d8d6d0" stroke-width="1" opacity=".7"/></g></g>
+          <g class="p p-block"><g class="brick"><rect x="30" y="1" width="20" height="11" rx="3" fill="#55555e" stroke="#0c0c0e" stroke-width="2"/><circle cx="36" cy="1" r="2.2" fill="#55555e" stroke="#0c0c0e" stroke-width="1.4"/><circle cx="44" cy="1" r="2.2" fill="#55555e" stroke="#0c0c0e" stroke-width="1.4"/></g></g>
           <g class="p p-mic"><path class="wave1" d="M2 30q-4 6 0 12" fill="none" stroke="var(--safelight)" stroke-width="2" stroke-linecap="round"/><path class="wave2" d="M-4 26q-6 10 0 20" fill="none" stroke="var(--safelight)" stroke-width="2" stroke-linecap="round"/></g>
         </svg>`;
       document.body.appendChild(m);

@@ -56,7 +56,7 @@ window.SITE = {
       status: "Pre-launch · capstone project", team: "Solo", year: "2026", mobileFirst: true,
       tools: ["Next.js", "TypeScript", "Postgres + maps", "Payments (test mode)", "AI assistant"],
       repo: "https://github.com/kennysmart830-spec/cashdey",
-      repoPublic: false, // private: the page says "Private repository" instead of linking to it
+      repoPublic: false, // private: linked, with a "Private repository" note beside it
       clip: "/assets/clips/pos-cash-app.mp4", poster: "/assets/clips/pos-cash-app.jpg",
       // screenshots made by demos/record.js from the demo screens
       shots: [
@@ -76,7 +76,7 @@ window.SITE = {
       status: "Pre-launch", team: "Solo", year: "2026", mobileFirst: true,
       tools: ["Next.js", "TypeScript", "Postgres", "AI advisor", "Telegram bot"],
       repo: "https://github.com/kennysmart830-spec/oc-creatives",
-      repoPublic: false, // private: the page says "Private repository" instead of linking to it
+      repoPublic: false, // private: linked, with a "Private repository" note beside it
       clip: "/assets/clips/gift-studio.mp4", poster: "/assets/clips/gift-studio.jpg",
       // screenshots made by demos/record.js from the demo screens
       shots: [
@@ -96,7 +96,7 @@ window.SITE = {
       status: "Pre-launch", team: "Solo", year: "2026", mobileFirst: true,
       tools: ["Next.js", "TypeScript", "Postgres", "AI", "Data analytics"],
       repo: "https://github.com/kennysmart830-spec/kinora",
-      repoPublic: false, // private: the page says "Private repository" instead of linking to it
+      repoPublic: false, // private: linked, with a "Private repository" note beside it
       clip: "/assets/clips/kinora.mp4", poster: "/assets/clips/kinora.jpg",
       // screenshots made by demos/record.js from the demo screens
       shots: [

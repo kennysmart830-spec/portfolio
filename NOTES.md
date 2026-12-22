@@ -73,6 +73,17 @@ Newest session at the top. Update this file at the end of every task or when tol
   - Aidra: paper #f6f4ef, ink #15171c, evergreen #1e5b4a, amber #8a5a00 for "needs you", Fraunces and Inter, logo.
 - Works cards: each shows the project's real logo (Maketide's name in Georgia), a strip of its brand colours and its brand accent. Project pages show the logo next to the name and the brand swatches.
 
+### Update: colour restraint and repo links (same pull request #3)
+- The site is one neutral base (ink/paper) with the safelight red/amber as its only accent. Removed:
+  - the multi-colour block tokens (`--b-*`), and the yellow second square in section labels
+  - the coloured stack-tag underlines, the coloured experience/award marks and the coloured How-I-work numbers
+  - the per-card colour tints
+  - the green "available" dot (now safelight) and the green thank-you badge
+- Project colours stay only inside each project's clip, screenshots and project page (swatches, demo frame). On cards they appear as one thin 2px line in the project's accent, plus its logo.
+- How-I-work assembly animation: graphite parts, with the safelight bolt and screen bar as the only colour.
+- Stack the mascot is graphite blocks with light eyes and details. The only colour is the red mic light, plus red cable and spark props.
+- Private repos are linked again: every project has a "GitHub repo" button. cashdey, kinora and oc-creatives also show a small "Private repository" note (`repoPublic: false`).
+
 ### Run / test
 - `npx vercel dev` runs the pages, rewrites and functions locally. Or use any static server with `/work.html?p=kinora`.
 - `node demos/record.js [slug]` remakes clips and screenshots (needs Playwright and ffmpeg).
