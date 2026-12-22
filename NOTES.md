@@ -85,7 +85,7 @@ Newest session at the top. Update this file at the end of every task or when tol
 - Private repos are linked again: every project has a "GitHub repo" button. cashdey, kinora and oc-creatives also show a small "Private repository" note (`repoPublic: false`).
 
 ### Update: header mark (same pull request #3)
-- The italic "K" looked too close to Kinora's logo. The mark is now a "KA" monogram (Keno Amratefa) in the sans-serif UI font (Geist 600) on the same neutral tile, with the small safelight-red dot. The favicon matches. Nothing else changed.
+- No logo mark: Keno says the portfolio doesn't need one. The header shows only the "Keno" wordmark (Geist 600). The favicon is a plain off-white sans-serif "K" on a neutral dark tile, with no red, so it doesn't read as Kinora's K. The earlier "K"-with-dot and "KA" marks are gone.
 
 ### Run / test
 - `npx vercel dev` runs the pages, rewrites and functions locally. Or use any static server with `/work.html?p=kinora`.
