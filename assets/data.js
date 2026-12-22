@@ -288,7 +288,4 @@ window.SITE = {
     { name: "GitHub", group: "tools" }, { name: "Vercel", group: "tools" }, { name: "Paystack", group: "tools" }, { name: "Resend", group: "tools" },
   ],
 
-  writing: [
-    // { title: "Post title", date: "2027-01-10", read: "5 min", url: "https://..." },
-  ],
 };

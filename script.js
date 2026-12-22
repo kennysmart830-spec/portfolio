@@ -293,20 +293,8 @@
       ghImg.src = `https://ghchart.rshah.org/ff5a3c/${encodeURIComponent(S.person.githubUser)}`;
     }
 
-    // Writing
-    const writing = $("[data-writing]");
-    if (writing) {
-      writing.innerHTML = S.writing.length
-        ? S.writing.map((w) => `<a class="post reveal" href="${esc(w.url)}" target="_blank" rel="noopener"><h3>${esc(w.title)}</h3><p>${esc(w.date)} · ${esc(w.read)} read</p></a>`).join("")
-        : `<div class="post post--soon reveal">
-             <p class="eyebrow">In the tray</p>
-             <h3>First notes are <em>developing.</em></h3>
-             <p>Short write-ups on building real products with AI, one phase at a time. Coming soon.</p>
-           </div>`;
-    }
-
     // Section colours for the safelight
-    const sectionLights = { experience: "#d4a85a", achievements: "#ff8a3d", education: "#7aa2ff", stack: "#ff5a3c", writing: "#f5efe6", contact: "#ff3b2f" };
+    const sectionLights = { experience: "#d4a85a", achievements: "#ff8a3d", education: "#7aa2ff", stack: "#ff5a3c", contact: "#ff3b2f" };
     Object.entries(sectionLights).forEach(([id, c]) => { const el = document.getElementById(id); if (el) { el.dataset.light = c; lightObserver.observe(el); } });
     const hero = $(".hero"); if (hero) { hero.dataset.light = "#ff3b2f"; lightObserver.observe(hero); }
   }

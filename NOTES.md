@@ -25,7 +25,7 @@ Newest session at the top. Update this file at the end of every task or when tol
 - Social icons from `person.socials` in data.js; empty ones are hidden (X, YouTube, Discord still empty).
 
 ### Waiting on the owner
-- X and YouTube handles, certificate file, Writing section choice, resume.pdf (CV in progress).
+- X and YouTube handles, certificate file, resume.pdf (CV in progress). Writing section removed (owner has no articles yet).
 - keno.vercel.app: rename the Vercel project or add the domain only after the owner says yes.
 - GitHub chart counts private work only if "Include private contributions on my profile" is on in GitHub settings.
 
