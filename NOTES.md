@@ -4,6 +4,35 @@ Newest session at the top. Update this file at the end of every task or when tol
 
 ---
 
+## 2026-12-22 (later) — branch `main-mwkcyn` (Claude Code, cloud) · v3.1, pull request #4
+
+v3 is live from `main` (2bccb41). The branch was restarted from that `main` for this round.
+
+### What was done
+- How I work:
+  - `[data-story]` in script.js is a looping 16 s stick-figure story in graphite + safelight: frustrated client → Keno arrives, they talk → Keno builds block by block → it works, handshake.
+  - Steps 01/02/03 get `.is-active` in sync.
+  - Pauses off screen; still frame for reduced motion. `renderStory(t)` in the console shows any moment.
+- Inquiry form:
+  - Budget: currency select (`[data-select]`, 9 currencies) + amount with live commas (`[data-amount]`), sent as `budget: "₦2,000,000"`.
+  - Timeline: calendar (`[data-datepick]`), dates after today in Africa/Lagos only, sends `timeline: "12 Jan 2027"` + `timelineDate: "2027-01-12"`.
+  - Server: `api/inquiry.js` rejects a bad budget format or a date that isn't after today, and rebuilds the date text from `timelineDate`.
+- All popovers are site-styled (`.pop`), fixed-positioned against their field, follow it on scroll, and flip upward when there's no room.
+- Telegram link in data.js. Stack only uses the bottom corners on phones.
+
+### Links
+- Pull request (not merged): https://github.com/kennysmart830-spec/portfolio/pull/4
+- Preview: https://portfolio-git-main-mwkcyn-kennysmart830-3057.vercel.app
+
+### Checked
+- Laptop and iPhone-size, light and dark: Works, all six project pages, certificate, Stack, How-I-work sync, Inquiry (currency, amount, date, sent data), Book a call. No script errors.
+
+### Still open
+- X, YouTube, Facebook links (later, per Keno). resume.pdf.
+
+### Next step
+- Duet cross-checks; fix anything found; merge only when Keno says so.
+
 ## 2026-12-22 — branch `main-mwkcyn` (Claude Code, cloud) · Portfolio v3, pull request #3
 
 ### What was done
