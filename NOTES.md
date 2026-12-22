@@ -4,6 +4,38 @@ Newest session at the top. Update this file at the end of every task or when tol
 
 ---
 
+## 2026-12-22 (afternoon) — branch `main-mwkcyn` (Claude Code, cloud) · v3.2, pull request #5
+
+v3.1 is live from `main` (ec380d9); the branch was restarted from it.
+
+### What was done
+- **Email me menu:** every "Email me" (hero, contact, project pages) and the email icon under Contact open a site-styled menu instead of a bare mailto:
+  - Gmail compose and Outlook compose, each in a new tab
+  - Your email app (mailto)
+  - Copy address, which shows "Copied ✓"
+
+  On phones the email app is listed first. Arrow keys and Escape work. Links are built from `person.email` in data.js.
+- **How I work, redrawn:** two soft-shaded characters in graphite and warm neutrals, with the safelight only for highlights:
+  - the owner, in jacket, shirt and tie, at a wooden shop counter with a monitor
+  - Keno, in a hoodie, at his desk with a laptop
+
+  Story: the owner points at the broken screen (a warning), Keno offers a 1-2-3 plan, then builds it on his laptop (PHASE 1/3 → 3/3 with a progress bar). The shop screen turns into a working chart, both smile, walk over and shake hands. Synced to steps 01/02/03; still frame for reduced motion; `renderStory(t)` shows any moment.
+
+### Links
+- Pull request (not merged): see the message to Duet / GitHub pull request #5
+- Preview: https://portfolio-git-main-mwkcyn-kennysmart830-3057.vercel.app
+
+### Checked
+- Laptop and iPhone-size, light and dark:
+  - Works page and all six project pages
+  - Certificate, Stack and the story sync
+  - Inquiry (currency, amount, date, sent data) and Book a call
+  - Email menu: all three triggers, link targets, copy to the clipboard
+- No script errors.
+
+### Next step
+- Duet cross-checks; merge only when Keno says so.
+
 ## 2026-12-22 (later) — branch `main-mwkcyn` (Claude Code, cloud) · v3.1, pull request #4
 
 v3 is live from `main` (2bccb41). The branch was restarted from that `main` for this round.
