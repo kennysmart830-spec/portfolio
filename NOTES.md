@@ -22,7 +22,7 @@ v3.1 is live from `main` (ec380d9); the branch was restarted from it.
   Story: the owner points at the broken screen (a warning), Keno offers a 1-2-3 plan, then builds it on his laptop (PHASE 1/3 → 3/3 with a progress bar). The shop screen turns into a working chart, both smile, walk over and shake hands. Synced to steps 01/02/03; still frame for reduced motion; `renderStory(t)` shows any moment.
 
 ### Links
-- Pull request (not merged): see the message to Duet / GitHub pull request #5
+- Pull request (not merged): https://github.com/kennysmart830-spec/portfolio/pull/5
 - Preview: https://portfolio-git-main-mwkcyn-kennysmart830-3057.vercel.app
 
 ### Checked
