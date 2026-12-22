@@ -19,8 +19,9 @@ window.SITE = {
   },
 
   /* category: "featured" (my own products), "client" (built for a business), "experiment" (demos, ideas)
-     name: shown everywhere. Set showName:false to show the descriptive title instead.
-     live: a public link. Set showLive:false to hide it. Repos stay private, so there are no code links. */
+     name: shown when showName is true; otherwise the descriptive title shows.
+     live: a public link, shown when showLive is true. Repos stay private, so there are no code links.
+     Everything in this file is public on the live site, so a name or link you want hidden must not be typed here. */
   projects: [
     {
       slug: "kinora",
@@ -57,7 +58,7 @@ window.SITE = {
     },
     {
       slug: "pos-cash-app",
-      name: "CashDey",
+      name: "POS cash and payment app",
       title: "POS cash and payment app",
       showName: false,
       category: "featured",
@@ -68,7 +69,7 @@ window.SITE = {
       role: "Solo · product, design and build",
       year: "2026",
       tools: ["Next.js", "TypeScript", "Tailwind CSS", "Neon Postgres", "PostGIS", "Paystack (test)", "OpenRouter AI", "Web Push", "Leaflet"],
-      live: "https://cashdey.vercel.app",
+      live: "",
       showLive: false,
       video: "/assets/media/pos-film.mp4",
       poster: "/assets/media/pos-film.jpg",
@@ -119,7 +120,7 @@ window.SITE = {
     },
     {
       slug: "print-marketplace",
-      name: "Maketide",
+      name: "Print and packaging marketplace",
       title: "Print and packaging marketplace",
       showName: false,
       category: "client",
@@ -150,7 +151,7 @@ window.SITE = {
     },
     {
       slug: "branding-studio",
-      name: "Melissa Branded",
+      name: "Branding studio website",
       title: "Branding studio website",
       showName: false,
       category: "client",
@@ -179,7 +180,7 @@ window.SITE = {
     },
     {
       slug: "gift-studio",
-      name: "OC Creatives",
+      name: "Gift and branding studio website",
       title: "Gift and branding studio website",
       showName: false,
       category: "client",

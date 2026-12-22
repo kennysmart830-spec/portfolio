@@ -14,7 +14,8 @@ Newest session at the top. Update this file at the end of every task or when tol
 - All content now lives in `assets/data.js` (projects, experience, achievements, education, stack, writing). The GitHub repo feed is gone because every repo is private.
 - Colour: a "safelight" glow that changes with what's on screen; each project has its own accent.
 - Résumé buttons stay hidden until `resume.pdf` exists at the repo root.
-- Added `assets/media/pos-film.mp4` and `.jpg` (from the CashDey repo) for the story and the POS app case study.
+- Added `assets/media/pos-film.mp4` and `.jpg` (from the POS app repo) for the story and the POS app case study.
+- Hidden names (not in data.js, which is public): pos-cash-app = CashDey (cashdey.vercel.app), print-marketplace = Maketide, branding-studio = Melissa Branded, gift-studio = OC Creatives. To show one, put its name in `name` and set `showName: true`.
 - Checked: scripts run with no errors in a simulated browser (jsdom) on all three pages. Not checked in a real browser in the cloud.
 
 ### Waiting on the owner
