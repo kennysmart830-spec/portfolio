@@ -84,6 +84,9 @@ Newest session at the top. Update this file at the end of every task or when tol
 - Stack the mascot is graphite blocks with light eyes and details. The only colour is the red mic light, plus red cable and spark props.
 - Private repos are linked again: every project has a "GitHub repo" button. cashdey, kinora and oc-creatives also show a small "Private repository" note (`repoPublic: false`).
 
+### Update: header mark (same pull request #3)
+- The italic "K" looked too close to Kinora's logo. The mark is now a "KA" monogram (Keno Amratefa) in the sans-serif UI font (Geist 600) on the same neutral tile, with the small safelight-red dot. The favicon matches. Nothing else changed.
+
 ### Run / test
 - `npx vercel dev` runs the pages, rewrites and functions locally. Or use any static server with `/work.html?p=kinora`.
 - `node demos/record.js [slug]` remakes clips and screenshots (needs Playwright and ffmpeg).
