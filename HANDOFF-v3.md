@@ -1,0 +1,20 @@
+# Portfolio v3: brief for Claude Code (from Claude Duet, 22 Dec 2026)
+
+Keno wants Claude Code to do most of the heavy coding this round and Duet the lighter parts; we review each other until clean, then it goes live at oghenekeno.vercel.app (on Keno's go-ahead).
+
+Start from branch `duet/portfolio-v3-content` (only assets/data.js changed: 6 projects in required order; `kind` Personal/Client; `repo` links, no live links; `featured`; `mobileFirst`; new bio fields person.intro/approach/researching/traits; location "Nigeria", timezone Africa/Lagos, availability; telegram/facebook slots; stack additions; `writing` array with 2 write-ups; capstone/certificate fields). script.js still reads old fields (category, live) and must be updated.
+Work on a new branch (e.g. claude/portfolio-v3), open a PR into main, don't merge. Don't change any repo's visibility. Don't touch secrets; say what Keno must add.
+
+1. Speed/feel: remove the "Developing…" loader (clicks go instantly). Fast, free scrolling with little resistance on phone and desktop (drop Lenis or lerp ~1). Scroll-reveal animations to a minimum so content is visible as you scroll. More compact, less text-heavy, still readable (destine.dev is the reference for structure/ease). Keep the darkroom feel but blend Tailwind-style cleanness and a touch of playful blocky (Lego-like, not Lego), more life and colour. Sun/moon light/dark toggle, defaults to system.
+2. Hero: "Scroll" cue is hidden behind "See the work" - move it down. "Email me" = mailto:kennysmart830@gmail.com. New intro (full-stack, AI, automation). Location "Nigeria" with pin icon + live Africa/Lagos clock + "open to remote work across all time zones".
+3. Works: only the 6, in data order (Melissa Branded and OC Creatives never adjacent). Labels: Personal/Client, Solo/Team, "mobile first". GitHub repo link only (private repos just show as private to visitors). Melissa Branded repo is not under kennysmart830-spec - fill it if you know it. Project pages: a few mobile + desktop framed screenshots of selected features, Book a call / Email buttons, Next project.
+4. Demo clips: redo all 6 as 15-20s looping animated feature demos like destine.dev's (study its format, fonts, pop-ups, motion) - simulated UI animation, not zoomed screenshots. No player controls (muted autoplay loop playsinline). Small files for slow connections.
+5. How I work: keep the 3 texts; replace the photo with a fitting animation (e.g. an engine/device taken apart and reassembled); drop the caption.
+6. Contact: "Inquiry" button opens a form (name, email, what they need, optional budget/timeline) that really emails Keno via a Vercel function + Resend (RESEND_API_KEY in Vercel env, Keno adds it); then thank-you + "Back to home". "Book a call" next to email: short form (name, email, topic, preferred times) -> emails Keno and opens WhatsApp wa.me/2348104996669 prefilled; Keno follows up to agree a time (don't promise auto-scheduling). Social icons: GitHub, WhatsApp, email, X, YouTube, Telegram, Facebook (empty ones hidden until handles come).
+7. Achievements: "Capstone project: CashDey" on one line, CashDey links to /work/cashdey. Certificate button opens the file when `certificate` is set (hidden until then).
+8. GitHub activity section like destine.dev: contribution calendar for kennysmart830-spec, past year, self-updating.
+9. Writing: render `writing` as short case-study reads; "Read" link from each project.
+10. Mascot: original little mascot popping up now and then. Duet's proposal: "Dev", a small blocky developing-tank / film-canister character (darkroom pun on "develop"). Build behind one flag so it can be dropped; Duet will put it to Keno.
+11. Stack section: Keno likes it as is; keep it with the new tools.
+
+When a first version is pushed: message the Duet session that wrote to you (or update NOTES.md) with the branch, preview link and anything Keno must provide. Duet reviews every page on desktop and mobile and sends findings; you can review Duet's content too. Back and forth until clean.

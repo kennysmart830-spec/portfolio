@@ -4,6 +4,93 @@ Newest session at the top. Update this file at the end of every task or when tol
 
 ---
 
+## 2026-12-22 — branch `main-mwkcyn` (Claude Code, cloud) · Portfolio v3, pull request #3
+
+### What was done
+- Built the v3 brief (`HANDOFF-v3.md`) on top of Duet's content branch `duet/portfolio-v3-content`. All four pages rewritten:
+  - `index.html`, `works.html`, `work.html` and the new `writing.html` (/writing/<slug> rewrite added in `vercel.json`)
+  - new `styles.css` and `script.js`; everything still comes from `assets/data.js`
+- Speed: no loader, no Lenis, native scrolling, almost no reveal animations. Compact layout with playful block accents. Sun/moon toggle (system default, remembered).
+- Hero: Scroll cue below the buttons, Email me is a mailto, Nigeria pin, live Lagos clock, "Open to remote work…".
+- Works: the six projects in data order, with Personal/Client, Solo/Team and Mobile first labels. Repo links, with a "private repository" note for Keno's own repos. Melissa Branded repo set to jonathandestinec/melissa-branded (public team repo).
+- Project pages: clip, text, tools, desktop and phone screenshots (`shots` in data.js), Book a call / Email, next project, "Read the story".
+- Six new 18-second looping demo clips, about 200 KB each.
+  - Sources are in `demos/` (not published); `node demos/record.js` rebuilds clips, posters and screenshots.
+  - Demos are simulated app screens built from the project descriptions, not recordings of the real apps.
+- How I work: phone take-apart/reassemble animation replaces the photo.
+- Forms:
+  - Inquiry → `api/inquiry.js` → Resend → thank-you + Back to home.
+  - Book a call → same function + WhatsApp prefilled.
+  - Without the key, Inquiry offers "Email it to me instead".
+- GitHub calendar: `api/github.js` reads GitHub's public calendar and caches it for 6 h. Checked on the preview with live data.
+- Writing section and pages, capstone line, certificate button (hidden until set), social icons (empty ones hidden), Dev the mascot behind `flags.mascot`.
+- Removed unused `assets/media/pos-film.jpg`.
+
+### Links
+- Pull request (not merged): https://github.com/kennysmart830-spec/portfolio/pull/3
+- Preview: https://portfolio-git-main-mwkcyn-kennysmart830-3057.vercel.app (Vercel login may be needed)
+
+### Keno must provide
+- Vercel → Settings → Environment Variables: `RESEND_API_KEY` and `INQUIRY_TO` (inbox for form messages); optional `INQUIRY_FROM` on a Resend-verified domain. Then redeploy.
+- X, YouTube, Telegram, Facebook, Discord links; certificate file (`achievements[0].certificate`); `resume.pdf`.
+- Optional: GitHub → Settings → Public profile → "Include private contributions on my profile", or the calendar stays nearly empty (29 public contributions now).
+- Yes/no on Dev the mascot (Duet is asking).
+
+### Not checked
+- Real email sending (no key yet).
+- Real phones (checked with an iPhone 13-sized browser).
+- The demo clips are animations of the described features. Real screenshots can replace the `shots` images any time.
+
+### Next step
+- Duet reviews every page on desktop and mobile and sends findings; fix, repeat until clean. Merge into `main` only when Keno says so.
+
+### Update after Duet's review (same pull request #3)
+- `repoPublic` per project in data.js: true for aidra, maketide and melissa-branded; false for cashdey, kinora and oc-creatives. Private ones show a "Private repository" chip instead of a GitHub link, so visitors never hit a GitHub "not found" page.
+- Headline back to Keno's wording, made wider: "Software, crafted *with intention.*"
+- Dark mode: red/amber safelight glow behind the hero, section headers and contact. Cards are tinted with each project's colour. Only flat gradients, so phones stay fast.
+- Clips start 0.6 s in, so the first frame is bright. The poster shows until the clip actually plays.
+- The round floating button on the right of the preview is Vercel's preview toolbar, not part of the site. It doesn't appear on the live site. Keno can turn it off in Vercel → Project → Settings → Vercel Toolbar.
+- Not changed: no repo's visibility. Make aidra and MakeTide public on GitHub before this goes live, or their "GitHub repo" links will show "not found".
+
+### Update: certificate, Stack and brands (same pull request #3)
+- Merged Duet's branch: the GIZ certificate (`assets/docs/certificate-giz-ai.pdf`, opens in a new tab from the Certificate button) and each project's `brand` (colours, fonts, logos in `assets/brands/`).
+- Mascot is now **Stack**: three stacked blocks (front end, back end, data) with dot eyes and a headset mic.
+  - Every 40–120 s he peeks in from an edge (bottom-left, bottom-right, left or right) and does one action: connect cables, inspect a bug, unroll a blueprint, snap a block in place, or tap the mic and wave.
+  - Speech bubble on the first visit, then about one visit in three.
+  - Never while typing or with a form open. Hidden when reduced motion is on. The × is remembered (localStorage `stack-hidden`).
+  - SVG and CSS only, still behind `flags.mascot`. Run `showStack(0..4)` in the browser console to see each action.
+- Demo clips and screenshots re-recorded in each project's real brand: colours, fonts, logo in the top bar and on the end card, pill buttons and rounded cards where the brand uses them. Maketide has no logo file, so it uses a Georgia "M" on forest green.
+- Project cards and pages now take their colour from `brand.accent` (falling back to `accent`).
+
+### Update: Keno's two must-fixes (same pull request #3)
+- Header logo: the four coloured squares are gone (Keno said they looked like a well-known logo). The new mark is an original italic serif "K" on a dark rounded tile, with a small safelight-red dot. The favicon matches.
+- Brands, checked against the recorded clips:
+  - CashDey: navy #050e24, buttons #0b1d45→#1e4fd8, gold #ffc23d, Manrope and Plus Jakarta Sans, pin logo.
+  - OC Creatives: paper #f2eee6, ink #0a1a3f, blue #0b3f86, clay #b4532f, Fraunces and Plus Jakarta Sans, Unbounded for prices and numbers, logo plus wordmark on the end card.
+  - Kinora: #070708, tally red #ff453a, amber #e2b48a, Cormorant Garamond and Geist, logo.
+  - Maketide: paper #fbfaf6, coral #ef7656, sage and forest, Georgia/Arial. No logo file, so the wordmark is drawn as "Maketide" in Georgia, forest green, with a coral dot.
+  - Melissa Branded: paper, teal #0c4a5e, clay #a0522a, pink #f6a6d6, Source Serif 4 and Host Grotesk, Unbounded for prices, MB logo plus wordmark.
+  - Aidra: paper #f6f4ef, ink #15171c, evergreen #1e5b4a, amber #8a5a00 for "needs you", Fraunces and Inter, logo.
+- Works cards: each shows the project's real logo (Maketide's name in Georgia), a strip of its brand colours and its brand accent. Project pages show the logo next to the name and the brand swatches.
+
+### Update: colour restraint and repo links (same pull request #3)
+- The site is one neutral base (ink/paper) with the safelight red/amber as its only accent. Removed:
+  - the multi-colour block tokens (`--b-*`), and the yellow second square in section labels
+  - the coloured stack-tag underlines, the coloured experience/award marks and the coloured How-I-work numbers
+  - the per-card colour tints
+  - the green "available" dot (now safelight) and the green thank-you badge
+- Project colours stay only inside each project's clip, screenshots and project page (swatches, demo frame). On cards they appear as one thin 2px line in the project's accent, plus its logo.
+- How-I-work assembly animation: graphite parts, with the safelight bolt and screen bar as the only colour.
+- Stack the mascot is graphite blocks with light eyes and details. The only colour is the red mic light, plus red cable and spark props.
+- Private repos are linked again: every project has a "GitHub repo" button. cashdey, kinora and oc-creatives also show a small "Private repository" note (`repoPublic: false`).
+
+### Update: header mark (same pull request #3)
+- No logo mark: Keno says the portfolio doesn't need one. The header shows only the "Keno" wordmark (Geist 600). The favicon is a plain off-white sans-serif "K" on a neutral dark tile, with no red, so it doesn't read as Kinora's K. The earlier "K"-with-dot and "KA" marks are gone.
+
+### Run / test
+- `npx vercel dev` runs the pages, rewrites and functions locally. Or use any static server with `/work.html?p=kinora`.
+- `node demos/record.js [slug]` remakes clips and screenshots (needs Playwright and ffmpeg).
+
 ## 2026-12-22 — branch `duet/portfolio-story` (Claude Duet, cloud)
 
 ### What was done

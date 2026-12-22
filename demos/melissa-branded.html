@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Melissa Branded demo</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,500;1,500&family=Host+Grotesk:wght@400;500;600;700&family=Unbounded:wght@500;600&family=Geist+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css">
+<style>
+  :root { --acc: #0c4a5e; --acc-ink: #fff; --clay: #a0522a; --pink: #f6a6d6; --bg: #f2eee6; --card: #fcfbf7; --card-2: #ece5d8; --fg: #1f1d1b; --muted: #6b645c; --line: rgba(0,0,0,.09); --display: "Source Serif 4", serif; --sans: "Host Grotesk", sans-serif; --r: 20px; --btn-r: 999px; }
+  .h { font-weight: 500; font-size: 54px; } .m .h { font-size: 36px; }
+  .h em { color: var(--acc); }
+  .pkg { opacity: 0; display: grid; gap: 6px; }
+  .pkg .price { font-family: var(--display); font-size: 34px; }
+  .pkg.feat { border-color: var(--acc); }
+  .slider { position: relative; height: 8px; border-radius: 6px; background: var(--card-2); margin: 22px 0 10px; }
+  .slider i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 6px; background: var(--acc); }
+  .slider b { position: absolute; top: 50%; width: 22px; height: 22px; border-radius: 50%; background: #fff; transform: translate(-50%, -50%); box-shadow: 0 2px 8px rgba(0,0,0,.4); }
+  .note { padding: 12px 14px; border-radius: 12px; font-size: 14px; }
+  .note.warn { background: rgba(255,200,61,.12); color: #ffd76b; }
+  .note.ok { background: rgba(46,229,157,.12); color: #5ff0b6; }
+  .tg { display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: start; opacity: 0; max-width: 520px; }
+  .tg .ic { width: 44px; height: 44px; border-radius: 50%; background: #2aa3de; display: grid; place-items: center; color: #fff; font-weight: 700; }
+  .stat b { display: block; font: 600 34px/1 var(--display); margin-top: 6px; }
+  .lead-row { display: grid; grid-template-columns: 1fr auto auto; gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 14px; align-items: center; opacity: 0; }
+  .m .lead-row { grid-template-columns: 1fr auto; } .m .lead-row > :nth-child(2) { display: none; }
+  .h em { color: var(--clay) !important; }
+  .note.warn { background: rgba(160,82,42,.1) !important; color: var(--clay) !important; }
+  .note.ok { background: rgba(12,74,94,.1) !important; color: var(--acc) !important; }
+  .slider b { box-shadow: 0 2px 8px rgba(0,0,0,.25); border: 2px solid var(--acc); }
+  .badge { background: rgba(246,166,214,.35); color: #7a2a5c; }
+  .msg.me { background: var(--acc); color: #fff; }
+  .pkg .price, .stat b, [data-bud] { font-family: "Unbounded", sans-serif !important; font-weight: 600; font-size: 24px; letter-spacing: -.01em; }
+</style></head>
+<body class="light">
+<div class="stage">
+  <div class="app">
+    <div class="top">
+      <div class="brand" style="font:500 22px/1 var(--display)"><img src="../assets/brands/melissa-branded/logo.png" alt="" style="width:40px">Melissa Branded</div>
+      <div class="nav"><span>Packages</span><span>Work</span><span>Ask the advisor</span><span>Enquire</span></div>
+      <span class="btn" style="padding:9px 14px;font-size:14px">Start a project</span>
+    </div>
+
+    <section class="scene" id="s1">
+      <h1 class="h">One studio. <em>Every surface.</em></h1>
+      <p class="sub">Starting prices on every package, before anyone has to ask.</p>
+      <div class="grid g3">
+        <div class="card pkg" data-p><span class="badge">Starter</span><h4>Logo & identity</h4><p>Logo, colours, fonts</p><div class="price">from ₦150k</div></div>
+        <div class="card pkg feat" data-p data-feat><span class="badge">Most chosen</span><h4>Full brand kit</h4><p>Identity, socials, stationery</p><div class="price">from ₦350k</div></div>
+        <div class="card pkg hide-m" data-p><span class="badge">Studio</span><h4>Brand + website</h4><p>Everything, plus a site</p><div class="price">from ₦800k</div></div>
+      </div>
+    </section>
+
+    <section class="scene" id="s2">
+      <h1 class="h">An advisor that's <em>honest.</em></h1>
+      <p class="sub">It recommends a fit, and says so when a budget is too low.</p>
+      <div class="card chat" style="max-width:820px">
+        <div class="msg me" data-m>I want a full brand for my bakery but I only have ₦80k.</div>
+        <div class="msg bot" data-m><span data-a></span></div>
+        <div class="msg me" data-m>Okay, let's start with the logo.</div>
+      </div>
+    </section>
+
+    <section class="scene" id="s3">
+      <h1 class="h">Enquiries with a <em>budget check.</em></h1>
+      <p class="sub">Clients see what their budget covers before they send.</p>
+      <div class="grid g2">
+        <div class="card stack">
+          <div class="input">Full brand kit</div>
+          <div><div class="row between"><span class="muted" style="font-size:13px">Your budget</span><b data-bud>₦80,000</b></div>
+            <div class="slider"><i data-fill></i><b data-knob></b></div></div>
+          <div class="note warn" data-warn>₦80k covers the Starter package. A full brand kit starts at ₦350k.</div>
+          <div class="note ok" data-ok>Great fit for the Full brand kit.</div>
+        </div>
+        <div class="card hide-m stack"><h4>What you'll get</h4><p>Logo suite · Colour and type system · Social templates · Business cards · Brand guide PDF</p></div>
+      </div>
+    </section>
+
+    <section class="scene" id="s4">
+      <h1 class="h">Alerts, and an <em>owner dashboard.</em></h1>
+      <p class="sub">New enquiries land on Telegram and in one place.</p>
+      <div class="grid side">
+        <div class="card">
+          <div class="grid g3" style="margin-bottom:12px"><div class="stat"><span class="muted">Enquiries</span><b data-c="23">0</b></div><div class="stat"><span class="muted">In budget</span><b data-c="17">0</b></div><div class="stat"><span class="muted">Booked</span><b data-c="8">0</b></div></div>
+          <div class="lead-row" data-l><span>Bakery rebrand · Chioma</span><span class="badge ok">In budget</span><span class="muted">2m</span></div>
+          <div class="lead-row" data-l><span>Salon logo · Ruth</span><span class="badge warn">Low budget</span><span class="muted">1h</span></div>
+          <div class="lead-row" data-l><span>Tech startup kit · Ade</span><span class="badge ok">In budget</span><span class="muted">3h</span></div>
+        </div>
+        <div class="tg card" data-tg><span class="ic">✈</span><div><b>Melissa Branded bot</b><p style="margin-top:4px">New enquiry: Bakery rebrand, budget ₦400k, in budget for Full brand kit.</p></div></div>
+      </div>
+    </section>
+  </div>
+  <div class="outro"><div><img class="wm" src="../assets/brands/melissa-branded/wordmark.png" alt="Melissa Branded"><p>Branding with the prices up front.</p></div></div>
+</div>
+<script src="kit.js"></script>
+<script>
+  const ans = "Honest answer: ₦80k won't cover a full brand kit (from ₦350k). It does cover our Starter logo and identity at ₦150k if you can stretch, or we can begin with a logo now and add the rest later.";
+  Demo({
+    dur: 18.6, outro: 16.1,
+    shots: [
+      { t: 2.4, kind: "desktop", caption: "Packages with starting prices" },
+      { t: 14.9, kind: "desktop", caption: "Owner dashboard with Telegram alerts" },
+      { t: 2.6, kind: "mobile", caption: "Prices before clients ask" },
+      { t: 7.5, kind: "mobile", caption: "An honest AI advisor" },
+      { t: 11.4, kind: "mobile", caption: "Enquiry with a budget check" },
+    ],
+    scenes: [
+      { el: "#s1", start: 0, end: 4.0, caption: "Prices before clients ask",
+        cursor: [{ t: 1.8, to: "[data-feat]" }, { t: 2.4, to: "[data-feat]", click: true }],
+        draw(lt, H, n) { H.stagger([...n.querySelectorAll("[data-p]")], lt, 0.3, 0.15, 0.45); } },
+      { el: "#s2", start: 4.0, end: 8.6, caption: "An AI advisor, honest about budgets",
+        draw(lt, H, n) {
+          const m = n.querySelectorAll("[data-m]");
+          H.pop(m[0], lt, 0.3); H.pop(m[1], lt, 0.9); H.type(n.querySelector("[data-a]"), ans, lt, 0.9, 80); H.pop(m[2], lt, 3.6);
+        } },
+      { el: "#s3", start: 8.6, end: 12.6, caption: "Enquiries with a budget check",
+        cursor: [{ t: 0.8, to: "[data-knob]" }, { t: 2.6, x: 560, y: 420 }],
+        draw(lt, H, n) {
+          const p = 0.12 + 0.5 * H.inout(H.seg(lt, 1.0, 2.6));
+          n.querySelector("[data-fill]").style.width = p * 100 + "%";
+          n.querySelector("[data-knob]").style.left = p * 100 + "%";
+          const v = Math.round((80000 + (400000 - 80000) * H.inout(H.seg(lt, 1.0, 2.6))) / 5000) * 5000;
+          n.querySelector("[data-bud]").textContent = "₦" + v.toLocaleString();
+          n.querySelector("[data-warn]").style.display = v < 350000 ? "block" : "none";
+          n.querySelector("[data-ok]").style.display = v >= 350000 ? "block" : "none";
+        } },
+      { el: "#s4", start: 12.6, end: 16.1, caption: "Telegram alerts and an owner dashboard",
+        draw(lt, H, n) {
+          n.querySelectorAll("[data-c]").forEach((c) => H.count(c, 0, +c.dataset.c, lt, 0.3, 1.3));
+          H.stagger([...n.querySelectorAll("[data-l]")], lt, 0.5, 0.15);
+          H.pop(n.querySelector("[data-tg]"), lt, 1.4, 0.5, 30);
+        } },
+    ],
+  });
+</script>
+</body></html>

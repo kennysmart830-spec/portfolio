@@ -4,80 +4,136 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Works · Oghenekeno Amratefa (Keno)</title>
-  <meta name="description" content="Oghenekeno Amratefa (Keno), an AI automation and software developer in Benin City, Nigeria, building AI tools and web products that take work off people's plates." />
-  <meta name="theme-color" content="#050505" />
-  <meta property="og:title" content="Oghenekeno Amratefa · AI Automation &amp; Software Developer" />
-  <meta property="og:description" content="AI tools and web products, developed in the darkroom." />
-  <meta property="og:image" content="/assets/media/pos-film.jpg" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='50' fill='%23050505'/><circle cx='74' cy='28' r='8' fill='%23ff5a3c'/><text x='50' y='67' font-size='54' text-anchor='middle' fill='%23e5e5e5' font-family='Georgia,serif' font-style='italic'>K</text></svg>" />
+  <meta name="description" content="Oghenekeno Amratefa (Keno): full-stack developer and AI automation specialist in Nigeria, building web apps, AI tools and automations. Open to remote work." />
+  <meta name="theme-color" content="#0a0a0b" />
+  <meta property="og:title" content="Oghenekeno Amratefa · Full-stack Developer &amp; AI Automation Specialist" />
+  <meta property="og:description" content="Web apps, AI tools and automations, built for how a business really runs." />
+  <meta property="og:image" content="/assets/clips/kinora.jpg" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%2316151a'/><text x='50' y='70' font-size='60' font-weight='600' text-anchor='middle' fill='%23f4f1ea' font-family='Helvetica,Arial,sans-serif'>K</text></svg>" />
+  <script>(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}})();</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css" />
-  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body data-page="works">
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <div class="loader" aria-hidden="true">
-    <span class="loader__name">Contact sheet<em>…</em></span>
-    <span class="loader__line"></span>
-  </div>
-
-  <div class="safelight" aria-hidden="true"></div>
-  <div class="cursor-light" aria-hidden="true"></div>
-
-  <!-- ================= NAV ================= -->
   <header class="nav" id="top">
-    <a href="/" class="nav__logo"><i class="dot"></i>Keno</a>
+    <a href="/" class="nav__logo" aria-label="Keno, home">Keno</a>
     <nav aria-label="Main">
       <ul class="nav__links">
-        <li><a href="/works">Works</a></li>
+        <li><a href="/works" aria-current="page">Works</a></li>
+        <li><a href="/#how">How I work</a></li>
         <li><a href="/#experience">Experience</a></li>
-        <li><a href="/#education">Education</a></li>
-        <li><a href="/#stack">Stack</a></li>
+        <li><a href="/#writing">Writing</a></li>
         <li><a href="/#contact">Contact</a></li>
       </ul>
     </nav>
     <div class="nav__right">
-      <a class="nav__resume" data-resume href="/resume.pdf" hidden>Résumé ↓</a>
-      <button class="nav__toggle" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch between light and dark">
+        <span class="sun" data-icon="sun"></span><span class="moon" data-icon="moon"></span>
+      </button>
+      <button class="icon-btn nav__menu" type="button" data-menu-toggle aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span data-icon="menu"></span></button>
     </div>
   </header>
-
-  <div class="menu" id="menu" aria-hidden="true">
-    <ul>
-      <li><a href="/works">Works</a></li>
-      <li><a href="/#experience">Experience</a></li>
-      <li><a href="/#education">Education</a></li>
-      <li><a href="/#stack">Stack</a></li>
-      <li><a href="/#contact">Contact</a></li>
-    </ul>
+  <div class="menu" id="menu">
+    <a href="/works">Works</a>
+    <a href="/#how">How I work</a>
+    <a href="/#experience">Experience</a>
+    <a href="/#writing">Writing</a>
+    <a href="/#contact">Contact</a>
   </div>
 
-  <main id="main" class="page">
-    <section class="section page__head">
-      <p class="eyebrow reveal">Works</p>
-      <h1 class="display display--xl reveal">The contact <em>sheet.</em></h1>
-      <p class="lead reveal">Everything I've built: my two main products, work for businesses, and more. Hover a row to play its clip; open one for a short summary.</p>
-      <div class="tabs reveal" role="tablist" aria-label="Filter works">
-        <button role="tab" aria-selected="true" data-wfilter="all">All</button>
-        <button role="tab" aria-selected="false" data-wfilter="featured">Featured</button>
-        <button role="tab" aria-selected="false" data-wfilter="client">Client work</button>
-        <button role="tab" aria-selected="false" data-wfilter="more">More builds</button>
-      </div>
+  <main id="main">
+    <section class="wrap page-head">
+      <p class="eyebrow">Works</p>
+      <h1>The contact <em>sheet.</em></h1>
+      <p class="lead">Six builds: my own products and work for clients. Open one for a short summary, screenshots and a demo.</p>
     </section>
-    <section class="section section--flush" data-works-list></section>
-    <div class="peek" aria-hidden="true"><div class="peek__inner"></div></div>
+    <section class="wrap" style="padding-bottom:4rem">
+      <div class="tabs" role="tablist" aria-label="Filter works">
+        <button role="tab" aria-selected="true" data-wfilter="all">All</button>
+        <button role="tab" aria-selected="false" data-wfilter="Personal project">Personal</button>
+        <button role="tab" aria-selected="false" data-wfilter="Client project">Client</button>
+      </div>
+      <div class="works" data-works="all"></div>
+    </section>
   </main>
 
+  <!-- Inquiry form: emails Keno through /api/inquiry -->
+  <dialog class="dialog" id="inquiry" aria-labelledby="inquiry-title">
+    <div class="dialog__inner">
+      <div data-form-view>
+        <div class="dialog__head">
+          <div><p class="eyebrow">Inquiry</p><h2 id="inquiry-title">Tell me what you <em>need.</em></h2></div>
+          <button class="icon-btn" type="button" data-close aria-label="Close"><span data-icon="close"></span></button>
+        </div>
+        <p class="lead">A few lines is enough. I reply by email, usually within a day.</p>
+        <form class="form" data-form="inquiry" novalidate>
+          <div class="form__row">
+            <div class="field"><label for="i-name">Your name</label><input id="i-name" name="name" autocomplete="name" autofocus required maxlength="100" /></div>
+            <div class="field"><label for="i-email">Email</label><input id="i-email" name="email" type="email" autocomplete="email" required maxlength="150" /></div>
+          </div>
+          <div class="field"><label for="i-need">What do you need?</label><textarea id="i-need" name="need" required maxlength="3000" placeholder="A website, an app, an automation, a dashboard… or just the problem."></textarea></div>
+          <div class="form__row">
+            <div class="field"><label for="i-budget">Budget <small>(optional)</small></label><input id="i-budget" name="budget" maxlength="100" placeholder="e.g. ₦500k or $1,000" /></div>
+            <div class="field"><label for="i-time">Timeline <small>(optional)</small></label><input id="i-time" name="timeline" maxlength="100" placeholder="e.g. by March" /></div>
+          </div>
+          <div class="field field--trap" aria-hidden="true"><label for="i-web">Leave empty</label><input id="i-web" name="website" tabindex="-1" autocomplete="off" /></div>
+          <div class="form__actions">
+            <button class="btn" type="submit">Send inquiry</button>
+            <p class="form__status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+      <div class="thanks" data-thanks-view hidden>
+        <span class="thanks__badge" data-icon="check"></span>
+        <h2>Thank you!</h2>
+        <p class="muted">Your inquiry is on its way to me. I'll reply by email, usually within a day.</p>
+        <a class="btn" href="/">Back to home</a>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Book a call: emails Keno and opens WhatsApp with the request filled in -->
+  <dialog class="dialog" id="call" aria-labelledby="call-title">
+    <div class="dialog__inner">
+      <div data-form-view>
+        <div class="dialog__head">
+          <div><p class="eyebrow">Book a call</p><h2 id="call-title">Let's <em>talk.</em></h2></div>
+          <button class="icon-btn" type="button" data-close aria-label="Close"><span data-icon="close"></span></button>
+        </div>
+        <p class="lead">Tell me when suits you. WhatsApp opens with your request so I can reply fast, and I'll message you to agree a time.</p>
+        <form class="form" data-form="call" novalidate>
+          <div class="form__row">
+            <div class="field"><label for="c-name">Your name</label><input id="c-name" name="name" autocomplete="name" autofocus required maxlength="100" /></div>
+            <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required maxlength="150" /></div>
+          </div>
+          <div class="field"><label for="c-topic">What's the call about?</label><input id="c-topic" name="topic" required maxlength="200" placeholder="e.g. a booking site for my salon" /></div>
+          <div class="field"><label for="c-times">Times that suit you</label><input id="c-times" name="times" required maxlength="200" placeholder="e.g. weekdays after 4pm, your time zone" /></div>
+          <div class="field field--trap" aria-hidden="true"><label for="c-web">Leave empty</label><input id="c-web" name="website" tabindex="-1" autocomplete="off" /></div>
+          <div class="form__actions">
+            <button class="btn" type="submit"><span data-icon="whatsapp"></span>Request a call</button>
+            <p class="form__status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+      <div class="thanks" data-thanks-view hidden>
+        <span class="thanks__badge" data-icon="check"></span>
+        <h2>Request sent</h2>
+        <p class="muted">I'll message you to agree a time. If WhatsApp didn't open, I'll reply by email instead.</p>
+        <a class="btn" href="/">Back to home</a>
+      </div>
+    </div>
+  </dialog>
+
   <footer class="footer">
-    <span>© <span id="year"></span> Oghenekeno Amratefa</span>
-    <span class="footer__mid">Developed slowly, in the dark.</span>
+    <span>© <span data-year></span> Oghenekeno Amratefa</span>
+    <span>Developed in the darkroom · <span data-clock-short></span> in Nigeria</span>
     <span><a href="/works">Works</a> · <a href="#top">Back to top ↑</a></span>
   </footer>
 
-  <script src="https://unpkg.com/lenis@1.3.31/dist/lenis.min.js" defer></script>
   <script src="/assets/data.js" defer></script>
   <script src="/script.js" defer></script>
 </body>

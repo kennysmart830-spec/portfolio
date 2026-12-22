@@ -1,23 +1,39 @@
 # Portfolio
 
-My personal portfolio website: a dark, cinematic one-page site with smooth scrolling, serif typography
-and a **Work** section that updates itself from GitHub.
+Keno's portfolio: darkroom look, light/dark toggle, six projects with looping demo clips, contact forms that really email.
 
-## Where the content lives
+## Where things live
 
-Everything the site says (projects, experience, achievements, education, stack, writing, links) is in
-`assets/data.js`. Change it there and every page updates.
+- `assets/data.js`: everything the site says (person, projects, write-ups, experience, achievements, education, stack, switches). Change it there and every page updates.
+- `index.html` home · `works.html` (/works) · `work.html` (/work/<slug>) · `writing.html` (/writing/<slug>)
+- `styles.css`, `script.js`: the look and the behaviour (no build step)
+- `api/inquiry.js`: emails the Inquiry and Book-a-call forms through Resend
+- `api/github.js`: the GitHub activity calendar data
+- `demos/`: sources for the demo clips and screenshots (not published)
 
-- `index.html` – home page (story, selected work, experience, education, stack, writing, contact)
-- `works.html` – all projects (served at /works)
-- `work.html` – one case study, picked by the address /work/<slug>
-- `styles.css`, `script.js` – the look and the behaviour
+## Settings in Vercel (Project → Settings → Environment Variables)
 
-Repos stay private: projects show a live link only where `showLive` is true, and never a code link.
+- `RESEND_API_KEY`: Resend API key (needed for the forms to send)
+- `INQUIRY_TO`: the inbox that receives form messages
+- `INQUIRY_FROM` (optional): a sender on a domain verified in Resend. Without it, Resend's test sender is used, which only delivers to the email on the Resend account.
+
+Until the key is set, the Inquiry form offers "Email it to me instead", and Book a call still opens WhatsApp.
+
+## Switches
+
+`flags.mascot` in `assets/data.js` turns Dev, the little mascot, on or off.
+
+## Remaking the demo clips
+
+```
+node demos/record.js            # all six (needs Playwright + ffmpeg)
+node demos/record.js kinora     # one
+```
+Writes `assets/clips/*.mp4|jpg` and `assets/shots/<slug>/*.jpg`; the shot list is in `demos/shots.json` and in each project's `shots` in `assets/data.js`.
 
 ## Preview locally
 
 ```
-npx serve .
+npx vercel dev
 ```
-Case studies need Vercel's rewrite; locally open `/work.html?p=kinora`.
+(runs the page rewrites and the two functions). A plain static server also works; open `/work.html?p=kinora` and `/writing.html?w=cashdey-why-cash` for the inner pages.

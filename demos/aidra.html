@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Aidra demo</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css">
+<style>
+  :root { --acc: #1e5b4a; --acc-ink: #fff; --amber: #8a5a00; --display: "Fraunces", serif; --sans: "Inter", sans-serif; }
+  .mic { width: 92px; height: 92px; border-radius: 50%; background: var(--acc); display: grid; place-items: center; color: #fff; font-size: 34px; margin: 10px auto 18px; box-shadow: 0 0 0 0 rgba(201,149,69,.4); }
+  .wave { display: flex; align-items: center; justify-content: center; gap: 5px; height: 60px; }
+  .wave i { width: 6px; border-radius: 4px; background: var(--acc); }
+  .said { font: 500 28px/1.35 var(--sans); text-align: center; max-width: 760px; margin: 18px auto 0; min-height: 80px; }
+  .m .said { font-size: 20px; }
+  .cal { display: grid; grid-template-columns: 60px repeat(5, 1fr); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--card); position: relative; }
+  .m .cal { grid-template-columns: 44px repeat(3, 1fr); } .m .cal .d4, .m .cal .d5 { display: none; }
+  .cal > div:not(.ev) { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); height: 54px; font-size: 12px; color: var(--muted); padding: 6px; }
+  .cal .hd { height: 40px; font-weight: 600; color: var(--fg); font-size: 13px; }
+  .ev { position: absolute; border-radius: 10px; padding: 8px 10px; font: 600 13px/1.25 var(--sans); color: #fff; }
+  .ev small { display: block; font-weight: 400; opacity: .85; }
+  .mail { display: grid; grid-template-columns: 1fr auto; gap: 12px; padding: 13px 4px; border-bottom: 1px solid var(--line); align-items: center; }
+  .mail b { display: block; font-size: 15px; } .mail span.p { color: var(--muted); font-size: 13px; }
+  .mail .badge { opacity: 0; }
+  .confirm { max-width: 600px; margin: 0 auto; border: 2px solid var(--acc); }
+  .draft { padding: 14px; border-radius: 12px; background: var(--card-2); font-size: 15px; margin: 12px 0 16px; }
+  .done { background: #1fbf80 !important; }
+  .confirm .badge { background: rgba(138,90,0,.12); color: var(--amber); }
+  .avatar { background: linear-gradient(135deg, #e9dcc0, #1e5b4a); color: #fff; }
+</style></head>
+<body class="light">
+<div class="stage">
+  <div class="app">
+    <div class="top">
+      <div class="brand"><img src="../assets/brands/aidra/logo.png" alt="">Aidra</div>
+      <div class="nav"><span>Today</span><span>Calendar</span><span>Inbox</span><span>Travel</span></div>
+      <div class="avatar">AO</div>
+    </div>
+
+    <section class="scene" id="s1">
+      <h1 class="h" style="text-align:center">Good morning, Amaka</h1>
+      <p class="sub" style="text-align:center">Talk or type. Aidra handles the rest.</p>
+      <div class="mic" data-mic>🎙</div>
+      <div class="wave" data-wave></div>
+      <p class="said" data-said></p>
+    </section>
+
+    <section class="scene" id="s2">
+      <h1 class="h">Your calendar, handled.</h1>
+      <p class="sub">Meetings moved, guests told, no back and forth.</p>
+      <div class="cal" data-cal>
+        <div class="hd"></div><div class="hd">Mon</div><div class="hd">Tue</div><div class="hd">Wed</div><div class="hd d4">Thu</div><div class="hd d5">Fri</div>
+        <div>9am</div><div></div><div></div><div></div><div class="d4"></div><div class="d5"></div>
+        <div>11am</div><div></div><div></div><div></div><div class="d4"></div><div class="d5"></div>
+        <div>1pm</div><div></div><div></div><div></div><div class="d4"></div><div class="d5"></div>
+        <div>3pm</div><div></div><div></div><div></div><div class="d4"></div><div class="d5"></div>
+        <div>5pm</div><div></div><div></div><div></div><div class="d4"></div><div class="d5"></div>
+        <div class="ev" style="background:#4f6d8f;left:66px;top:44px;width:calc((100% - 60px)/5 - 12px);height:46px">Team stand-up<small>9:30</small></div>
+        <div class="ev" style="background:#8a5a00;left:calc(60px + (100% - 60px)/5 + 6px);top:96px;width:calc((100% - 60px)/5 - 12px);height:50px">Client review<small>11:00</small></div>
+        <div class="ev" data-move style="background:var(--acc);height:50px">Call with Tunde<small data-when>Wed 3:00</small></div>
+      </div>
+    </section>
+
+    <section class="scene" id="s3">
+      <h1 class="h">An inbox that sorts itself.</h1>
+      <p class="sub">Urgent first, drafts ready, newsletters out of the way.</p>
+      <div class="card">
+        <div class="mail"><div><b>Sarah · Investor update</b><span class="p">Can we get the Q4 numbers by Friday?</span></div><span class="badge" data-tag style="background:rgba(138,90,0,.14);color:#8a5a00">Needs you</span></div>
+        <div class="mail"><div><b>Air Peace</b><span class="p">Your booking LOS → ABV is confirmed</span></div><span class="badge" data-tag>Travel</span></div>
+        <div class="mail"><div><b>Tunde · Re: call</b><span class="p">Friday at 3 works, thanks!</span></div><span class="badge ok" data-tag>Done</span></div>
+        <div class="mail"><div><b>Weekly design digest</b><span class="p">15 new ideas for…</span></div><span class="badge warn" data-tag>Later</span></div>
+      </div>
+    </section>
+
+    <section class="scene" id="s4">
+      <h1 class="h" style="text-align:center">It asks before anything important.</h1>
+      <p class="sub" style="text-align:center">You stay in charge of what goes out.</p>
+      <div class="card confirm">
+        <div class="row between"><h4>Send this reply to Sarah?</h4><span class="badge">Needs your OK</span></div>
+        <div class="draft" data-draft></div>
+        <div class="row"><span class="btn" data-approve>Approve & send</span><span class="btn ghost">Edit</span></div>
+      </div>
+    </section>
+
+    <div class="toast" data-toast><span class="ic">✓</span><span>Moved to Fri 3:00<br><small style="opacity:.7">Tunde has been told</small></span></div>
+  </div>
+  <div class="outro"><div><div class="logo"><img src="../assets/brands/aidra/logo.png" alt=""></div><h2>Aidra</h2><p>Your executive assistant, on phone and desktop.</p></div></div>
+</div>
+<script src="kit.js"></script>
+<script>
+  const wave = document.querySelector("[data-wave]");
+  for (let i = 0; i < 26; i++) wave.appendChild(document.createElement("i"));
+  const cal = document.querySelector("[data-cal]");
+  const draft = "Hi Sarah, yes, you'll have the Q4 numbers by Thursday evening, a day early. I'll send the summary and the full sheet together. Best, Amaka";
+  Demo({
+    dur: 18.6, outro: 16.1,
+    shots: [
+      { t: 7.6, kind: "desktop", caption: "Meetings moved for you, guests told" },
+      { t: 15.4, kind: "desktop", caption: "Asks before anything important goes out" },
+      { t: 2.4, kind: "mobile", caption: "Talk to it by voice or text" },
+      { t: 11.8, kind: "mobile", caption: "An inbox sorted for you" },
+      { t: 15.2, kind: "mobile", caption: "You approve what goes out" },
+    ],
+    scenes: [
+      { el: "#s1", start: 0, end: 4.4, caption: "Talk to it by voice or text",
+        draw(lt, H, n) {
+          const on = lt > 0.5 && lt < 3.4;
+          [...wave.children].forEach((w, i) => { w.style.height = (on ? 10 + Math.abs(Math.sin(lt * 7 + i * 0.6)) * 40 * Math.abs(Math.sin(i * 1.7 + lt)) : 6) + "px"; });
+          n.querySelector("[data-mic]").style.boxShadow = on ? `0 0 0 ${8 + Math.sin(lt * 6) * 6}px rgba(30,91,74,.18)` : "none";
+          H.type(n.querySelector("[data-said]"), "“Move my 3pm call with Tunde to Friday, same time, and let him know.”", lt, 0.7, 28);
+        } },
+      { el: "#s2", start: 4.4, end: 8.8, caption: "Your calendar, handled",
+        draw(lt, H, n) {
+          const W = cal.clientWidth, mob = document.documentElement.classList.contains("m");
+          const col = mob ? (W - 44) / 3 : (W - 60) / 5, x0 = mob ? 44 : 60;
+          const from = 2, to = mob ? 2 : 4; // Wed -> Fri
+          const p = H.inout(H.seg(lt, 1.2, 2.4));
+          const ev = n.querySelector("[data-move]");
+          ev.style.left = x0 + col * (from + (to - from) * p) + 6 + "px";
+          ev.style.top = 40 + 54 * 3 + 2 - (mob ? 0 : 0) + "px";
+          ev.style.width = col - 12 + "px";
+          ev.style.transform = `scale(${1 + 0.05 * Math.sin(Math.PI * p)})`;
+          n.querySelector("[data-when]").textContent = p > 0.5 ? "Fri 3:00" : "Wed 3:00";
+          H.toast(document.querySelector("[data-toast]"), lt, 2.6, 1.3);
+        } },
+      { el: "#s3", start: 8.8, end: 12.8, caption: "An inbox that sorts itself",
+        draw(lt, H, n) { H.stagger([...n.querySelectorAll("[data-tag]")], lt, 0.6, 0.35); } },
+      { el: "#s4", start: 12.8, end: 16.1, caption: "It asks before anything important",
+        cursor: [{ t: 2.0, to: "[data-approve]" }, { t: 2.5, to: "[data-approve]", click: true }],
+        draw(lt, H, n) {
+          H.type(n.querySelector("[data-draft]"), draft, lt, 0.3, 75);
+          const ok = lt > 2.5; const b = n.querySelector("[data-approve]");
+          H.cls(b, "done", ok); b.textContent = ok ? "Sent ✓" : "Approve & send";
+        } },
+    ],
+  });
+</script>
+</body></html>

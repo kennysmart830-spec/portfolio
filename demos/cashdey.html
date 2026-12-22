@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>CashDey demo</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css">
+<style>
+  :root { --acc: #1e4fd8; --acc-ink: #fff; --gold: #ffc23d; --ok: #4be3a0; --bg: #050e24; --card: #0b1d45; --card-2: #102a5f; --fg: #f5f7ff; --muted: #9fb0d8; --line: rgba(255,255,255,.1); --display: "Manrope", sans-serif; --sans: "Plus Jakarta Sans", sans-serif; }
+  .map { position: relative; height: 560px; border-radius: 16px; overflow: hidden; background: #0f1512; border: 1px solid var(--line); }
+  .m .map { height: 330px; }
+  .road { position: absolute; background: #1d2621; }
+  .pin { position: absolute; translate: -50% -100%; display: flex; flex-direction: column; align-items: center; gap: 4px; opacity: 0; }
+  .pin span { padding: 6px 9px; border-radius: 9px; background: var(--card-2); font: 600 12px/1 var(--sans); white-space: nowrap; border: 1px solid var(--line); }
+  .pin i { width: 16px; height: 16px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: #6b756f; border: 2px solid #0b0f0d; }
+  .pin.cash i { background: var(--acc); } .pin.cash span { color: var(--acc); }
+  .pin.sel span { background: var(--acc); color: var(--acc-ink); }
+  .you { position: absolute; left: 46%; top: 58%; width: 18px; height: 18px; border-radius: 50%; background: #4cc9f0; border: 3px solid #fff; box-shadow: 0 0 0 10px rgba(76,201,240,.18); }
+  .agent { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); opacity: 0; }
+  .agent.sel { border-color: var(--acc); box-shadow: 0 0 0 3px rgba(46,229,157,.15); }
+  .agent .meta { flex: 1; } .agent b { display: block; font-size: 15px; } .agent small { color: var(--muted); font-size: 13px; }
+  .qr { display: grid; grid-template-columns: repeat(21, 1fr); gap: 2px; width: 270px; height: 270px; padding: 14px; background: #fff; border-radius: 16px; margin: 0 auto; }
+  .m .qr { width: 230px; height: 230px; }
+  .qr i { background: #0b0f0d; border-radius: 1.5px; opacity: 0; }
+  .qr i.o { background: transparent; }
+  .paycard { max-width: 520px; margin: 0 auto; text-align: center; }
+  .amount { font: 700 48px/1 var(--sans); letter-spacing: -.02em; margin: 6px 0 16px; }
+  .m .amount { font-size: 38px; }
+  .timer { font: 600 15px/1 var(--mono); color: var(--acc); }
+  .btn:not(.ghost) { background: linear-gradient(135deg, #0b1d45 0%, #1e4fd8 100%); border: 1px solid rgba(255,255,255,.12); }
+  .badge.ok { background: rgba(75,227,160,.14); color: var(--ok); }
+  .map { background: #071636; } .road { background: #0f2552; }
+  .pin.cash i { background: var(--ok); } .pin.cash span { color: var(--ok); }
+  .pin.sel span { background: var(--gold); color: #1a1200; } .pin.sel i { background: var(--gold); }
+  .you { background: var(--gold) !important; box-shadow: 0 0 0 10px rgba(255,194,61,.18) !important; }
+  .agent.sel { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(255,194,61,.15); }
+  .timer { color: var(--gold); } .avatar { background: linear-gradient(135deg, #ffc23d, #ffde85); }
+  .msg.me { background: #1e4fd8; color: #fff; }
+</style></head>
+<body>
+<div class="stage">
+  <div class="app">
+    <div class="top">
+      <div class="brand"><img src="../assets/brands/cashdey/logo.png" alt="">CashDey</div>
+      <div class="nav"><span>Find cash</span><span>Pay</span><span>Reports</span><span>Help</span></div>
+      <div class="avatar">AO</div>
+    </div>
+
+    <!-- 1. map of agents with cash -->
+    <section class="scene" id="s1">
+      <h1 class="h">Who has cash near you?</h1>
+      <p class="sub">Updated by the agents themselves, minutes ago.</p>
+      <div class="grid side">
+        <div class="map">
+          <div class="road" style="left:0;right:0;top:40%;height:26px"></div>
+          <div class="road" style="top:0;bottom:0;left:30%;width:22px"></div>
+          <div class="road" style="top:0;bottom:0;left:68%;width:18px"></div>
+          <div class="road" style="left:0;right:0;top:76%;height:16px"></div>
+          <div class="you"></div>
+          <div class="pin cash" data-pin style="left:36%;top:34%"><span>₦50k+ · 200m</span><i></i></div>
+          <div class="pin" data-pin style="left:74%;top:26%"><span>No cash</span><i></i></div>
+          <div class="pin cash sel" data-pin data-sel style="left:62%;top:68%"><span>Mama T · ₦120k</span><i></i></div>
+          <div class="pin" data-pin style="left:18%;top:70%"><span>No cash</span><i></i></div>
+          <div class="pin cash" data-pin style="left:84%;top:54%"><span>₦30k · 650m</span><i></i></div>
+        </div>
+        <div class="stack">
+          <div class="agent" data-agent><div class="avatar">FN</div><div class="meta"><b>Femi POS</b><small>Ugbowo · 200 m</small></div><span class="badge ok">Has cash</span></div>
+          <div class="agent sel" data-agent><div class="avatar">MT</div><div class="meta"><b>Mama T Stores</b><small>Uselu · 350 m</small></div><span class="badge ok">Has cash</span></div>
+          <div class="agent" data-agent><div class="avatar">KJ</div><div class="meta"><b>KJ Mobile Money</b><small>Ekosodin · 400 m</small></div><span class="badge no">No cash</span></div>
+          <div class="agent hide-m" data-agent><div class="avatar">BO</div><div class="meta"><b>Blessing Agency</b><small>BDPA · 650 m</small></div><span class="badge ok">Has cash</span></div>
+          <div class="row" style="gap:10px"><span class="btn" data-go>Go to Mama T</span><span class="btn ghost">Call agent</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. one-time QR payment -->
+    <section class="scene" id="s2">
+      <div class="paycard">
+        <p class="sub" style="margin:0">Paying Mama T Stores</p>
+        <div class="amount">₦20,000</div>
+        <div class="qr" data-qr></div>
+        <p class="row" style="justify-content:center;margin-top:16px;gap:8px"><span class="badge">One-time code</span><span class="timer" data-timer>0:59</span></p>
+        <p class="sub" style="margin-top:12px">No account numbers read out or copied. The code works once, then expires.</p>
+      </div>
+    </section>
+
+    <!-- 3. report a failed transfer -->
+    <section class="scene" id="s3">
+      <h1 class="h">Transfer failed?</h1>
+      <p class="sub">Report it with the reference number, not an argument.</p>
+      <div class="grid g2">
+        <div class="card stack">
+          <div><p class="muted" style="margin:0 0 6px;font-size:13px">Reference number</p><div class="input mono"><span data-ref></span><span class="caret"></span></div></div>
+          <div><p class="muted" style="margin:0 0 6px;font-size:13px">Amount</p><div class="input">₦15,000</div></div>
+          <div><p class="muted" style="margin:0 0 6px;font-size:13px">Agent</p><div class="input">KJ Mobile Money · Ekosodin</div></div>
+          <span class="btn" data-submit>Submit report</span>
+        </div>
+        <div class="card" data-trail>
+          <h4>Dispute trail</h4><p>Both of you see every step.</p>
+          <div class="steps" style="margin-top:12px">
+            <div class="step" data-st><b>1</b><span>Report filed · TRX-8F2K-41Q9</span></div>
+            <div class="step" data-st><b>2</b><span>Agent notified</span></div>
+            <div class="step" data-st><b>3</b><span>Bank check in progress</span></div>
+            <div class="step" data-st><b>4</b><span>Resolved</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. assistant -->
+    <section class="scene" id="s4">
+      <h1 class="h">Ask CashDey</h1>
+      <p class="sub">An assistant that explains each step in plain words.</p>
+      <div class="card chat" style="max-width:760px">
+        <div class="msg me" data-m>How does the QR code keep my money safe?</div>
+        <div class="msg bot" data-m><span class="typing" data-typing><i></i><i></i><i></i></span><span data-ans></span></div>
+      </div>
+    </section>
+
+    <div class="toast" data-toast1><span class="ic">✓</span><span>Payment received · ₦20,000<br><small style="opacity:.7">Code used and expired</small></span></div>
+  </div>
+
+  <div class="outro"><div><div class="logo"><img src="../assets/brands/cashdey/logo.png" alt=""></div><h2>CashDey</h2><p>Find cash. Pay by QR. Report safely.</p></div></div>
+</div>
+<script src="kit.js"></script>
+<script>
+  // a fixed QR-looking pattern (decorative)
+  const qr = document.querySelector("[data-qr]");
+  let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  const finder = (x, y, ox, oy) => { const a = x - ox, b = y - oy; if (a < 0 || b < 0 || a > 6 || b > 6) return null; return a === 0 || b === 0 || a === 6 || b === 6 || (a >= 2 && a <= 4 && b >= 2 && b <= 4); };
+  for (let y = 0; y < 21; y++) for (let x = 0; x < 21; x++) {
+    let on = finder(x, y, 0, 0); if (on === null) on = finder(x, y, 14, 0); if (on === null) on = finder(x, y, 0, 14);
+    const gap = (x === 7 && (y < 8 || y > 12)) || (y === 7 && (x < 8 || x > 12)) || (x === 13 && y < 8) || (y === 13 && x < 8);
+    if (on === null) on = gap ? false : rnd() > 0.52;
+    const i = document.createElement("i"); if (!on) i.className = "o"; i.dataset.d = (x + y) * 0.8; qr.appendChild(i);
+  }
+  const cells = [...qr.children];
+  const ans = "Each code works once and only for this payment. Once the agent scans it, it expires, so nobody can reuse it or see your account number.";
+
+  Demo({
+    dur: 18.8, outro: 16.3,
+    shots: [
+      { t: 3.0, kind: "desktop", caption: "Agents with cash near you, on a live map" },
+      { t: 11.9, kind: "desktop", caption: "Reporting a failed transfer, with a dispute trail" },
+      { t: 3.2, kind: "mobile", caption: "Find cash nearby" },
+      { t: 7.2, kind: "mobile", caption: "Pay with a one-time QR code" },
+      { t: 12.2, kind: "mobile", caption: "Report a failed transfer" },
+    ],
+    scenes: [
+      { el: "#s1", start: 0, end: 4.4, caption: "Find agents with cash near you",
+        cursor: [{ t: 1.4, to: "[data-sel]" }, { t: 2.5, to: "[data-sel]", click: true }, { t: 3.5, to: "[data-go]", click: true }],
+        draw(lt, H, n) {
+          H.stagger([...n.querySelectorAll("[data-pin]")], lt, 0.4, 0.14);
+          H.stagger([...n.querySelectorAll("[data-agent]")], lt, 0.6, 0.12);
+          n.querySelector("[data-sel]").style.transform += ` scale(${1 + 0.12 * H.ease(H.seg(lt, 2.5, 2.8))})`;
+        } },
+      { el: "#s2", start: 4.4, end: 8.8, caption: "Pay with a one-time QR code",
+        cursor: [{ t: 3.0, x: 760, y: 560 }],
+        draw(lt, H) {
+          cells.forEach((c) => { const p = H.ease(H.seg(lt, 0.3 + c.dataset.d * 0.035, 0.6 + c.dataset.d * 0.035)); c.style.opacity = p; });
+          document.querySelector("[data-timer]").textContent = "0:" + String(59 - Math.floor(H.clamp(lt - 0.5, 0, 9))).padStart(2, "0");
+          H.toast(document.querySelector("[data-toast1]"), lt, 2.8, 1.4);
+        } },
+      { el: "#s3", start: 8.8, end: 13.2, caption: "Report a failed transfer safely",
+        cursor: [{ t: 0.6, to: "[data-ref]" }, { t: 2.2, to: "[data-submit]", click: true }],
+        draw(lt, H, n) {
+          H.type(n.querySelector("[data-ref]"), "TRX-8F2K-41Q9", lt, 0.5, 14);
+          H.pop(n.querySelector("[data-trail]"), lt, 2.3);
+          n.querySelectorAll("[data-st]").forEach((s, i) => H.cls(s, "on", lt > 2.6 + i * 0.45 && i < 3));
+        } },
+      { el: "#s4", start: 13.2, end: 16.3, caption: "An assistant that explains every step",
+        draw(lt, H, n) {
+          const m = n.querySelectorAll("[data-m]");
+          H.pop(m[0], lt, 0.3); H.pop(m[1], lt, 0.8);
+          n.querySelector("[data-typing]").style.display = lt < 1.3 ? "inline-flex" : "none";
+          H.type(n.querySelector("[data-ans]"), ans, lt, 1.3, 70);
+        } },
+    ],
+  });
+</script>
+</body></html>

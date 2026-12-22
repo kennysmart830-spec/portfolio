@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Kinora demo</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css">
+<style>
+  :root { --acc: #ff453a; --acc-ink: #fff; --amber: #e2b48a; --bg: #070708; --card: #0e0e10; --card-2: #17171a; --fg: #e8e8e6; --display: "Cormorant Garamond", serif; }
+  .h { font-weight: 500; font-size: 52px; } .m .h { font-size: 34px; }
+  .h em { color: var(--acc); }
+  .thumb { position: relative; height: 330px; border-radius: 16px; overflow: hidden; background: linear-gradient(160deg, #2a1410 0%, #7a2a14 35%, #e0873c 70%, #f6c56b 100%); }
+  .m .thumb { height: 210px; }
+  .thumb::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 55%, rgba(0,0,0,.65)); }
+  .sun { position: absolute; width: 120px; height: 120px; border-radius: 50%; background: #ffd37a; left: 62%; top: 26%; filter: blur(2px); box-shadow: 0 0 80px #ffb347; }
+  .hill { position: absolute; left: -10%; right: -10%; bottom: -30px; height: 140px; border-radius: 50% 50% 0 0; background: #1a0d0a; }
+  .figure { position: absolute; left: 30%; bottom: 60px; width: 22px; height: 70px; border-radius: 10px 10px 4px 4px; background: #120807; }
+  .play { position: absolute; left: 22px; bottom: 18px; z-index: 2; color: #fff; font: 600 15px/1.2 var(--sans); }
+  .swatches { display: flex; gap: 8px; }
+  .swatches i { width: 52px; height: 52px; border-radius: 12px; opacity: 0; }
+  .m .swatches i { width: 42px; height: 42px; }
+  .meter { display: grid; grid-template-columns: 130px 1fr 48px; gap: 12px; align-items: center; font-size: 14px; }
+  .meter .muted { font-size: 13px; }
+  .wave { display: flex; align-items: flex-end; gap: 4px; height: 70px; }
+  .wave i { flex: 1; background: var(--acc); border-radius: 3px; opacity: .85; }
+  .card .story { font: 500 34px/1.4 var(--display); color: var(--fg); }
+  .m .card .story { font-size: 22px; }
+  .shot { display: grid; grid-template-columns: 70px 1fr auto; gap: 14px; align-items: start; opacity: 0; }
+  .shot .n { font: 700 13px/1 var(--mono); color: var(--acc); padding-top: 4px; }
+  .shot p { margin: 0; font-size: 14px; color: var(--fg); } .shot small { color: var(--muted); }
+  .m .shot { grid-template-columns: 44px 1fr; } .m .shot .btn { display: none; }
+  .avatar { background: linear-gradient(135deg, #e2b48a, #5e8c84); }
+</style></head>
+<body>
+<div class="stage">
+  <div class="app">
+    <div class="top">
+      <div class="brand" style="font:500 26px/1 var(--display)"><img src="../assets/brands/kinora/logo.png" alt="">Kinora</div>
+      <div class="nav"><span>Studio</span><span>Library</span><span>Pricing</span></div>
+      <span class="btn" style="padding:9px 14px;font-size:14px">New project</span>
+    </div>
+
+    <section class="scene" id="s1">
+      <h1 class="h">Every great video has <em>DNA.</em></h1>
+      <p class="sub">Paste a video you love. Kinora reads how it was made.</p>
+      <div class="grid side">
+        <div class="stack">
+          <div class="input mono"><span class="muted">🔗</span><span data-url></span><span class="caret"></span></div>
+          <div class="row"><span class="btn" data-decode>Decode style</span><span class="muted" style="font-size:14px">3 free videos a month</span></div>
+          <div class="thumb" data-thumb><div class="sun"></div><div class="hill"></div><div class="figure"></div><span class="play">▶ Golden hour, 0:42</span></div>
+        </div>
+        <div class="card hide-m stack" data-recent>
+          <h4>Recently decoded</h4>
+          <div class="row between"><span>Lagos night drive</span><span class="badge">Neon noir</span></div>
+          <div class="row between"><span>Harmattan morning</span><span class="badge">Soft haze</span></div>
+          <div class="row between"><span>Market day vlog</span><span class="badge">Handheld</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene" id="s2">
+      <h1 class="h">Its style, <em>decoded.</em></h1>
+      <p class="sub">Colour, camera moves, pacing and story shape.</p>
+      <div class="grid g2">
+        <div class="card stack">
+          <h4>Colour palette</h4>
+          <div class="swatches" data-sw><i style="background:#2a1410"></i><i style="background:#7a2a14"></i><i style="background:#e0873c"></i><i style="background:#f6c56b"></i><i style="background:#ffd37a"></i><i style="background:#1a0d0a"></i></div>
+          <h4 style="margin-top:14px">Camera</h4>
+          <div class="meter"><span>Slow push-in</span><div class="bar"><i data-b="78"></i></div><span class="mono muted" data-v="78">0%</span></div>
+          <div class="meter"><span>Handheld</span><div class="bar"><i data-b="24"></i></div><span class="mono muted" data-v="24">0%</span></div>
+          <div class="meter"><span>Wide shots</span><div class="bar"><i data-b="61"></i></div><span class="mono muted" data-v="61">0%</span></div>
+        </div>
+        <div class="card stack">
+          <h4>Pacing</h4><p>Long, calm shots that speed up near the end.</p>
+          <div class="wave" data-wave></div>
+          <h4 style="margin-top:8px">Story shape</h4>
+          <div class="row" style="flex-wrap:wrap;gap:8px" data-tags><span class="badge">Quiet opening</span><span class="badge">Journey</span><span class="badge">Reveal at sunset</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene" id="s3">
+      <h1 class="h">Your own <em>original</em> story.</h1>
+      <p class="sub">Written fresh, in the same style. Nothing copied.</p>
+      <div class="card" style="max-width:900px"><p class="story" data-story></p></div>
+    </section>
+
+    <section class="scene" id="s4">
+      <h1 class="h">Shot by shot, <em>ready to prompt.</em></h1>
+      <p class="sub">Paste each prompt into your AI video tool.</p>
+      <div class="card stack" style="max-width:980px">
+        <div class="shot" data-shot><span class="n">SHOT 1</span><div><p>Wide, slow push-in on a quiet Benin street at dawn, warm haze, long shadows.</p><small>6s · 24mm · golden palette</small></div><span class="btn ghost" data-copy style="padding:8px 12px;font-size:13px">Copy</span></div>
+        <div class="shot" data-shot><span class="n">SHOT 2</span><div><p>Handheld follow of a girl carrying fabric through a busy market, soft focus crowd.</p><small>5s · 35mm · amber light</small></div><span class="btn ghost" style="padding:8px 12px;font-size:13px">Copy</span></div>
+        <div class="shot" data-shot><span class="n">SHOT 3</span><div><p>She unrolls the fabric on a rooftop as the sun sets behind her. Pull back, wide.</p><small>7s · 24mm · sunset reveal</small></div><span class="btn ghost" style="padding:8px 12px;font-size:13px">Copy</span></div>
+      </div>
+    </section>
+
+    <div class="toast" data-toast><span class="ic">✓</span><span>Prompt copied</span></div>
+  </div>
+  <div class="outro"><div><div class="logo"><img src="../assets/brands/kinora/logo.png" alt=""></div><h2>Kinora</h2><p>Decode the style. Tell your story.</p></div></div>
+</div>
+<script src="kit.js"></script>
+<script>
+  const wave = document.querySelector("[data-wave]");
+  const hs = [30, 34, 28, 32, 30, 36, 33, 40, 46, 52, 60, 70, 82, 95];
+  hs.forEach(() => wave.appendChild(document.createElement("i")));
+  const story = "Ada wakes before the city does. She carries her mother's last bolt of fabric across the market, past the noise, up to the one rooftop where the light still feels like hers, and lets the wind open it at sunset.";
+  Demo({
+    dur: 18.6, outro: 16.1,
+    shots: [
+      { t: 2.6, kind: "desktop", caption: "Paste a video you love to decode its style" },
+      { t: 7.4, kind: "desktop", caption: "Colour, camera, pacing and story shape, decoded" },
+      { t: 2.8, kind: "mobile", caption: "Paste a video" },
+      { t: 7.6, kind: "mobile", caption: "Its style, decoded" },
+      { t: 14.8, kind: "mobile", caption: "Shot-by-shot prompts" },
+    ],
+    scenes: [
+      { el: "#s1", start: 0, end: 4.2, caption: "Paste a video you love",
+        cursor: [{ t: 0.6, to: "[data-url]" }, { t: 2.3, to: "[data-decode]", click: true }],
+        draw(lt, H, n) {
+          H.type(n.querySelector("[data-url]"), "youtube.com/watch?v=golden-hour", lt, 0.5, 26);
+          H.pop(n.querySelector("[data-thumb]"), lt, 1.6, 0.5);
+          H.pop(n.querySelector("[data-recent]"), lt, 0.6);
+        } },
+      { el: "#s2", start: 4.2, end: 8.8, caption: "Kinora decodes its style",
+        draw(lt, H, n) {
+          H.stagger([...n.querySelectorAll("[data-sw] i")], lt, 0.4, 0.1, 0.3);
+          n.querySelectorAll("[data-b]").forEach((b, i) => H.width(b, lt, 0.8 + i * 0.25, 2 + i * 0.25, +b.dataset.b));
+          n.querySelectorAll("[data-v]").forEach((v, i) => H.count(v, 0, +v.dataset.v, lt, 0.8 + i * 0.25, 2 + i * 0.25, (x) => Math.round(x) + "%"));
+          [...wave.children].forEach((w, i) => { w.style.height = hs[i] * H.ease(H.seg(lt, 0.9 + i * 0.07, 1.4 + i * 0.07)) + "%"; });
+          H.stagger([...n.querySelectorAll("[data-tags] .badge")], lt, 2.2, 0.2);
+        } },
+      { el: "#s3", start: 8.8, end: 12.6, caption: "An original story in that style",
+        draw(lt, H, n) { H.type(n.querySelector("[data-story]"), story, lt, 0.5, 72); } },
+      { el: "#s4", start: 12.6, end: 16.1, caption: "Shot-by-shot prompts for your AI tool",
+        cursor: [{ t: 1.4, to: "[data-copy]" }, { t: 1.9, to: "[data-copy]", click: true }],
+        draw(lt, H, n) {
+          H.stagger([...n.querySelectorAll("[data-shot]")], lt, 0.3, 0.25);
+          H.toast(document.querySelector("[data-toast]"), lt, 2.0, 1.2);
+        } },
+    ],
+  });
+</script>
+</body></html>
