@@ -522,28 +522,91 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .footer a:hover { color: var(--text); }
 
 /* =========================================================
-   Dev, the mascot (behind flags.mascot)
+   Stack, the mascot (behind flags.mascot): three blocks, front end / back end / data
    ========================================================= */
-.mascot {
-  position: fixed; left: 1rem; bottom: 1rem; z-index: 60;
-  display: flex; align-items: flex-end; gap: 0.5rem;
-  transform: translateY(140%); transition: transform 0.5s var(--ease);
-  pointer-events: none;
+.stack { position: fixed; z-index: 60; width: 64px; pointer-events: none; transition: transform 0.55s var(--ease); }
+.stack.is-in { pointer-events: auto; }
+.stack__svg { width: 64px; height: 77px; overflow: visible; display: block; }
+.stack--bl { left: 18px; bottom: 0; transform: translateY(115%); }
+.stack--br { right: 84px; bottom: 0; transform: translateY(115%); }   /* clear of browser/preview widgets in the corner */
+.stack--l { left: 0; top: 58vh; transform: translateX(-120%); }
+.stack--r { right: 0; top: 46vh; transform: translateX(120%); }
+.stack--bl.is-in, .stack--br.is-in { transform: translateY(10px); }
+.stack--l.is-in { transform: translateX(-14px); }
+.stack--r.is-in { transform: translateX(14px); }
+.stack--l .stack__svg { transform: rotate(90deg); }
+.stack--r .stack__svg { transform: rotate(-90deg); }
+.stack__bubble {
+  position: absolute; bottom: calc(100% + 6px); left: 0; width: max-content; max-width: 220px;
+  padding: 0.5rem 0.7rem; border-radius: 10px; border: 1px solid var(--line-2); background: var(--card);
+  font-size: 0.82rem; line-height: 1.35; color: var(--text); box-shadow: 3px 3px 0 var(--b-yellow);
 }
-.mascot.is-up { transform: none; pointer-events: auto; }
-.mascot__body { width: 58px; height: 70px; cursor: pointer; animation: bob 2.2s ease-in-out infinite; }
-@keyframes bob { 50% { transform: translateY(-4px); } }
-.mascot__eye { animation: blink 4s infinite; transform-box: fill-box; transform-origin: center; }
-@keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
-.mascot__bubble {
-  position: relative; max-width: 220px; margin-bottom: 2.4rem;
-  padding: 0.55rem 0.75rem; border-radius: 10px; border: 1px solid var(--line-2);
-  background: var(--card); font-size: 0.84rem; line-height: 1.35;
-  box-shadow: 3px 3px 0 var(--b-yellow);
+.stack--br .stack__bubble, .stack--r .stack__bubble { left: auto; right: 0; }
+.stack--l .stack__bubble, .stack--r .stack__bubble { bottom: calc(100% - 4px); }
+.stack__bubble a { border-bottom: 1px solid var(--safelight); }
+.stack__close {
+  position: absolute; top: -8px; right: -10px; z-index: 2; width: 22px; height: 22px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--ink); color: var(--ink-text); font-size: 13px; line-height: 1;
+  opacity: 0; transition: opacity 0.2s;
 }
-.mascot__bubble a { border-bottom: 1px solid var(--safelight); }
-.mascot__close { position: absolute; top: -9px; right: -9px; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: var(--ink-text); font-size: 12px; line-height: 1; }
-@media (max-width: 520px) { .mascot { left: 0.6rem; bottom: 0.6rem; } .mascot__body { width: 46px; height: 56px; } }
+.stack.is-in .stack__close { opacity: 1; }
+.stack--r .stack__close, .stack--br .stack__close { right: auto; left: -10px; }
+.stack--l .stack__close, .stack--r .stack__close { top: -4px; }
+
+/* idle life */
+.stack .s-eye { transform-box: fill-box; transform-origin: center; animation: s-blink 3.6s infinite; }
+@keyframes s-blink { 0%, 90%, 100% { transform: scaleY(1); } 94% { transform: scaleY(0.15); } }
+.stack.is-in .s-head { animation: s-bob 1.6s ease-in-out infinite; transform-box: fill-box; }
+@keyframes s-bob { 50% { transform: translateY(-1.5px); } }
+
+/* props: only the current action's prop shows */
+.stack .p { opacity: 0; }
+.stack.act-cables .p-cables, .stack.act-bug .p-bug, .stack.act-blueprint .p-blueprint, .stack.act-block .p-block, .stack.act-mic .p-mic { opacity: 1; }
+.stack .p *, .stack .s-arm { transform-box: fill-box; }
+
+/* 1. connect two cables */
+.stack.is-in.act-cables .plug-l { animation: s-plugL 2.2s 0.5s var(--ease) both; }
+.stack.is-in.act-cables .plug-r { animation: s-plugR 2.2s 0.5s var(--ease) both; }
+.stack.is-in.act-cables .spark { animation: s-spark 2.2s 0.5s both; transform-origin: center; }
+@keyframes s-plugL { 0%, 15% { transform: none; } 55%, 100% { transform: translate(26px, -36px); } }
+@keyframes s-plugR { 0%, 15% { transform: none; } 55%, 100% { transform: translate(-26px, -36px); } }
+@keyframes s-spark { 0%, 55% { opacity: 0; transform: scale(0.2); } 65% { opacity: 1; transform: scale(1.2); } 85% { opacity: 1; transform: scale(1); } 100% { opacity: 0; } }
+.stack.is-in.act-cables .s-arm-l { animation: s-armUpL 2.2s 0.5s var(--ease) both; transform-origin: right center; }
+.stack.is-in.act-cables .s-arm-r { animation: s-armUpR 2.2s 0.5s var(--ease) both; transform-origin: left center; }
+@keyframes s-armUpL { 15%, 100% { transform: rotate(40deg); } }
+@keyframes s-armUpR { 15%, 100% { transform: rotate(-40deg); } }
+
+/* 2. inspect a bug */
+.stack.is-in.act-bug .glass { animation: s-glass 2.6s 0.4s ease-in-out both; }
+.stack.is-in.act-bug .bug { animation: s-bug 2.6s 0.4s both; transform-origin: center; }
+@keyframes s-glass { 0% { transform: translate(-6px, -4px); } 35% { transform: translate(10px, 6px); } 55% { transform: translate(8px, 5px) scale(1.15); } 75%, 100% { transform: translate(10px, 6px); } }
+@keyframes s-bug { 0%, 60% { opacity: 1; transform: none; } 70% { transform: translate(2px, -3px) rotate(20deg); } 100% { opacity: 0; transform: translate(10px, -10px) scale(0.3); } }
+.stack.is-in.act-bug .s-arm-r { animation: s-armUpR 2.6s 0.4s both; transform-origin: left center; }
+
+/* 3. unroll a blueprint */
+.stack.is-in.act-blueprint .roll { animation: s-roll 2.4s 0.4s var(--ease) both; transform-origin: right center; }
+@keyframes s-roll { 0% { transform: scaleX(0.08); } 45%, 100% { transform: scaleX(1); } }
+.stack.is-in.act-blueprint .s-arm-l { animation: s-armUpL 2.4s 0.4s both; transform-origin: right center; }
+
+/* 4. snap a block into place */
+.stack.is-in.act-block .brick { animation: s-brick 2.2s 0.4s var(--ease) both; }
+@keyframes s-brick { 0% { transform: translateY(-40px); opacity: 0; } 40% { transform: translateY(2px); opacity: 1; } 50% { transform: translateY(-3px); } 60%, 100% { transform: translateY(0); } }
+.stack.is-in.act-block .s-head { animation: s-squash 2.2s 0.4s both; transform-origin: bottom center; }
+@keyframes s-squash { 0%, 38% { transform: none; } 44% { transform: scaleY(0.94); } 54%, 100% { transform: none; } }
+
+/* 5. tap the mic and wave */
+.stack.is-in.act-mic .s-arm-r { animation: s-wave 0.5s 0.6s 4 ease-in-out both; transform-origin: left center; }
+@keyframes s-wave { 0%, 100% { transform: rotate(-60deg); } 50% { transform: rotate(-25deg); } }
+.stack.is-in.act-mic .wave1, .stack.is-in.act-mic .wave2 { animation: s-sound 0.9s 0.4s 3 both; }
+.stack.is-in.act-mic .wave2 { animation-delay: 0.55s; }
+@keyframes s-sound { 0% { opacity: 0; } 30% { opacity: 1; } 100% { opacity: 0; transform: translateX(-4px); } }
+
+@media (max-width: 520px) {
+  .stack, .stack__svg { width: 52px; } .stack__svg { height: 62px; }
+  .stack--br { right: 18px; }
+  .stack__bubble { max-width: 180px; font-size: 0.78rem; }
+}
+@media (prefers-reduced-motion: reduce) { .stack { display: none; } }
 
 /* =========================================================
    v3.1: poster first, then the clip; warmer darkroom in dark mode

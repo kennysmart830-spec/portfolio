@@ -416,51 +416,94 @@
 
   fillIcons();
 
-  /* ---------- Dev, the mascot (turn off with flags.mascot = false) ---------- */
+  /* ---------- Stack, the mascot (turn off with flags.mascot = false) ----------
+     Three stacked blocks: front end (head, with a headset mic), back end, data.
+     Every 40-120 s he peeks in from an edge, does one small developer action, then leaves.
+     Never while someone is typing or a form is open; never with reduced motion; × hides him for good. */
   if (FLAGS.mascot && !reduceMotion) {
-    let dismissed = false;
-    try { dismissed = sessionStorage.getItem("dev-hidden") === "1"; } catch (e) { /* ignore */ }
-    if (!dismissed) {
-      const lines = [
-        "Hi, I'm Dev. Everything here was developed slowly, in the dark.",
-        `Psst, watch the <a href="/work/kinora">Kinora</a> demo. It's my favourite.`,
-        `Need something built? <a href="#inquiry" data-dev-inquiry>Send an inquiry</a>.`,
-        "Tip: the sun and moon button up top flips the lights.",
-        `Keno's capstone was <a href="/work/cashdey">CashDey</a>. Cash, found.`,
+    let hidden = false;
+    try { hidden = localStorage.getItem("stack-hidden") === "1"; } catch (e) { /* ignore */ }
+    if (!hidden) {
+      const ACTS = [
+        { id: "cables", line: "Connecting two tools. That's automation." },
+        { id: "bug", line: "Found a tiny bug. Fixed before you'd notice." },
+        { id: "blueprint", line: "Big picture first, then the details." },
+        { id: "block", line: "One more block, snapped in place." },
+        { id: "mic", line: `Hi! Need something built? <a href="#inquiry" data-stack-inquiry>Tell Keno</a>.` },
       ];
+      const EDGES = ["bl", "br", "l", "r"];
       const m = document.createElement("div");
-      m.className = "mascot";
-      m.setAttribute("role", "status");
+      m.className = "stack";
+      m.setAttribute("aria-live", "polite");
       m.innerHTML = `
-        <svg class="mascot__body" viewBox="0 0 58 70" aria-hidden="true">
-          <rect x="10" y="3" width="38" height="9" rx="2" fill="var(--b-yellow)" stroke="#111" stroke-width="2"/>
-          <rect x="24" y="0" width="10" height="5" rx="1.5" fill="#111"/>
-          <rect x="6" y="11" width="46" height="50" rx="8" fill="var(--safelight)" stroke="#111" stroke-width="2.2"/>
-          <rect x="6" y="26" width="46" height="9" fill="#111" opacity=".18"/>
-          <rect class="mascot__eye" x="17" y="38" width="7" height="9" rx="2" fill="#111"/>
-          <rect class="mascot__eye" x="34" y="38" width="7" height="9" rx="2" fill="#111"/>
-          <path d="M24 52q5 4 10 0" stroke="#111" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-          <rect x="12" y="61" width="10" height="7" rx="2" fill="#111"/><rect x="36" y="61" width="10" height="7" rx="2" fill="#111"/>
-        </svg>
-        <div class="mascot__bubble"><span data-line></span><button class="mascot__close" type="button" aria-label="Hide Dev">×</button></div>`;
+        <div class="stack__bubble" hidden><span data-line></span></div>
+        <button class="stack__close" type="button" aria-label="Hide the mascot">×</button>
+        <svg class="stack__svg" viewBox="0 0 80 96" role="img" aria-label="Stack, the site's mascot">
+          <ellipse cx="40" cy="92" rx="22" ry="3" fill="#000" opacity=".18"/>
+          <!-- data block (feet) -->
+          <g class="s-data"><rect x="20" y="66" width="40" height="22" rx="7" fill="var(--b-green)" stroke="#111" stroke-width="2.4"/>
+            <ellipse cx="40" cy="73" rx="9" ry="2.6" fill="none" stroke="#111" stroke-width="1.6" opacity=".55"/><path d="M31 73v6q9 4 18 0v-6" fill="none" stroke="#111" stroke-width="1.6" opacity=".55"/></g>
+          <!-- back end block (body + arms) -->
+          <g class="s-body"><rect x="17" y="44" width="46" height="24" rx="7" fill="var(--b-yellow)" stroke="#111" stroke-width="2.4"/>
+            <path d="M28 52l-4 4 4 4M52 52l4 4-4 4" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+          <rect class="s-arm s-arm-l" x="8" y="48" width="11" height="7" rx="3.5" fill="var(--b-yellow)" stroke="#111" stroke-width="2"/>
+          <rect class="s-arm s-arm-r" x="61" y="48" width="11" height="7" rx="3.5" fill="var(--b-yellow)" stroke="#111" stroke-width="2"/>
+          <!-- front end block (head) with dot eyes and headset mic -->
+          <g class="s-head"><rect x="14" y="12" width="52" height="34" rx="9" fill="var(--b-blue)" stroke="#111" stroke-width="2.4"/>
+            <rect x="20" y="17" width="40" height="5" rx="2.5" fill="#111" opacity=".16"/>
+            <circle class="s-eye" cx="32" cy="31" r="3.2" fill="#111"/><circle class="s-eye" cx="48" cy="31" r="3.2" fill="#111"/>
+            <path d="M35 38q5 3 10 0" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round"/>
+            <path d="M14 24q-5 0-5 7v3" fill="none" stroke="#111" stroke-width="2.4"/><rect x="5" y="25" width="7" height="11" rx="3" fill="#111"/>
+            <path class="s-mic" d="M8 36q0 7 16 6" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round"/><circle class="s-mic" cx="25" cy="42" r="2.6" fill="var(--safelight)" stroke="#111" stroke-width="1.4"/></g>
+          <!-- props, one per action -->
+          <g class="p p-cables"><path d="M-14 60q10-14 22-8" fill="none" stroke="var(--safelight)" stroke-width="3" stroke-linecap="round"/><path d="M94 60q-10-14-22-8" fill="none" stroke="var(--b-pink)" stroke-width="3" stroke-linecap="round"/>
+            <rect class="plug-l" x="2" y="48" width="9" height="7" rx="2" fill="#111"/><rect class="plug-r" x="69" y="48" width="9" height="7" rx="2" fill="#111"/>
+            <path class="spark" d="M40 2l3 6 6-2-4 5 5 4-7-1-2 6-2-6-7 1 5-4-4-5 6 2z" fill="var(--b-yellow)" stroke="#111" stroke-width="1"/></g>
+          <g class="p p-bug"><g class="bug"><ellipse cx="86" cy="34" rx="4" ry="3" fill="#111"/><path d="M82 32l-3-2M82 36l-3 2M90 32l3-2M90 36l3 2" stroke="#111" stroke-width="1.2"/></g>
+            <g class="glass"><circle cx="76" cy="28" r="7" fill="rgba(255,255,255,.35)" stroke="#111" stroke-width="2.2"/><path d="M71 33l-5 9" stroke="#111" stroke-width="3" stroke-linecap="round"/></g></g>
+          <g class="p p-blueprint"><g class="roll"><rect x="-26" y="44" width="34" height="22" rx="2" fill="#2f6fde" stroke="#111" stroke-width="1.8"/>
+            <path d="M-22 50h26M-22 55h18M-22 60h22M-12 46v18" stroke="#cfe0ff" stroke-width="1"/></g></g>
+          <g class="p p-block"><g class="brick"><rect x="30" y="1" width="20" height="11" rx="3" fill="var(--b-pink)" stroke="#111" stroke-width="2"/><circle cx="36" cy="1" r="2.2" fill="var(--b-pink)" stroke="#111" stroke-width="1.4"/><circle cx="44" cy="1" r="2.2" fill="var(--b-pink)" stroke="#111" stroke-width="1.4"/></g></g>
+          <g class="p p-mic"><path class="wave1" d="M2 30q-4 6 0 12" fill="none" stroke="var(--safelight)" stroke-width="2" stroke-linecap="round"/><path class="wave2" d="M-4 26q-6 10 0 20" fill="none" stroke="var(--safelight)" stroke-width="2" stroke-linecap="round"/></g>
+        </svg>`;
       document.body.appendChild(m);
-      let n = 0, hideT;
-      const pop = () => {
-        $("[data-line]", m).innerHTML = lines[n++ % lines.length];
-        $("[data-dev-inquiry]", m)?.addEventListener("click", (e) => { e.preventDefault(); openDialog("inquiry"); });
-        m.classList.add("is-up");
-        clearTimeout(hideT);
-        hideT = setTimeout(() => m.classList.remove("is-up"), 7000);
+      const bubble = m.querySelector(".stack__bubble");
+      let timer, leaveT, count = 0;
+
+      const busy = () => {
+        const a = document.activeElement;
+        return (a && (a.matches("input, textarea, select") || a.isContentEditable)) || !!document.querySelector("dialog[open]") || document.hidden;
       };
-      $(".mascot__body", m).addEventListener("click", pop);
-      $(".mascot__close", m).addEventListener("click", () => {
-        m.classList.remove("is-up");
-        try { sessionStorage.setItem("dev-hidden", "1"); } catch (e) { /* ignore */ }
-        clearInterval(loop);
+      const schedule = (min = 40, max = 120) => { clearTimeout(timer); timer = setTimeout(appear, (min + Math.random() * (max - min)) * 1000); };
+      const leave = () => { m.classList.remove("is-in"); bubble.hidden = true; setTimeout(() => (m.className = "stack"), 600); schedule(); };
+      function appear() {
+        if (busy()) return schedule(10, 25); // try again a little later
+        const act = ACTS[count % ACTS.length];
+        const edge = count === 0 ? "bl" : EDGES[Math.floor(Math.random() * EDGES.length)];
+        count++;
+        m.className = `stack stack--${edge} act-${act.id}`;
+        // a speech bubble only now and then (first visit, then about one in three)
+        const talk = count === 1 || Math.random() < 0.34;
+        bubble.hidden = !talk;
+        if (talk) {
+          bubble.querySelector("[data-line]").innerHTML = act.line;
+          bubble.querySelector("[data-stack-inquiry]")?.addEventListener("click", (e) => { e.preventDefault(); openDialog("inquiry"); leave(); });
+        }
+        requestAnimationFrame(() => requestAnimationFrame(() => m.classList.add("is-in")));
+        clearTimeout(leaveT);
+        leaveT = setTimeout(leave, talk ? 6500 : 4200);
+      }
+      m.querySelector(".stack__close").addEventListener("click", () => {
+        clearTimeout(timer); clearTimeout(leaveT);
+        m.classList.remove("is-in");
+        try { localStorage.setItem("stack-hidden", "1"); } catch (e) { /* ignore */ }
         setTimeout(() => m.remove(), 600);
       });
-      setTimeout(pop, 9000);
-      const loop = setInterval(pop, 55000);
+      // hide at once if someone starts typing while he's out
+      document.addEventListener("focusin", (e) => { if (e.target.matches("input, textarea, select") && m.classList.contains("is-in")) { clearTimeout(leaveT); leave(); } });
+      schedule(12, 20); // first visit soon after the page settles
+      // for checking the actions: showStack(0..4) in the browser console
+      window.showStack = (i = 0) => { count = i; clearTimeout(timer); appear(); };
     }
   }
 })();
