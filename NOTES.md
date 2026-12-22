@@ -4,6 +4,50 @@ Newest session at the top. Update this file at the end of every task or when tol
 
 ---
 
+## 2026-12-22 — branch `main-mwkcyn` (Claude Code, cloud) · Portfolio v3, pull request #3
+
+### What was done
+- Built the v3 brief (`HANDOFF-v3.md`) on top of Duet's content branch `duet/portfolio-v3-content`. All four pages rewritten:
+  - `index.html`, `works.html`, `work.html` and the new `writing.html` (/writing/<slug> rewrite added in `vercel.json`)
+  - new `styles.css` and `script.js`; everything still comes from `assets/data.js`
+- Speed: no loader, no Lenis, native scrolling, almost no reveal animations. Compact layout with playful block accents. Sun/moon toggle (system default, remembered).
+- Hero: Scroll cue below the buttons, Email me is a mailto, Nigeria pin, live Lagos clock, "Open to remote work…".
+- Works: the six projects in data order, with Personal/Client, Solo/Team and Mobile first labels. Repo links, with a "private repository" note for Keno's own repos. Melissa Branded repo set to jonathandestinec/melissa-branded (public team repo).
+- Project pages: clip, text, tools, desktop and phone screenshots (`shots` in data.js), Book a call / Email, next project, "Read the story".
+- Six new 18-second looping demo clips, about 200 KB each.
+  - Sources are in `demos/` (not published); `node demos/record.js` rebuilds clips, posters and screenshots.
+  - Demos are simulated app screens built from the project descriptions, not recordings of the real apps.
+- How I work: phone take-apart/reassemble animation replaces the photo.
+- Forms:
+  - Inquiry → `api/inquiry.js` → Resend → thank-you + Back to home.
+  - Book a call → same function + WhatsApp prefilled.
+  - Without the key, Inquiry offers "Email it to me instead".
+- GitHub calendar: `api/github.js` reads GitHub's public calendar and caches it for 6 h. Checked on the preview with live data.
+- Writing section and pages, capstone line, certificate button (hidden until set), social icons (empty ones hidden), Dev the mascot behind `flags.mascot`.
+- Removed unused `assets/media/pos-film.jpg`.
+
+### Links
+- Pull request (not merged): https://github.com/kennysmart830-spec/portfolio/pull/3
+- Preview: https://portfolio-git-main-mwkcyn-kennysmart830-3057.vercel.app (Vercel login may be needed)
+
+### Keno must provide
+- Vercel → Settings → Environment Variables: `RESEND_API_KEY` and `INQUIRY_TO` (inbox for form messages); optional `INQUIRY_FROM` on a Resend-verified domain. Then redeploy.
+- X, YouTube, Telegram, Facebook, Discord links; certificate file (`achievements[0].certificate`); `resume.pdf`.
+- Optional: GitHub → Settings → Public profile → "Include private contributions on my profile", or the calendar stays nearly empty (29 public contributions now).
+- Yes/no on Dev the mascot (Duet is asking).
+
+### Not checked
+- Real email sending (no key yet).
+- Real phones (checked with an iPhone 13-sized browser).
+- The demo clips are animations of the described features. Real screenshots can replace the `shots` images any time.
+
+### Next step
+- Duet reviews every page on desktop and mobile and sends findings; fix, repeat until clean. Merge into `main` only when Keno says so.
+
+### Run / test
+- `npx vercel dev` runs the pages, rewrites and functions locally. Or use any static server with `/work.html?p=kinora`.
+- `node demos/record.js [slug]` remakes clips and screenshots (needs Playwright and ffmpeg).
+
 ## 2026-12-22 — branch `duet/portfolio-story` (Claude Duet, cloud)
 
 ### What was done
