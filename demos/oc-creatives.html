@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>OC Creatives demo</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css">
+<style>
+  :root { --acc: #ff8a5b; --acc-ink: #2b0f04; }
+  .pk { position: relative; overflow: hidden; opacity: 0; }
+  .pk .img { height: 150px; border-radius: 10px; margin-bottom: 12px; }
+  .m .pk .img { height: 90px; }
+  .pk ul { margin: 10px 0 0; padding: 0; list-style: none; font-size: 13px; color: var(--muted); }
+  .pk li::before { content: "✓ "; color: var(--acc); font-weight: 700; }
+  .pop { border-color: var(--acc); box-shadow: 0 0 0 3px rgba(255,138,91,.18); }
+  .stepper { display: inline-flex; align-items: center; gap: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .stepper span { padding: 12px 18px; font: 600 18px/1 var(--sans); }
+  .stepper .qty { min-width: 90px; text-align: center; border-inline: 1px solid var(--line); font-family: var(--mono); }
+  .big { font: 700 44px/1 var(--sans); letter-spacing: -.02em; }
+  .m .big { font-size: 30px; } .m .stepper span { padding: 10px 12px; } .m .stepper .qty { min-width: 60px; }
+  .tier { display: grid; grid-template-columns: 1fr auto; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+  .tier.on { color: var(--acc); font-weight: 600; }
+  .gift { display: grid; grid-template-columns: 64px 1fr auto; gap: 12px; align-items: center; opacity: 0; }
+  .gift .img { width: 64px; height: 64px; border-radius: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  td, th { text-align: left; padding: 11px 8px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 500; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
+  tr[data-r] { opacity: 0; }
+  .stat b { display: block; font: 700 30px/1 var(--sans); margin-top: 6px; }
+</style></head>
+<body class="light">
+<div class="stage">
+  <div class="app">
+    <div class="top">
+      <div class="brand"><i>oc</i>OC Creatives</div>
+      <div class="nav"><span>Gifts</span><span>Branding</span><span>Souvenirs</span><span>Track order</span></div>
+      <span class="btn" style="padding:9px 14px;font-size:14px">Cart · 2</span>
+    </div>
+
+    <section class="scene" id="s1">
+      <h1 class="h">Made personal. Made memorable.</h1>
+      <p class="sub">Clear packages for every service, with prices up front.</p>
+      <div class="grid g3">
+        <div class="card pk" data-pk><div class="img" style="background:linear-gradient(135deg,#ffd9c7,#ff8a5b)"></div><h4>Custom gifts</h4><p>Mugs, frames, hampers</p><div class="price">from ₦3,500</div><ul><li>Names and photos</li><li>Gift wrapping</li></ul></div>
+        <div class="card pk" data-pk data-best><div class="img" style="background:linear-gradient(135deg,#d8e7ff,#6f8cff)"></div><h4>Brand kits</h4><p>Logo, cards, packaging</p><div class="price">from ₦45,000</div><ul><li>3 logo ideas</li><li>Print-ready files</li></ul></div>
+        <div class="card pk hide-m" data-pk><div class="img" style="background:linear-gradient(135deg,#dff6e8,#3fbf7f)"></div><h4>Event souvenirs</h4><p>Weddings, launches, owambe</p><div class="price">from ₦1,200/pc</div><ul><li>Bulk prices</li><li>Delivery in Nigeria</li></ul></div>
+      </div>
+    </section>
+
+    <section class="scene" id="s2">
+      <h1 class="h">One piece or a thousand.</h1>
+      <p class="sub">Bulk prices sit right next to the single price.</p>
+      <div class="grid g2">
+        <div class="card stack">
+          <div class="row"><div style="width:84px;height:84px;border-radius:14px;background:linear-gradient(135deg,#fff,#ffd9c7);border:1px solid var(--line)"></div><div><h4>Branded mug</h4><p>Your logo, full colour</p></div></div>
+          <div class="row between"><div class="stepper"><span>−</span><span class="qty" data-qty>1</span><span data-plus>+</span></div><div style="text-align:right"><span class="muted" style="font-size:13px">per piece</span><div class="big" data-unit>₦3,500</div></div></div>
+          <div class="row between"><span class="muted">Total</span><b data-total style="font-size:20px">₦3,500</b></div>
+          <span class="badge ok" data-save style="opacity:0;align-self:start">You save 29% on bulk</span>
+        </div>
+        <div class="card">
+          <h4>Price per piece</h4>
+          <div class="tier" data-t="1"><span>1 – 49</span><span>₦3,500</span></div>
+          <div class="tier" data-t="50"><span>50 – 199</span><span>₦3,000</span></div>
+          <div class="tier" data-t="200"><span>200 – 499</span><span>₦2,700</span></div>
+          <div class="tier" data-t="500"><span>500+</span><span>₦2,500</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene" id="s3">
+      <h1 class="h">Not sure what to get?</h1>
+      <p class="sub">The AI gift advisor suggests options for the occasion and budget.</p>
+      <div class="grid g2">
+        <div class="card chat">
+          <div class="msg me" data-m>Birthday gift for my boss, about ₦30,000</div>
+          <div class="msg bot" data-m>Here are three that fit, all deliverable by Friday:</div>
+        </div>
+        <div class="stack">
+          <div class="card gift" data-g><div class="img" style="background:linear-gradient(135deg,#3a2a20,#b07a4f)"></div><div><h4>Engraved leather notebook</h4><p>With their name in gold</p></div><b>₦18,000</b></div>
+          <div class="card gift" data-g><div class="img" style="background:linear-gradient(135deg,#fff3e6,#ffb38a)"></div><div><h4>Executive gift hamper</h4><p>Wine, chocolate, card</p></div><b>₦28,500</b></div>
+          <div class="card gift" data-g><div class="img" style="background:linear-gradient(135deg,#e6efff,#6f8cff)"></div><div><h4>Custom photo frame</h4><p>Team photo, wood finish</p></div><b>₦12,000</b></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene" id="s4">
+      <h1 class="h">Every order, one dashboard.</h1>
+      <p class="sub">The owner runs it from a phone, no developer needed.</p>
+      <div class="grid g4" style="margin-bottom:16px">
+        <div class="card stat"><span class="muted">Orders today</span><b data-c="14">0</b></div>
+        <div class="card stat"><span class="muted">Revenue</span><b data-c="186500" data-n>₦0</b></div>
+        <div class="card stat hide-m"><span class="muted">In production</span><b data-c="9">0</b></div>
+        <div class="card stat hide-m"><span class="muted">Delivered</span><b data-c="31">0</b></div>
+      </div>
+      <div class="card"><table>
+        <tr><th>Order</th><th>Customer</th><th class="hide-m">Item</th><th>Status</th></tr>
+        <tr data-r><td class="mono">#1042</td><td>Ifeoma A.</td><td class="hide-m">300 branded mugs</td><td><span class="badge warn">In production</span></td></tr>
+        <tr data-r><td class="mono">#1041</td><td>Tunde O.</td><td class="hide-m">Gift hamper</td><td><span class="badge ok">Delivered</span></td></tr>
+        <tr data-r><td class="mono">#1040</td><td>Grace E.</td><td class="hide-m">Wedding souvenirs</td><td><span class="badge">Awaiting payment</span></td></tr>
+      </table></div>
+    </section>
+
+    <div class="toast" data-toast><span class="ic">🔔</span><span>New order #1043<br><small style="opacity:.7">Telegram alert sent to owner</small></span></div>
+  </div>
+  <div class="outro"><div><div class="logo">oc</div><h2>OC Creatives</h2><p>Custom gifts, branding and souvenirs.</p></div></div>
+</div>
+<script src="kit.js"></script>
+<script>
+  const tiers = [[1, 3500], [50, 3000], [200, 2700], [500, 2500]];
+  Demo({
+    dur: 18.6, outro: 16.1,
+    shots: [
+      { t: 2.4, kind: "desktop", caption: "Packages for each service, prices up front" },
+      { t: 15.2, kind: "desktop", caption: "The owner's dashboard: every order in one place" },
+      { t: 2.6, kind: "mobile", caption: "Packages for each service" },
+      { t: 7.9, kind: "mobile", caption: "Bulk prices next to single prices" },
+      { t: 11.4, kind: "mobile", caption: "AI gift advisor" },
+    ],
+    scenes: [
+      { el: "#s1", start: 0, end: 4.0, caption: "Packages for every service",
+        cursor: [{ t: 1.6, to: "[data-best]" }, { t: 2.4, to: "[data-best]", click: true }],
+        draw(lt, H, n) { H.stagger([...n.querySelectorAll("[data-pk]")], lt, 0.3, 0.15, 0.45); H.cls(n.querySelector("[data-best]"), "pop", lt > 2.4); } },
+      { el: "#s2", start: 4.0, end: 8.6, caption: "One piece or a thousand",
+        cursor: [{ t: 0.8, to: "[data-plus]" }, { t: 1.2, to: "[data-plus]", click: true }, { t: 2.0, to: "[data-plus]", click: true }, { t: 2.8, to: "[data-plus]", click: true }],
+        draw(lt, H, n) {
+          const q = lt < 1.2 ? 1 : lt < 2.0 ? 50 : lt < 2.8 ? 200 : 500;
+          const unit = tiers.filter((t) => q >= t[0]).pop()[1];
+          n.querySelector("[data-qty]").textContent = q;
+          n.querySelector("[data-unit]").textContent = "₦" + unit.toLocaleString();
+          n.querySelector("[data-total]").textContent = "₦" + (unit * q).toLocaleString();
+          n.querySelectorAll("[data-t]").forEach((t) => H.cls(t, "on", +t.dataset.t === tiers.filter((x) => q >= x[0]).pop()[0]));
+          H.pop(n.querySelector("[data-save]"), lt, 3.0);
+        } },
+      { el: "#s3", start: 8.6, end: 12.6, caption: "An AI gift advisor",
+        draw(lt, H, n) { const m = n.querySelectorAll("[data-m]"); H.pop(m[0], lt, 0.3); H.pop(m[1], lt, 1.0); H.stagger([...n.querySelectorAll("[data-g]")], lt, 1.4, 0.25); } },
+      { el: "#s4", start: 12.6, end: 16.1, caption: "Every order in one dashboard",
+        draw(lt, H, n) {
+          n.querySelectorAll("[data-c]").forEach((c) => H.count(c, 0, +c.dataset.c, lt, 0.3, 1.4, (v) => (c.hasAttribute("data-n") ? "₦" : "") + Math.round(v).toLocaleString()));
+          H.stagger([...n.querySelectorAll("[data-r]")], lt, 0.6, 0.15);
+          H.toast(document.querySelector("[data-toast]"), lt, 1.8, 1.4);
+        } },
+    ],
+  });
+</script>
+</body></html>

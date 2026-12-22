@@ -5,6 +5,11 @@
    Everything here is public on the live site.
    ========================================================= */
 window.SITE = {
+  /* Switches. Set one to false to turn that feature off everywhere. */
+  flags: {
+    mascot: true, // "Dev", the little film-canister mascot that pops up now and then
+  },
+
   person: {
     name: "Oghenekeno Amratefa",
     short: "Keno",
@@ -49,6 +54,14 @@ window.SITE = {
       tools: ["Next.js", "TypeScript", "Postgres + maps", "Payments (test mode)", "AI assistant"],
       repo: "https://github.com/kennysmart830-spec/cashdey",
       clip: "/assets/clips/pos-cash-app.mp4", poster: "/assets/clips/pos-cash-app.jpg",
+      // screenshots made by demos/record.js from the demo screens
+      shots: [
+        { kind: "desktop", src: "/assets/shots/cashdey/desktop-1.jpg", caption: "Agents with cash near you, on a live map" },
+        { kind: "desktop", src: "/assets/shots/cashdey/desktop-2.jpg", caption: "Reporting a failed transfer, with a dispute trail" },
+        { kind: "mobile", src: "/assets/shots/cashdey/mobile-1.jpg", caption: "Find cash nearby" },
+        { kind: "mobile", src: "/assets/shots/cashdey/mobile-2.jpg", caption: "Pay with a one-time QR code" },
+        { kind: "mobile", src: "/assets/shots/cashdey/mobile-3.jpg", caption: "Report a failed transfer" },
+      ],
     },
     {
       slug: "oc-creatives", name: "OC Creatives", featured: false, kind: "Client project", accent: "#ffb38a",
@@ -59,6 +72,14 @@ window.SITE = {
       tools: ["Next.js", "TypeScript", "Postgres", "AI advisor", "Telegram bot"],
       repo: "https://github.com/kennysmart830-spec/oc-creatives",
       clip: "/assets/clips/gift-studio.mp4", poster: "/assets/clips/gift-studio.jpg",
+      // screenshots made by demos/record.js from the demo screens
+      shots: [
+        { kind: "desktop", src: "/assets/shots/oc-creatives/desktop-1.jpg", caption: "Packages for each service, prices up front" },
+        { kind: "desktop", src: "/assets/shots/oc-creatives/desktop-2.jpg", caption: "The owner's dashboard: every order in one place" },
+        { kind: "mobile", src: "/assets/shots/oc-creatives/mobile-1.jpg", caption: "Packages for each service" },
+        { kind: "mobile", src: "/assets/shots/oc-creatives/mobile-2.jpg", caption: "Bulk prices next to single prices" },
+        { kind: "mobile", src: "/assets/shots/oc-creatives/mobile-3.jpg", caption: "AI gift advisor" },
+      ],
     },
     {
       slug: "kinora", name: "Kinora", featured: true, kind: "Personal project", accent: "#ff5a3c",
@@ -69,6 +90,14 @@ window.SITE = {
       tools: ["Next.js", "TypeScript", "Postgres", "AI", "Data analytics"],
       repo: "https://github.com/kennysmart830-spec/kinora",
       clip: "/assets/clips/kinora.mp4", poster: "/assets/clips/kinora.jpg",
+      // screenshots made by demos/record.js from the demo screens
+      shots: [
+        { kind: "desktop", src: "/assets/shots/kinora/desktop-1.jpg", caption: "Paste a video you love to decode its style" },
+        { kind: "desktop", src: "/assets/shots/kinora/desktop-2.jpg", caption: "Colour, camera, pacing and story shape, decoded" },
+        { kind: "mobile", src: "/assets/shots/kinora/mobile-1.jpg", caption: "Paste a video" },
+        { kind: "mobile", src: "/assets/shots/kinora/mobile-2.jpg", caption: "Its style, decoded" },
+        { kind: "mobile", src: "/assets/shots/kinora/mobile-3.jpg", caption: "Shot-by-shot prompts" },
+      ],
     },
     {
       slug: "maketide", name: "Maketide", featured: false, kind: "Personal project", accent: "#4cc9f0",
@@ -79,6 +108,14 @@ window.SITE = {
       tools: ["Next.js", "TypeScript", "Postgres", "AI assistant"],
       repo: "https://github.com/kennysmart830-spec/MakeTide",
       clip: "/assets/clips/print-marketplace.mp4", poster: "/assets/clips/print-marketplace.jpg",
+      // screenshots made by demos/record.js from the demo screens
+      shots: [
+        { kind: "desktop", src: "/assets/shots/maketide/desktop-1.jpg", caption: "Businesses that deliver to you, side by side" },
+        { kind: "desktop", src: "/assets/shots/maketide/desktop-2.jpg", caption: "A clear quote, ready to accept" },
+        { kind: "mobile", src: "/assets/shots/maketide/mobile-1.jpg", caption: "Find a printer that delivers" },
+        { kind: "mobile", src: "/assets/shots/maketide/mobile-2.jpg", caption: "Send an order with reference images" },
+        { kind: "mobile", src: "/assets/shots/maketide/mobile-3.jpg", caption: "Track it to the door" },
+      ],
     },
     {
       slug: "melissa-branded", name: "Melissa Branded", featured: false, kind: "Client project", accent: "#ff7ac6",
@@ -87,8 +124,16 @@ window.SITE = {
       problem: "Clients kept naming budgets far below the branding they wanted.",
       status: "Pre-launch", team: "Team project", year: "2026", mobileFirst: true,
       tools: ["Next.js", "TypeScript", "Postgres", "AI advisor", "Telegram bot"],
-      repo: "", // TODO: Melissa Branded repo link (not under kennysmart830-spec)
+      repo: "https://github.com/jonathandestinec/melissa-branded", // team repo (public, owned by a teammate)
       clip: "/assets/clips/branding-studio.mp4", poster: "/assets/clips/branding-studio.jpg",
+      // screenshots made by demos/record.js from the demo screens
+      shots: [
+        { kind: "desktop", src: "/assets/shots/melissa-branded/desktop-1.jpg", caption: "Packages with starting prices" },
+        { kind: "desktop", src: "/assets/shots/melissa-branded/desktop-2.jpg", caption: "Owner dashboard with Telegram alerts" },
+        { kind: "mobile", src: "/assets/shots/melissa-branded/mobile-1.jpg", caption: "Prices before clients ask" },
+        { kind: "mobile", src: "/assets/shots/melissa-branded/mobile-2.jpg", caption: "An honest AI advisor" },
+        { kind: "mobile", src: "/assets/shots/melissa-branded/mobile-3.jpg", caption: "Enquiry with a budget check" },
+      ],
     },
     {
       slug: "aidra", name: "Aidra", featured: false, kind: "Personal project", accent: "#d4a85a",
@@ -99,6 +144,14 @@ window.SITE = {
       tools: ["Next.js", "React Native", "TypeScript", "Postgres", "Claude API"],
       repo: "https://github.com/kennysmart830-spec/aidra",
       clip: "/assets/clips/aidra.mp4", poster: "/assets/clips/aidra.jpg",
+      // screenshots made by demos/record.js from the demo screens
+      shots: [
+        { kind: "desktop", src: "/assets/shots/aidra/desktop-1.jpg", caption: "Meetings moved for you, guests told" },
+        { kind: "desktop", src: "/assets/shots/aidra/desktop-2.jpg", caption: "Asks before anything important goes out" },
+        { kind: "mobile", src: "/assets/shots/aidra/mobile-1.jpg", caption: "Talk to it by voice or text" },
+        { kind: "mobile", src: "/assets/shots/aidra/mobile-2.jpg", caption: "An inbox sorted for you" },
+        { kind: "mobile", src: "/assets/shots/aidra/mobile-3.jpg", caption: "You approve what goes out" },
+      ],
     },
   ],
 

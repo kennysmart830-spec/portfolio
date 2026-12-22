@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Maketide demo</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css">
+<style>
+  :root { --acc: #1fa9d6; --acc-ink: #fff; }
+  .biz { display: grid; grid-template-columns: 84px 1fr auto; gap: 14px; align-items: center; opacity: 0; }
+  .biz .img { width: 84px; height: 84px; border-radius: 14px; }
+  .m .biz { grid-template-columns: 60px 1fr; } .m .biz .img { width: 60px; height: 60px; } .m .biz > :last-child { display: none; }
+  .biz.sel { border-color: var(--acc); box-shadow: 0 0 0 3px rgba(31,169,214,.18); }
+  .stars { color: #f5a623; font-size: 13px; }
+  .drop { border: 2px dashed var(--line); border-radius: 14px; padding: 16px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; min-height: 160px; }
+  .drop i { height: 120px; border-radius: 10px; opacity: 0; }
+  .m .drop i { height: 80px; }
+  .quote .big { font: 700 46px/1 var(--sans); letter-spacing: -.02em; margin: 8px 0; }
+  .line { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+  .accepted { background: #1fbf80 !important; color: #fff !important; }
+  .track { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 30px; }
+  .m .track { grid-template-columns: 1fr; gap: 18px; }
+  .track .t { text-align: center; } .m .track .t { text-align: left; display: flex; gap: 12px; align-items: center; }
+  .track .t b { width: 46px; height: 46px; margin: 0 auto 10px; border-radius: 50%; display: grid; place-items: center; background: var(--card-2); border: 2px solid var(--line); font-size: 20px; }
+  .m .track .t b { margin: 0; }
+  .track .t.on b { background: var(--acc); border-color: var(--acc); color: #fff; }
+  .rail { position: absolute; left: 12.5%; right: 12.5%; top: 23px; height: 4px; background: var(--card-2); z-index: -1; }
+  .rail i { display: block; height: 100%; width: 0; background: var(--acc); }
+  .m .rail { display: none; }
+</style></head>
+<body class="light">
+<div class="stage">
+  <div class="app">
+    <div class="top">
+      <div class="brand"><i>M</i>Maketide</div>
+      <div class="nav"><span>Find a printer</span><span>My orders</span><span>For businesses</span></div>
+      <div class="avatar">IA</div>
+    </div>
+
+    <section class="scene" id="s1">
+      <h1 class="h">Good ideas deserve great print.</h1>
+      <p class="sub">Printers, packaging and gift businesses that deliver to you.</p>
+      <div class="input" style="max-width:560px;margin-bottom:16px">📍 <span data-loc></span><span class="caret"></span></div>
+      <div class="grid g2">
+        <div class="card biz sel" data-biz><div class="img" style="background:linear-gradient(135deg,#bde9f7,#1fa9d6)"></div><div><h4>PrintHub Ikeja</h4><p>Flyers, banners, packaging</p><span class="stars">★★★★★</span> <span class="badge ok">Delivers to you</span></div><span class="btn" data-pick style="padding:9px 14px;font-size:14px">Order</span></div>
+        <div class="card biz" data-biz><div class="img" style="background:linear-gradient(135deg,#ffe2c4,#ff9a3c)"></div><div><h4>BoxCraft Lagos</h4><p>Custom boxes and bags</p><span class="stars">★★★★☆</span> <span class="badge ok">Delivers to you</span></div><span class="btn ghost" style="padding:9px 14px;font-size:14px">Order</span></div>
+        <div class="card biz" data-biz><div class="img" style="background:linear-gradient(135deg,#e5dcff,#7b5cff)"></div><div><h4>Gifted Prints</h4><p>Branded gifts</p><span class="stars">★★★★★</span> <span class="badge warn">Pickup only</span></div><span class="btn ghost" style="padding:9px 14px;font-size:14px">Order</span></div>
+        <div class="card biz hide-m" data-biz><div class="img" style="background:linear-gradient(135deg,#d6f5e3,#2fb36f)"></div><div><h4>Ink & Paper Co.</h4><p>Stickers and labels</p><span class="stars">★★★★☆</span> <span class="badge ok">Delivers to you</span></div><span class="btn ghost" style="padding:9px 14px;font-size:14px">Order</span></div>
+      </div>
+    </section>
+
+    <section class="scene" id="s2">
+      <h1 class="h">Send the order, with references.</h1>
+      <p class="sub">Photos and notes stay with the order, not lost in a chat.</p>
+      <div class="grid side">
+        <div class="drop" data-drop>
+          <i style="background:linear-gradient(135deg,#1fa9d6,#bde9f7)"></i><i style="background:linear-gradient(135deg,#ff9a3c,#ffe2c4)"></i><i style="background:linear-gradient(135deg,#7b5cff,#e5dcff)"></i>
+        </div>
+        <div class="card stack">
+          <div><p class="muted" style="margin:0 0 6px;font-size:13px">What should we print?</p><div class="input" style="min-height:96px;align-items:flex-start"><span data-note></span><span class="caret"></span></div></div>
+          <div class="row between"><span class="muted">Quantity</span><b>500 flyers</b></div>
+          <span class="btn" data-send>Send for a quote</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene" id="s3">
+      <h1 class="h">Compare, then accept the quote.</h1>
+      <p class="sub">Clear prices, delivery date included.</p>
+      <div class="card quote" style="max-width:560px">
+        <div class="row between"><h4>PrintHub Ikeja</h4><span class="badge">Quote #Q-318</span></div>
+        <div class="big" data-amt>₦0</div>
+        <div class="line"><span>500 A5 flyers, gloss</span><span>₦42,000</span></div>
+        <div class="line"><span>Delivery to Yaba</span><span>₦3,500</span></div>
+        <div class="line"><span>Ready by</span><span>Thursday</span></div>
+        <div class="row" style="margin-top:16px"><span class="btn" data-accept>Accept quote</span><span class="btn ghost">Ask a question</span></div>
+      </div>
+    </section>
+
+    <section class="scene" id="s4">
+      <h1 class="h">Follow it to your door.</h1>
+      <p class="sub">Order #MT-2207 · 500 A5 flyers</p>
+      <div class="card" style="padding:34px 24px">
+        <div class="track">
+          <div class="rail"><i data-rail></i></div>
+          <div class="t" data-tk><b>✓</b><div><h4>Accepted</h4><p>Mon 10:12</p></div></div>
+          <div class="t" data-tk><b>🖨</b><div><h4>Printing</h4><p>Tue 09:40</p></div></div>
+          <div class="t" data-tk><b>🚚</b><div><h4>Out for delivery</h4><p>Thu 08:15</p></div></div>
+          <div class="t" data-tk><b>📦</b><div><h4>Delivered</h4><p>Thu, by 2pm</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="toast" data-toast><span class="ic">✓</span><span>Quote accepted<br><small style="opacity:.7">PrintHub has started your order</small></span></div>
+  </div>
+  <div class="outro"><div><div class="logo">M</div><h2>Maketide</h2><p>Print, packaging and gifts, delivered.</p></div></div>
+</div>
+<script src="kit.js"></script>
+<script>
+  Demo({
+    dur: 18.6, outro: 16.1,
+    shots: [
+      { t: 2.9, kind: "desktop", caption: "Businesses that deliver to you, side by side" },
+      { t: 11.2, kind: "desktop", caption: "A clear quote, ready to accept" },
+      { t: 2.9, kind: "mobile", caption: "Find a printer that delivers" },
+      { t: 6.6, kind: "mobile", caption: "Send an order with reference images" },
+      { t: 15.2, kind: "mobile", caption: "Track it to the door" },
+    ],
+    scenes: [
+      { el: "#s1", start: 0, end: 4.2, caption: "Find a printer that delivers to you",
+        cursor: [{ t: 0.6, to: "[data-loc]" }, { t: 3.0, to: "[data-pick]", click: true }],
+        draw(lt, H, n) { H.type(n.querySelector("[data-loc]"), "Yaba, Lagos", lt, 0.4, 16); H.stagger([...n.querySelectorAll("[data-biz]")], lt, 1.2, 0.15); } },
+      { el: "#s2", start: 4.2, end: 8.6, caption: "Send an order with reference images",
+        cursor: [{ t: 0.4, to: "[data-drop]" }, { t: 3.3, to: "[data-send]", click: true }],
+        draw(lt, H, n) {
+          H.stagger([...n.querySelectorAll("[data-drop] i")], lt, 0.5, 0.3, 0.45);
+          H.type(n.querySelector("[data-note]"), "500 A5 flyers for our shop launch. Use the blue from photo 1, logo top left.", lt, 1.2, 40);
+        } },
+      { el: "#s3", start: 8.6, end: 12.6, caption: "Accept a clear quote",
+        cursor: [{ t: 2.0, to: "[data-accept]" }, { t: 2.4, to: "[data-accept]", click: true }],
+        draw(lt, H, n) {
+          H.count(n.querySelector("[data-amt]"), 0, 45500, lt, 0.4, 1.4, (v) => "₦" + Math.round(v).toLocaleString());
+          H.cls(n.querySelector("[data-accept]"), "accepted", lt > 2.4);
+          n.querySelector("[data-accept]").textContent = lt > 2.4 ? "Accepted ✓" : "Accept quote";
+          H.toast(document.querySelector("[data-toast]"), lt, 2.5, 1.2);
+        } },
+      { el: "#s4", start: 12.6, end: 16.1, caption: "Follow it to your door",
+        draw(lt, H, n) {
+          n.querySelectorAll("[data-tk]").forEach((t, i) => H.cls(t, "on", lt > 0.5 + i * 0.6));
+          H.width(n.querySelector("[data-rail]"), lt, 0.5, 2.3, 100);
+        } },
+    ],
+  });
+</script>
+</body></html>

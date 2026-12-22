@@ -20,6 +20,10 @@
     {
       "source": "/work/:slug",
       "destination": "/work"
+    },
+    {
+      "source": "/writing/:slug",
+      "destination": "/writing"
     }
   ]
 }
