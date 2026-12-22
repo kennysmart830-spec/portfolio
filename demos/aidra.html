@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Aidra demo</title>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="kit.css">
 <style>
-  :root { --acc: #c99545; --acc-ink: #fff; }
+  :root { --acc: #1e5b4a; --acc-ink: #fff; --amber: #8a5a00; --display: "Fraunces", serif; --sans: "Inter", sans-serif; }
   .mic { width: 92px; height: 92px; border-radius: 50%; background: var(--acc); display: grid; place-items: center; color: #fff; font-size: 34px; margin: 10px auto 18px; box-shadow: 0 0 0 0 rgba(201,149,69,.4); }
   .wave { display: flex; align-items: center; justify-content: center; gap: 5px; height: 60px; }
   .wave i { width: 6px; border-radius: 4px; background: var(--acc); }
@@ -21,12 +21,14 @@
   .confirm { max-width: 600px; margin: 0 auto; border: 2px solid var(--acc); }
   .draft { padding: 14px; border-radius: 12px; background: var(--card-2); font-size: 15px; margin: 12px 0 16px; }
   .done { background: #1fbf80 !important; }
+  .confirm .badge { background: rgba(138,90,0,.12); color: var(--amber); }
+  .avatar { background: linear-gradient(135deg, #e9dcc0, #1e5b4a); color: #fff; }
 </style></head>
 <body class="light">
 <div class="stage">
   <div class="app">
     <div class="top">
-      <div class="brand"><i>A</i>Aidra</div>
+      <div class="brand"><img src="../assets/brands/aidra/logo.png" alt="">Aidra</div>
       <div class="nav"><span>Today</span><span>Calendar</span><span>Inbox</span><span>Travel</span></div>
       <div class="avatar">AO</div>
     </div>
@@ -49,8 +51,8 @@
         <div>1pm</div><div></div><div></div><div></div><div class="d4"></div><div class="d5"></div>
         <div>3pm</div><div></div><div></div><div></div><div class="d4"></div><div class="d5"></div>
         <div>5pm</div><div></div><div></div><div></div><div class="d4"></div><div class="d5"></div>
-        <div class="ev" style="background:#6f8cff;left:66px;top:44px;width:calc((100% - 60px)/5 - 12px);height:46px">Team stand-up<small>9:30</small></div>
-        <div class="ev" style="background:#3fbf7f;left:calc(60px + (100% - 60px)/5 + 6px);top:96px;width:calc((100% - 60px)/5 - 12px);height:50px">Client review<small>11:00</small></div>
+        <div class="ev" style="background:#4f6d8f;left:66px;top:44px;width:calc((100% - 60px)/5 - 12px);height:46px">Team stand-up<small>9:30</small></div>
+        <div class="ev" style="background:#8a5a00;left:calc(60px + (100% - 60px)/5 + 6px);top:96px;width:calc((100% - 60px)/5 - 12px);height:50px">Client review<small>11:00</small></div>
         <div class="ev" data-move style="background:var(--acc);height:50px">Call with Tunde<small data-when>Wed 3:00</small></div>
       </div>
     </section>
@@ -78,7 +80,7 @@
 
     <div class="toast" data-toast><span class="ic">✓</span><span>Moved to Fri 3:00<br><small style="opacity:.7">Tunde has been told</small></span></div>
   </div>
-  <div class="outro"><div><div class="logo">A</div><h2>Aidra</h2><p>Your executive assistant, on phone and desktop.</p></div></div>
+  <div class="outro"><div><div class="logo"><img src="../assets/brands/aidra/logo.png" alt=""></div><h2>Aidra</h2><p>Your executive assistant, on phone and desktop.</p></div></div>
 </div>
 <script src="kit.js"></script>
 <script>
@@ -100,7 +102,7 @@
         draw(lt, H, n) {
           const on = lt > 0.5 && lt < 3.4;
           [...wave.children].forEach((w, i) => { w.style.height = (on ? 10 + Math.abs(Math.sin(lt * 7 + i * 0.6)) * 40 * Math.abs(Math.sin(i * 1.7 + lt)) : 6) + "px"; });
-          n.querySelector("[data-mic]").style.boxShadow = on ? `0 0 0 ${8 + Math.sin(lt * 6) * 6}px rgba(201,149,69,.22)` : "none";
+          n.querySelector("[data-mic]").style.boxShadow = on ? `0 0 0 ${8 + Math.sin(lt * 6) * 6}px rgba(30,91,74,.18)` : "none";
           H.type(n.querySelector("[data-said]"), "“Move my 3pm call with Tunde to Friday, same time, and let him know.”", lt, 0.7, 28);
         } },
       { el: "#s2", start: 4.4, end: 8.8, caption: "Your calendar, handled",

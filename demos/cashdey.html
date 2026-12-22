@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>CashDey demo</title>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="kit.css">
 <style>
-  :root { --acc: #2ee59d; --acc-ink: #06281b; --bg: #0b0f0d; --card: #121915; --card-2: #1a231e; }
+  :root { --acc: #1e4fd8; --acc-ink: #fff; --gold: #ffc23d; --ok: #4be3a0; --bg: #050e24; --card: #0b1d45; --card-2: #102a5f; --fg: #f5f7ff; --muted: #9fb0d8; --line: rgba(255,255,255,.1); --display: "Manrope", sans-serif; --sans: "Plus Jakarta Sans", sans-serif; }
   .map { position: relative; height: 560px; border-radius: 16px; overflow: hidden; background: #0f1512; border: 1px solid var(--line); }
   .m .map { height: 330px; }
   .road { position: absolute; background: #1d2621; }
@@ -24,12 +24,21 @@
   .amount { font: 700 48px/1 var(--sans); letter-spacing: -.02em; margin: 6px 0 16px; }
   .m .amount { font-size: 38px; }
   .timer { font: 600 15px/1 var(--mono); color: var(--acc); }
+  .btn:not(.ghost) { background: linear-gradient(135deg, #1e4fd8, #3c6cf2); }
+  .badge.ok { background: rgba(75,227,160,.14); color: var(--ok); }
+  .map { background: #071636; } .road { background: #0f2552; }
+  .pin.cash i { background: var(--ok); } .pin.cash span { color: var(--ok); }
+  .pin.sel span { background: var(--gold); color: #1a1200; } .pin.sel i { background: var(--gold); }
+  .you { background: var(--gold) !important; box-shadow: 0 0 0 10px rgba(255,194,61,.18) !important; }
+  .agent.sel { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(255,194,61,.15); }
+  .timer { color: var(--gold); } .avatar { background: linear-gradient(135deg, #ffc23d, #ffde85); }
+  .msg.me { background: #1e4fd8; color: #fff; }
 </style></head>
 <body>
 <div class="stage">
   <div class="app">
     <div class="top">
-      <div class="brand"><i>₦</i>CashDey</div>
+      <div class="brand"><img src="../assets/brands/cashdey/logo.png" alt="">CashDey</div>
       <div class="nav"><span>Find cash</span><span>Pay</span><span>Reports</span><span>Help</span></div>
       <div class="avatar">AO</div>
     </div>
@@ -108,7 +117,7 @@
     <div class="toast" data-toast1><span class="ic">✓</span><span>Payment received · ₦20,000<br><small style="opacity:.7">Code used and expired</small></span></div>
   </div>
 
-  <div class="outro"><div><div class="logo">₦</div><h2>CashDey</h2><p>Find cash. Pay by QR. Report safely.</p></div></div>
+  <div class="outro"><div><div class="logo"><img src="../assets/brands/cashdey/logo.png" alt=""></div><h2>CashDey</h2><p>Find cash. Pay by QR. Report safely.</p></div></div>
 </div>
 <script src="kit.js"></script>
 <script>

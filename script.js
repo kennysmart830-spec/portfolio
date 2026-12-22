@@ -101,10 +101,11 @@
 
   /* ---------- helpers for projects ---------- */
   const projectUrl = (p) => "/work/" + p.slug;
+  const accent = (p) => (p && p.brand && p.brand.accent) || (p && p.accent) || "var(--safelight)"; // each project's real brand colour
   const postUrl = (w) => "/writing/" + w.slug;
   const isPrivateRepo = (p) => p.repo && p.repoPublic === false;
   const labels = (p) => `
-    <span class="chip chip--kind" style="--c:${esc(p.accent)}">${esc((p.kind || "").replace(" project", ""))}</span>
+    <span class="chip chip--kind" style="--c:${esc(accent(p))}">${esc((p.kind || "").replace(" project", ""))}</span>
     <span class="chip">${esc(p.team === "Team project" ? "Team" : p.team || "Solo")}</span>
     ${p.mobileFirst ? `<span class="chip chip--mobile">${icon("mobile")}Mobile first</span>` : ""}`;
   const media = (p, cls = "") => {
@@ -139,7 +140,7 @@
 
   /* ---------- works grid ---------- */
   const workCard = (p) => `
-    <article class="work" data-kind="${esc(p.kind)}" style="--c:${esc(p.accent)}">
+    <article class="work" data-kind="${esc(p.kind)}" style="--c:${esc(accent(p))}">
       <div class="work__media">${media(p)}</div>
       <div class="work__body">
         <div class="work__top"><h3><a class="work__stretch" href="${projectUrl(p)}">${esc(p.name)}</a></h3><span class="work__year">${esc(p.year)}</span></div>
@@ -269,7 +270,7 @@
     if (!WRITING.length) $("#writing")?.setAttribute("hidden", "");
     posts.innerHTML = WRITING.map((w) => {
       const p = PROJECTS.find((x) => x.slug === w.project);
-      return `<a class="post" href="${postUrl(w)}" style="--c:${esc(p?.accent || "var(--safelight)")}">
+      return `<a class="post" href="${postUrl(w)}" style="--c:${esc(accent(p))}">
         <span class="post__meta">${esc(p ? p.name : "Note")} · ${esc(w.minutes)} min read</span>
         <h3>${esc(w.title)}</h3>
         <p>${esc((w.body[0] || "").slice(0, 150))}…</p>
@@ -297,7 +298,7 @@
     if (p) {
       document.title = `${p.name} · Oghenekeno Amratefa (Keno)`;
       const c = (k) => $(`[data-c="${k}"]`);
-      document.body.style.setProperty("--c", p.accent);
+      document.body.style.setProperty("--c", accent(p));
       c("chips").innerHTML = labels(p);
       c("name").textContent = p.name;
       c("tagline").textContent = p.tagline;
@@ -309,7 +310,7 @@
         p.repo && isPrivateRepo(p) ? `<span class="chip private-note">${icon("lock").replace("<svg", '<svg style="width:12px;height:12px"')}Private repository</span>` : "",
         post ? `<a class="link" href="${postUrl(post)}">${icon("read").replace("<svg", '<svg style="width:15px;height:15px"')}Read the story</a>` : "",
       ].join("");
-      c("demo").style.setProperty("--c", p.accent);
+      c("demo").style.setProperty("--c", accent(p));
       c("demo").innerHTML = media(p);
       watchVideos(c("demo"));
       c("what").textContent = p.what;
@@ -321,7 +322,7 @@
         const phone = shots.filter((x) => x.kind === "mobile");
         c("shots").innerHTML = `
           ${desk.length ? `<div class="shots__desk">${desk.map((x) => `<figure class="shot"><div class="frame-desk"><div class="frame-desk__bar"><i></i><i></i><i></i></div><img src="${esc(x.src)}" alt="${esc(x.caption)}" loading="lazy" decoding="async" /></div><figcaption>${esc(x.caption)}</figcaption></figure>`).join("")}</div>` : ""}
-          ${phone.length ? `<div class="shots__phones">${phone.map((x) => `<figure class="shot"><div class="frame-phone" style="--c:${esc(p.accent)}"><img src="${esc(x.src)}" alt="${esc(x.caption)}" loading="lazy" decoding="async" /></div><figcaption>${esc(x.caption)}</figcaption></figure>`).join("")}</div>` : ""}`;
+          ${phone.length ? `<div class="shots__phones">${phone.map((x) => `<figure class="shot"><div class="frame-phone" style="--c:${esc(accent(p))}"><img src="${esc(x.src)}" alt="${esc(x.caption)}" loading="lazy" decoding="async" /></div><figcaption>${esc(x.caption)}</figcaption></figure>`).join("")}</div>` : ""}`;
         c("shots-wrap").hidden = false;
       }
       const next = PROJECTS[(i + 1) % PROJECTS.length];

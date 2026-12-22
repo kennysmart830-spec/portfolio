@@ -21,6 +21,7 @@ body { font: 400 16px/1.45 var(--sans); color: var(--fg); -webkit-font-smoothing
 .top { display: flex; align-items: center; justify-content: space-between; padding: 18px 28px; border-bottom: 1px solid var(--line); }
 .m .top { padding: 14px 18px; }
 .brand { display: flex; align-items: center; gap: 10px; font: 600 19px/1 var(--display); letter-spacing: -.01em; }
+.brand img { width: 30px; height: 30px; border-radius: 8px; object-fit: contain; }
 .brand i { width: 26px; height: 26px; border-radius: 8px; background: var(--acc); display: grid; place-items: center; color: var(--acc-ink); font: 700 13px/1 var(--sans); font-style: normal; }
 .nav { display: flex; gap: 22px; color: var(--muted); font-size: 14px; }
 .m .nav { display: none; }
@@ -43,7 +44,7 @@ body { font: 400 16px/1.45 var(--sans); color: var(--fg); -webkit-font-smoothing
 .card h4 { margin: 0 0 4px; font: 600 17px/1.2 var(--sans); }
 .card p { margin: 0; color: var(--muted); font-size: 14px; }
 .price { font: 600 26px/1 var(--display); margin: 10px 0 6px; }
-.btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 10px; background: var(--acc); color: var(--acc-ink); font: 600 15px/1 var(--sans); border: 0; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: var(--btn-r, 10px); background: var(--acc); color: var(--acc-ink); font: 600 15px/1 var(--sans); border: 0; }
 .btn.ghost { background: transparent; color: var(--fg); border: 1px solid var(--line); }
 .badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px; border-radius: 999px; font: 600 12px/1 var(--sans); background: color-mix(in srgb, var(--acc) 18%, transparent); color: var(--acc); }
 .badge.ok { background: rgba(46,229,157,.16); color: #1fbf80; }
@@ -94,3 +95,6 @@ body { font: 400 16px/1.45 var(--sans); color: var(--fg); -webkit-font-smoothing
 .outro .logo { width: 96px; height: 96px; border-radius: 26px; margin: 0 auto 22px; display: grid; place-items: center; background: var(--acc); color: var(--acc-ink); font: 700 44px/1 var(--display); box-shadow: 8px 8px 0 color-mix(in srgb, var(--fg) 85%, transparent); }
 .outro h2 { margin: 0; font: 600 64px/1 var(--display); letter-spacing: -.02em; }
 .outro p { margin: 12px 0 0; color: var(--muted); font-size: 20px; }
+.outro .logo img { width: 100%; height: 100%; object-fit: contain; border-radius: inherit; display: block; }
+.outro .logo.plain { background: var(--card); padding: 10px; }
+.outro .wm { width: 340px; height: auto; margin: 0 auto 8px; display: block; }

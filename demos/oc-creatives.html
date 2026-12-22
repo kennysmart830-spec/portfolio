@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>OC Creatives demo</title>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="kit.css">
 <style>
-  :root { --acc: #ff8a5b; --acc-ink: #2b0f04; }
+  :root { --acc: #0b3f86; --acc-ink: #fff; --clay: #b4532f; --bg: #f2eee6; --card: #fcfbf7; --card-2: #efe9dd; --fg: #0a1a3f; --muted: #5a6480; --display: "Fraunces", serif; --sans: "Plus Jakarta Sans", sans-serif; --r: 20px; --btn-r: 999px; }
   .pk { position: relative; overflow: hidden; opacity: 0; }
   .pk .img { height: 150px; border-radius: 10px; margin-bottom: 12px; }
   .m .pk .img { height: 90px; }
@@ -24,12 +24,15 @@
   th { color: var(--muted); font-weight: 500; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
   tr[data-r] { opacity: 0; }
   .stat b { display: block; font: 700 30px/1 var(--sans); margin-top: 6px; }
+  .pop { border-color: var(--acc); box-shadow: 0 0 0 3px rgba(11,63,134,.16); }
+  .pk li::before { color: var(--clay); } .tier.on { color: var(--clay); }
+  .msg.me { background: var(--acc); color: #fff; } .toast .ic { background: var(--clay); color: #fff; }
 </style></head>
 <body class="light">
 <div class="stage">
   <div class="app">
     <div class="top">
-      <div class="brand"><i>oc</i>OC Creatives</div>
+      <div class="brand"><img src="../assets/brands/oc-creatives/logo.png" alt="">OC Creatives</div>
       <div class="nav"><span>Gifts</span><span>Branding</span><span>Souvenirs</span><span>Track order</span></div>
       <span class="btn" style="padding:9px 14px;font-size:14px">Cart · 2</span>
     </div>
@@ -38,9 +41,9 @@
       <h1 class="h">Made personal. Made memorable.</h1>
       <p class="sub">Clear packages for every service, with prices up front.</p>
       <div class="grid g3">
-        <div class="card pk" data-pk><div class="img" style="background:linear-gradient(135deg,#ffd9c7,#ff8a5b)"></div><h4>Custom gifts</h4><p>Mugs, frames, hampers</p><div class="price">from ₦3,500</div><ul><li>Names and photos</li><li>Gift wrapping</li></ul></div>
-        <div class="card pk" data-pk data-best><div class="img" style="background:linear-gradient(135deg,#d8e7ff,#6f8cff)"></div><h4>Brand kits</h4><p>Logo, cards, packaging</p><div class="price">from ₦45,000</div><ul><li>3 logo ideas</li><li>Print-ready files</li></ul></div>
-        <div class="card pk hide-m" data-pk><div class="img" style="background:linear-gradient(135deg,#dff6e8,#3fbf7f)"></div><h4>Event souvenirs</h4><p>Weddings, launches, owambe</p><div class="price">from ₦1,200/pc</div><ul><li>Bulk prices</li><li>Delivery in Nigeria</li></ul></div>
+        <div class="card pk" data-pk><div class="img" style="background:linear-gradient(135deg,#f6e3cf,#b4532f)"></div><h4>Custom gifts</h4><p>Mugs, frames, hampers</p><div class="price">from ₦3,500</div><ul><li>Names and photos</li><li>Gift wrapping</li></ul></div>
+        <div class="card pk" data-pk data-best><div class="img" style="background:linear-gradient(135deg,#dbe6f6,#0b3f86)"></div><h4>Brand kits</h4><p>Logo, cards, packaging</p><div class="price">from ₦45,000</div><ul><li>3 logo ideas</li><li>Print-ready files</li></ul></div>
+        <div class="card pk hide-m" data-pk><div class="img" style="background:linear-gradient(135deg,#efe9dd,#c98a5a)"></div><h4>Event souvenirs</h4><p>Weddings, launches, owambe</p><div class="price">from ₦1,200/pc</div><ul><li>Bulk prices</li><li>Delivery in Nigeria</li></ul></div>
       </div>
     </section>
 
@@ -99,7 +102,7 @@
 
     <div class="toast" data-toast><span class="ic">🔔</span><span>New order #1043<br><small style="opacity:.7">Telegram alert sent to owner</small></span></div>
   </div>
-  <div class="outro"><div><div class="logo">oc</div><h2>OC Creatives</h2><p>Custom gifts, branding and souvenirs.</p></div></div>
+  <div class="outro"><div><img class="wm" src="../assets/brands/oc-creatives/wordmark.png" alt="OC Creatives"><p>Custom gifts, branding and souvenirs.</p></div></div>
 </div>
 <script src="kit.js"></script>
 <script>

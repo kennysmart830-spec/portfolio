@@ -52,6 +52,16 @@ Newest session at the top. Update this file at the end of every task or when tol
 - The round floating button on the right of the preview is Vercel's preview toolbar, not part of the site. It doesn't appear on the live site. Keno can turn it off in Vercel → Project → Settings → Vercel Toolbar.
 - Not changed: no repo's visibility. Make aidra and MakeTide public on GitHub before this goes live, or their "GitHub repo" links will show "not found".
 
+### Update: certificate, Stack and brands (same pull request #3)
+- Merged Duet's branch: the GIZ certificate (`assets/docs/certificate-giz-ai.pdf`, opens in a new tab from the Certificate button) and each project's `brand` (colours, fonts, logos in `assets/brands/`).
+- Mascot is now **Stack**: three stacked blocks (front end, back end, data) with dot eyes and a headset mic.
+  - Every 40–120 s he peeks in from an edge (bottom-left, bottom-right, left or right) and does one action: connect cables, inspect a bug, unroll a blueprint, snap a block in place, or tap the mic and wave.
+  - Speech bubble on the first visit, then about one visit in three.
+  - Never while typing or with a form open. Hidden when reduced motion is on. The × is remembered (localStorage `stack-hidden`).
+  - SVG and CSS only, still behind `flags.mascot`. Run `showStack(0..4)` in the browser console to see each action.
+- Demo clips and screenshots re-recorded in each project's real brand: colours, fonts, logo in the top bar and on the end card, pill buttons and rounded cards where the brand uses them. Maketide has no logo file, so it uses a Georgia "M" on forest green.
+- Project cards and pages now take their colour from `brand.accent` (falling back to `accent`).
+
 ### Run / test
 - `npx vercel dev` runs the pages, rewrites and functions locally. Or use any static server with `/work.html?p=kinora`.
 - `node demos/record.js [slug]` remakes clips and screenshots (needs Playwright and ffmpeg).
