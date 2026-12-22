@@ -91,8 +91,34 @@
           </div>
           <div class="field"><label for="i-need">What do you need?</label><textarea id="i-need" name="need" required maxlength="3000" placeholder="A website, an app, an automation, a dashboard… or just the problem."></textarea></div>
           <div class="form__row">
-            <div class="field"><label for="i-budget">Budget <small>(optional)</small></label><input id="i-budget" name="budget" maxlength="100" placeholder="e.g. ₦500k or $1,000" /></div>
-            <div class="field"><label for="i-time">Timeline <small>(optional)</small></label><input id="i-time" name="timeline" maxlength="100" placeholder="e.g. by March" /></div>
+            <div class="field"><label for="i-amount">Budget <small>(optional)</small></label>
+              <div class="money">
+                <div class="select" data-select>
+                  <button type="button" class="select__btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Currency: Nigerian naira"><span data-select-label>₦ NGN</span><span class="select__chev" data-icon="chev"></span></button>
+                  <ul class="pop select__list" role="listbox" aria-label="Currency" tabindex="-1" hidden>
+                    <li role="option" data-value="NGN" data-symbol="₦" data-name="Nigerian naira" aria-selected="true"><b>₦</b> NGN <span>Nigerian naira</span></li>
+                    <li role="option" data-value="USD" data-symbol="$" data-name="US dollar"><b>$</b> USD <span>US dollar</span></li>
+                    <li role="option" data-value="GBP" data-symbol="£" data-name="British pound"><b>£</b> GBP <span>British pound</span></li>
+                    <li role="option" data-value="EUR" data-symbol="€" data-name="Euro"><b>€</b> EUR <span>Euro</span></li>
+                    <li role="option" data-value="CAD" data-symbol="C$" data-name="Canadian dollar"><b>C$</b> CAD <span>Canadian dollar</span></li>
+                    <li role="option" data-value="GHS" data-symbol="₵" data-name="Ghanaian cedi"><b>₵</b> GHS <span>Ghanaian cedi</span></li>
+                    <li role="option" data-value="KES" data-symbol="KSh" data-name="Kenyan shilling"><b>KSh</b> KES <span>Kenyan shilling</span></li>
+                    <li role="option" data-value="ZAR" data-symbol="R" data-name="South African rand"><b>R</b> ZAR <span>South African rand</span></li>
+                    <li role="option" data-value="AED" data-symbol="AED" data-name="UAE dirham"><b>AED</b> AED <span>UAE dirham</span></li>
+                  </ul>
+                  <input type="hidden" name="currency" value="NGN" />
+                </div>
+                <input id="i-amount" name="amount" inputmode="numeric" autocomplete="off" maxlength="19" placeholder="2,000,000" data-amount />
+              </div>
+            </div>
+            <div class="field"><label for="i-time">Timeline <small>(optional)</small></label>
+              <div class="datepick" data-datepick>
+                <input id="i-time" name="timeline" readonly placeholder="Pick a date" aria-haspopup="dialog" aria-expanded="false" />
+                <span class="datepick__icon" data-icon="calendar"></span>
+                <input type="hidden" name="timelineDate" />
+                <div class="pop cal" role="dialog" aria-label="Choose a date" hidden></div>
+              </div>
+            </div>
           </div>
           <div class="field field--trap" aria-hidden="true"><label for="i-web">Leave empty</label><input id="i-web" name="website" tabindex="-1" autocomplete="off" /></div>
           <div class="form__actions">

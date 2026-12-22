@@ -30,7 +30,7 @@ window.SITE = {
       github: "https://github.com/kennysmart830-spec",
       x: "",        // EDIT: https://x.com/yourhandle
       youtube: "",  // EDIT: https://youtube.com/@yourchannel
-      telegram: "", // EDIT: https://t.me/yourhandle
+      telegram: "https://t.me/kenoreeves",
       facebook: "", // EDIT: https://facebook.com/yourpage
       discord: "",  // EDIT: invite or profile link
       whatsapp: "https://wa.me/2348104996669",
