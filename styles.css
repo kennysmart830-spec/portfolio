@@ -465,7 +465,10 @@ html:not(.js) .loader { display: none; }
   position: fixed; inset: auto -20% -45vh -20%; height: 90vh; z-index: -1; pointer-events: none;
   background: radial-gradient(ellipse at 50% 30%, color-mix(in srgb, var(--light) 22%, transparent), transparent 65%);
   transition: background 1.4s var(--ease); opacity: .9;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 45%);
+          mask-image: linear-gradient(to bottom, transparent 0%, #000 45%);
 }
+[hidden] { display: none !important; }
 .cursor-light {
   position: fixed; left: -220px; top: -220px; width: 440px; height: 440px; border-radius: 50%; z-index: 0; pointer-events: none;
   background: radial-gradient(circle, color-mix(in srgb, var(--light) 9%, transparent), transparent 65%);
