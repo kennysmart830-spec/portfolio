@@ -719,3 +719,15 @@ main { position: relative; z-index: 1; }
   .story { --p: 1; }
   .step { opacity: 1; }
 }
+
+/* ---- icons, films, links (v2) ---- */
+.socials { gap: 1rem; flex-wrap: wrap; }
+.social { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--line-2); color: var(--muted); transition: color .4s, border-color .4s, background .4s, transform .5s var(--ease), box-shadow .5s; }
+.social svg { width: 20px; height: 20px; fill: currentColor; }
+.social:hover { color: var(--white); border-color: var(--light); background: color-mix(in srgb, var(--light) 12%, transparent); box-shadow: 0 0 28px color-mix(in srgb, var(--light) 35%, transparent); transform: translateY(-3px); }
+.cover video { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(.85) brightness(.55); transition: filter 1.2s var(--ease); }
+.slide.is-current .cover video, .slide:hover .cover video, .cover--peek video { filter: none; }
+.cover--peek img, .cover--peek video { filter: none; }
+.entry__link { margin-top: 1rem; }
+.hero__tags { max-width: 760px; margin-inline: auto; }
+.case-links:empty { display: none; }

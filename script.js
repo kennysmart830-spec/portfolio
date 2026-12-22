@@ -12,10 +12,10 @@
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const esc = (s = "") => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const pad = (n) => String(n).padStart(2, "0");
-  const label = (p) => (p.showName ? p.name : p.title);
-  const liveOf = (p) => (p.showLive && p.live ? p.live : "");
+  const label = (p) => p.name;
+  const liveOf = (p) => p.live || "";
   const caseUrl = (p) => `/work/${p.slug}`;
-  const catName = { featured: "Featured", client: "Client work", experiment: "Experiment" };
+  const catName = { featured: "Featured", client: "Client work", more: "More builds" };
 
   const year = $("#year");
   if (year) year.textContent = new Date().getFullYear();
@@ -90,24 +90,40 @@
   }
 
   /* ---------- Socials ---------- */
+  const ICONS = {
+    github: ["GitHub", '<path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0C17.6 4.4 18.6 4.7 18.6 4.7c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5Z"/>'],
+    x: ["X", '<path d="M17.8 2h3.4l-7.4 8.5L22.5 22h-6.8l-5.3-7-6.1 7H.9l7.9-9L.5 2h7l4.8 6.4L17.8 2Zm-1.2 18h1.9L6.6 3.9H4.6L16.6 20Z"/>'],
+    youtube: ["YouTube", '<path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/>'],
+    discord: ["Discord", '<path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.4 18.4 0 0 0-5.5 0L8.6 3a19.7 19.7 0 0 0-4.9 1.5C.6 9.1-.3 13.7.1 18.2a19.9 19.9 0 0 0 6 3l1.3-2.1a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.2-.9-9.8-3.6-13.8ZM8 15.5c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.7 8 10.7s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/>'],
+    whatsapp: ["WhatsApp", '<path d="M12 .5A11.4 11.4 0 0 0 2.2 17.7L.6 23.5l6-1.6A11.4 11.4 0 1 0 12 .5Zm0 20.8a9.4 9.4 0 0 1-4.8-1.3l-.3-.2-3.6.9.9-3.5-.2-.4A9.4 9.4 0 1 1 12 21.3Zm5.2-7c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1l-.9 1.2c-.2.2-.3.2-.6.1a7.7 7.7 0 0 1-3.8-3.3c-.3-.5.3-.5.8-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.5 13.5 0 0 0 5.2 4.6c1.9.8 2.7.9 3.6.7.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3Z"/>'],
+    email: ["Email", '<path d="M2 4h20a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Zm10 8.2L3.3 6v12h17.4V6L12 12.2Zm0-2.4L19.6 6H4.4L12 9.8Z"/>'],
+  };
   const socials = $("[data-socials]");
   if (socials) {
-    const list = [
-      ["GitHub", S.person.github], ["LinkedIn", S.person.linkedin], ["YouTube", S.person.youtube],
-      ["WhatsApp", S.person.whatsapp], ["Email", S.person.email && `mailto:${S.person.email}`],
-    ].filter(([, href]) => href);
-    socials.innerHTML = list.map(([n, href]) => `<li><a href="${esc(href)}"${href.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${n}</a></li>`).join("");
+    socials.innerHTML = Object.entries(S.person.socials || {}).filter(([k, href]) => href && ICONS[k]).map(([k, href]) => {
+      const [n, path] = ICONS[k];
+      return `<li><a class="social" href="${esc(href)}" aria-label="${n}" title="${n}"${href.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}><svg viewBox="0 0 24 24" aria-hidden="true">${path}</svg></a></li>`;
+    }).join("");
   }
 
   /* =========================================================
      Shared pieces
      ========================================================= */
   // A project's cover: its own photo/film still if it has one, otherwise a "print" in its accent colour.
+  const film = (p, cls = "") => p.clip
+    ? `<div class="cover ${cls}" style="--a:${p.accent}"><video src="${esc(p.clip)}" poster="${esc(p.poster)}" muted loop playsinline preload="none"></video><i class="cover__wash"></i></div>`
+    : cover(p, cls);
   const cover = (p, cls = "") => p.poster
     ? `<div class="cover ${cls}" style="--a:${p.accent}"><img src="${esc(p.poster)}" alt="" loading="lazy" /><i class="cover__wash"></i></div>`
     : `<div class="cover cover--art ${cls}" style="--a:${p.accent}"><span class="cover__mark">${esc(p.mark || label(p)[0])}</span><i class="cover__wash"></i><i class="cover__ring"></i></div>`;
 
   const statusBadge = (p) => `<span class="status" style="--a:${p.accent}"><i></i>${esc(p.status)}</span>`;
+  const playIn = (scope) => {
+    if (reduceMotion) return;
+    $$("video", scope).forEach((v) => new IntersectionObserver(([en]) => {
+      if (en.isIntersecting) { v.preload = "auto"; v.play().catch(() => {}); } else v.pause();
+    }, { threshold: 0.35 }).observe(v));
+  };
 
   const entryHTML = (e, kind) => `
     <article class="entry reveal">
@@ -115,11 +131,12 @@
       <div class="entry__main">
         <header class="entry__head">
           <h3>${esc(e.role || e.title)}</h3>
-          <p class="entry__org">${esc(e.org)}</p>
+          ${e.org ? `<p class="entry__org">${esc(e.org)}</p>` : ""}
         </header>
         <p class="entry__meta">${[e.dates || e.date, e.type || e.place].filter(Boolean).map(esc).join(" · ")}</p>
         <p class="entry__summary">${esc(e.summary)}</p>
         ${e.bullets && e.bullets.length ? `<ul class="entry__bullets">${e.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>` : ""}
+        ${e.link ? `<a class="text-link entry__link" href="${esc(e.link)}" target="_blank" rel="noopener">${esc(e.linkLabel || "Learn more")} <span aria-hidden="true">↗</span></a>` : ""}
       </div>
       ${kind === "award" ? `<span class="entry__type">${esc(e.type)}</span>` : ""}
     </article>`;
@@ -161,7 +178,10 @@
   if (page === "home") {
     const featured = S.projects.filter((p) => p.category === "featured");
 
-    // "Lately": the two newest featured projects
+    const caps = $("[data-caps]");
+    if (caps) caps.insertAdjacentHTML("beforeend", (S.capabilities || []).map((c) => `<li>${esc(c)}</li>`).join(""));
+
+    // "Created": the two featured projects
     const lately = $("[data-lately]");
     if (lately) lately.innerHTML = featured.slice(0, 2).map((p) => `
       <a class="lately__item" href="${caseUrl(p)}" style="--a:${p.accent}">
@@ -198,16 +218,16 @@
     const track = $("[data-track]");
     const carousel = $("[data-carousel]");
     if (track && carousel) {
-      const slides = S.projects.filter((p) => p.category !== "experiment");
+      const slides = S.projects.filter((p) => p.clip);
       track.innerHTML = slides.map((p, i) => `
         <article class="slide" style="--a:${p.accent}" aria-roledescription="slide" aria-label="${i + 1} of ${slides.length}">
-          <a href="${caseUrl(p)}" class="slide__link" aria-label="${esc(label(p))}: view case study"></a>
-          ${cover(p, "cover--slide")}
+          <a href="${caseUrl(p)}" class="slide__link" aria-label="${esc(label(p))}: view project"></a>
+          ${film(p, "cover--slide")}
           <div class="slide__body">
-            <div class="slide__top">${statusBadge(p)}<span class="slide__cat">${catName[p.category]}</span></div>
+            <div class="slide__top">${statusBadge(p)}<span class="slide__cat">${esc(p.team)}</span></div>
             <h3>${esc(label(p))}</h3>
             <p>${esc(p.tagline)}</p>
-            <span class="text-link">View case study <span aria-hidden="true">→</span></span>
+            <span class="text-link">View project <span aria-hidden="true">→</span></span>
           </div>
         </article>`).join("");
       $("[data-slide-total]").textContent = pad(slides.length);
@@ -222,7 +242,11 @@
           if (en.intersectionRatio > 0.6) {
             index = items.indexOf(en.target);
             $("[data-slide-num]").textContent = pad(index + 1);
-            items.forEach((s) => s.classList.toggle("is-current", s === en.target));
+            items.forEach((s) => {
+              s.classList.toggle("is-current", s === en.target);
+              const v = $("video", s);
+              if (v && !reduceMotion) { if (s === en.target) { v.preload = "auto"; v.play().catch(() => {}); } else v.pause(); }
+            });
             setLight(en.target.style.getPropertyValue("--a"));
           }
         });
@@ -250,7 +274,7 @@
     // Stack tags + filter
     const tags = $("[data-tags]");
     if (tags) {
-      const colors = { frontend: "#7aa2ff", backend: "#2ee59d", ai: "#ff5a3c", tools: "#d4a85a" };
+      const colors = { ai: "#ff5a3c", build: "#7aa2ff", design: "#ff7ac6", data: "#2ee59d", security: "#d4a85a", tools: "#4cc9f0" };
       tags.innerHTML = S.stack.map((t, i) => `<li class="tag" data-group="${t.group}" style="--a:${colors[t.group]};--i:${i}">${esc(t.name)}</li>`).join("");
       const tabs = $$("[data-filter]");
       tabs.forEach((b) => b.addEventListener("click", () => {
@@ -292,7 +316,7 @@
      ========================================================= */
   if (page === "works") {
     const list = $("[data-works-list]");
-    const groups = [["featured", "Featured", "My own products"], ["client", "Client work", "Built for businesses"], ["experiment", "Experiments", "Demos, ideas and work in progress"]];
+    const groups = [["featured", "Featured", "My two main products"], ["client", "Client work", "Built for businesses"], ["more", "More builds", "Products in progress, demos and ideas"]];
     let n = 0;
     list.innerHTML = groups.map(([cat, title, sub]) => {
       const items = S.projects.filter((p) => p.category === cat);
@@ -302,12 +326,12 @@
           n += 1;
           const live = liveOf(p);
           return `<li class="wrow reveal" data-slug="${p.slug}" style="--a:${p.accent}">
-            <a class="wrow__link" href="${caseUrl(p)}" aria-label="${esc(label(p))}: view case study"></a>
+            <a class="wrow__link" href="${caseUrl(p)}" aria-label="${esc(label(p))}: view project"></a>
             <span class="wrow__n">${pad(n)}</span>
             <div class="wrow__title"><h3>${esc(label(p))}</h3><p>${esc(p.tagline)}</p></div>
-            <div class="wrow__meta">${statusBadge(p)}<span>${esc(p.role)}</span><span>${esc(p.year)}</span></div>
+            <div class="wrow__meta">${statusBadge(p)}<span>${esc(p.team)} · ${esc(p.year)}</span></div>
             <ul class="wrow__tools">${p.tools.slice(0, 4).map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
-            <div class="wrow__links"><a class="text-link" href="${caseUrl(p)}">Case study <span aria-hidden="true">→</span></a>${live ? `<a class="text-link" href="${esc(live)}" target="_blank" rel="noopener">Live <span aria-hidden="true">↗</span></a>` : ""}</div>
+            <div class="wrow__links"><a class="text-link" href="${caseUrl(p)}">View project <span aria-hidden="true">→</span></a>${live ? `<a class="text-link" href="${esc(live)}" target="_blank" rel="noopener">Live <span aria-hidden="true">↗</span></a>` : ""}</div>
           </li>`;
         }).join("")}</ol>
       </div>`;
@@ -329,7 +353,10 @@
       loop();
       $$(".wrow", list).forEach((row) => {
         const p = S.projects.find((q) => q.slug === row.dataset.slug);
-        row.addEventListener("mouseenter", () => { inner.innerHTML = cover(p, "cover--peek"); peek.classList.add("is-on"); setLight(p.accent); });
+        row.addEventListener("mouseenter", () => {
+          inner.innerHTML = film(p, "cover--peek"); peek.classList.add("is-on"); setLight(p.accent);
+          const v = $("video", inner); if (v) { v.preload = "auto"; v.play().catch(() => {}); }
+        });
         row.addEventListener("mouseleave", () => peek.classList.remove("is-on"));
         row.addEventListener("mousemove", (e) => { x = e.clientX; y = e.clientY; });
       });
@@ -354,23 +381,16 @@
       c("kicker").textContent = `${catName[p.category]} · ${p.year}`;
       c("name").textContent = label(p);
       c("tagline").textContent = p.tagline;
-      c("meta").innerHTML = [["Status", statusBadge(p)], ["Role", esc(p.role)], ["Year", esc(p.year)], ["Tools", p.tools.map(esc).join(", ")]]
+      c("meta").innerHTML = [["Status", statusBadge(p)], ["Built", esc(p.team)], ["Year", esc(p.year)], ["Tools", p.tools.map(esc).join(", ")]]
         .map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
       const live = liveOf(p);
-      c("links").innerHTML = live ? `<a class="pill magnetic" href="${esc(live)}" target="_blank" rel="noopener">Open the live site ↗</a>` : `<span class="note">Demo available on request</span>`;
-      c("demo").innerHTML = p.video
-        ? `<div class="demo__frame"><video src="${esc(p.video)}" ${p.poster ? `poster="${esc(p.poster)}"` : ""} muted loop playsinline controls preload="metadata"></video></div><p class="demo__cap">Demo film</p>`
-        : `<div class="demo__frame demo__frame--soon">${cover(p, "cover--demo")}<p><span class="eyebrow">Demo video</span><br/>Developing. A short walkthrough is on the way.</p></div>`;
-      const vid = $("video", c("demo"));
-      if (vid && !reduceMotion) new IntersectionObserver(([en]) => { en.isIntersecting ? vid.play().catch(() => {}) : vid.pause(); }, { threshold: 0.4 }).observe(vid);
+      c("links").innerHTML = live ? `<a class="pill magnetic" href="${esc(live)}" target="_blank" rel="noopener">Open ${esc(label(p))} ↗</a>` : "";
+      c("demo").innerHTML = p.clip
+        ? `<div class="demo__frame"><video src="${esc(p.clip)}" poster="${esc(p.poster)}" muted loop playsinline controls preload="metadata"></video></div>`
+        : `<div class="demo__frame demo__frame--soon">${cover(p, "cover--demo")}<p><span class="eyebrow">${esc(p.status)}</span><br/>${esc(p.tagline)}</p></div>`;
+      playIn(c("demo"));
+      c("what").textContent = p.what;
       c("problem").textContent = p.problem;
-      c("built").textContent = p.built;
-      if (p.features.length) {
-        c("features").innerHTML = p.features.map((f, k) => `
-          <article class="feature reveal"><span class="feature__n">${pad(k + 1)}</span><h3>${esc(f.title)}</h3><p>${esc(f.text)}</p></article>`).join("");
-      } else c("features-wrap").remove();
-      c("result").textContent = p.result;
-      if (p.next) c("next").textContent = p.next; else c("next-wrap").remove();
       const prev = S.projects[(i - 1 + S.projects.length) % S.projects.length];
       const next = S.projects[(i + 1) % S.projects.length];
       c("pager").innerHTML = `

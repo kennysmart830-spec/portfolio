@@ -15,11 +15,17 @@ Newest session at the top. Update this file at the end of every task or when tol
 - Colour: a "safelight" glow that changes with what's on screen; each project has its own accent.
 - Résumé buttons stay hidden until `resume.pdf` exists at the repo root.
 - Added `assets/media/pos-film.mp4` and `.jpg` (from the POS app repo) for the story and the POS app case study.
-- Hidden names (not in data.js, which is public): pos-cash-app = CashDey (cashdey.vercel.app), print-marketplace = Maketide, branding-studio = Melissa Branded, gift-studio = OC Creatives. To show one, put its name in `name` and set `showName: true`.
 - Checked: scripts run with no errors in a simulated browser (jsdom) on all three pages. Not checked in a real browser in the cloud.
 
+### Update later the same day (owner's answers)
+- All projects now named with live links; Kinora and CashDey featured; Melissa Branded marked Team project, the rest Solo (from git authors).
+- Project pages are short: what it is, the problem it solves, status, built solo/team, tools, live link and a 10-second clip.
+- Clips: `assets/clips/<slug>.mp4` + `.jpg` poster, made from screenshots of each live site, ending on the app's logo and name.
+- Real jobs (durations, no dates), GIZ certificate (links to giz.de/nigeria), Uniben (results not out yet, no class stated).
+- Social icons from `person.socials` in data.js; empty ones are hidden (X, YouTube, Discord still empty).
+
 ### Waiting on the owner
-- Headline and bio, photo, LinkedIn/YouTube links, dates for each job and for Uniben/Tech4Youth, achievements, whether to show names (CashDey, Maketide, client sites) and live links (`showName`/`showLive` in data.js), demo videos, writing.
+- X and YouTube handles, certificate file, Writing section choice, resume.pdf (CV in progress).
 - keno.vercel.app: rename the Vercel project or add the domain only after the owner says yes.
 - GitHub chart counts private work only if "Include private contributions on my profile" is on in GitHub settings.
 
