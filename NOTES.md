@@ -44,6 +44,14 @@ Newest session at the top. Update this file at the end of every task or when tol
 ### Next step
 - Duet reviews every page on desktop and mobile and sends findings; fix, repeat until clean. Merge into `main` only when Keno says so.
 
+### Update after Duet's review (same pull request #3)
+- `repoPublic` per project in data.js: true for aidra, maketide and melissa-branded; false for cashdey, kinora and oc-creatives. Private ones show a "Private repository" chip instead of a GitHub link, so visitors never hit a GitHub "not found" page.
+- Headline back to Keno's wording, made wider: "Software, crafted *with intention.*"
+- Dark mode: red/amber safelight glow behind the hero, section headers and contact. Cards are tinted with each project's colour. Only flat gradients, so phones stay fast.
+- Clips start 0.6 s in, so the first frame is bright. The poster shows until the clip actually plays.
+- The round floating button on the right of the preview is Vercel's preview toolbar, not part of the site. It doesn't appear on the live site. Keno can turn it off in Vercel → Project → Settings → Vercel Toolbar.
+- Not changed: no repo's visibility. Make aidra and MakeTide public on GitHub before this goes live, or their "GitHub repo" links will show "not found".
+
 ### Run / test
 - `npx vercel dev` runs the pages, rewrites and functions locally. Or use any static server with `/work.html?p=kinora`.
 - `node demos/record.js [slug]` remakes clips and screenshots (needs Playwright and ffmpeg).

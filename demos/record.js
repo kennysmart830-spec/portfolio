@@ -35,7 +35,8 @@ const CLIP_NAME = { cashdey: "pos-cash-app", "oc-creatives": "gift-studio", make
     const dur = await page.evaluate(() => window.demoDuration);
     const frames = Math.round(dur * FPS);
     for (let i = 0; i < frames; i++) {
-      await page.evaluate((t) => window.renderAt(t), i / FPS);
+      // start 0.6 s in, so frame one is the first feature fully visible, not black
+      await page.evaluate((t) => window.renderAt(t), (i / FPS + 0.6) % dur);
       await page.screenshot({ path: path.join(tmp, String(i).padStart(4, "0") + ".jpg"), type: "jpeg", quality: 92 });
     }
     const name = CLIP_NAME[slug] || slug;

@@ -544,3 +544,36 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .mascot__bubble a { border-bottom: 1px solid var(--safelight); }
 .mascot__close { position: absolute; top: -9px; right: -9px; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: var(--ink-text); font-size: 12px; line-height: 1; }
 @media (max-width: 520px) { .mascot { left: 0.6rem; bottom: 0.6rem; } .mascot__body { width: 46px; height: 56px; } }
+
+/* =========================================================
+   v3.1: poster first, then the clip; warmer darkroom in dark mode
+   ========================================================= */
+.mini__media, .work__media, .demo { position: relative; }
+.mini__media .poster, .work__media .poster, .demo .poster { position: absolute; inset: 0; }
+.mini__media video, .work__media video, .demo video { position: relative; opacity: 0; transition: opacity 0.35s; }
+video.is-playing { opacity: 1; }
+
+/* each project's colour tints its card (light touch in light mode) */
+.work, .post { background: color-mix(in srgb, var(--c) var(--tint, 5%), var(--card)); border-color: color-mix(in srgb, var(--c) 18%, var(--line)); }
+.mini { background: color-mix(in srgb, var(--safelight) var(--tint, 5%), var(--card)); }
+
+/* dark mode: safelight glow (red/amber) behind the hero and section headers; flat gradients only, cheap on phones */
+:root { --tint: 9%; --safe-red: rgba(255, 70, 40, 0.30); --safe-amber: rgba(255, 160, 60, 0.14); }
+:root[data-theme="light"] { --tint: 5%; --safe-red: rgba(255, 90, 60, 0.12); --safe-amber: rgba(255, 170, 70, 0.08); }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --tint: 5%; --safe-red: rgba(255, 90, 60, 0.12); --safe-amber: rgba(255, 170, 70, 0.08); } }
+.hero::before {
+  inset: -30% -20% auto auto; width: 75vmax; height: 75vmax;
+  background: radial-gradient(closest-side, var(--safe-red), var(--safe-amber) 45%, transparent 72%);
+}
+.hero::after {
+  content: ""; position: absolute; left: -15%; bottom: -40%; width: 55vmax; height: 40vmax; pointer-events: none;
+  background: radial-gradient(closest-side, var(--safe-amber), transparent 70%);
+}
+.section { position: relative; }
+.section::before {
+  content: ""; position: absolute; left: 50%; top: -1px; width: min(900px, 90%); height: 220px; transform: translateX(-50%);
+  background: radial-gradient(50% 100% at 50% 0%, var(--safe-red), transparent 70%); opacity: 0.55; pointer-events: none;
+}
+.section > .wrap { position: relative; }
+.contact::before { background: radial-gradient(closest-side, var(--safe-red), var(--safe-amber) 50%, transparent 72%); }
+.eyebrow::before { box-shadow: 10px 0 0 var(--b-yellow), 0 0 12px var(--safelight); }

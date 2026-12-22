@@ -53,6 +53,7 @@ window.SITE = {
       status: "Pre-launch · capstone project", team: "Solo", year: "2026", mobileFirst: true,
       tools: ["Next.js", "TypeScript", "Postgres + maps", "Payments (test mode)", "AI assistant"],
       repo: "https://github.com/kennysmart830-spec/cashdey",
+      repoPublic: false, // private: the page says "Private repository" instead of linking to it
       clip: "/assets/clips/pos-cash-app.mp4", poster: "/assets/clips/pos-cash-app.jpg",
       // screenshots made by demos/record.js from the demo screens
       shots: [
@@ -71,6 +72,7 @@ window.SITE = {
       status: "Pre-launch", team: "Solo", year: "2026", mobileFirst: true,
       tools: ["Next.js", "TypeScript", "Postgres", "AI advisor", "Telegram bot"],
       repo: "https://github.com/kennysmart830-spec/oc-creatives",
+      repoPublic: false, // private: the page says "Private repository" instead of linking to it
       clip: "/assets/clips/gift-studio.mp4", poster: "/assets/clips/gift-studio.jpg",
       // screenshots made by demos/record.js from the demo screens
       shots: [
@@ -89,6 +91,7 @@ window.SITE = {
       status: "Pre-launch", team: "Solo", year: "2026", mobileFirst: true,
       tools: ["Next.js", "TypeScript", "Postgres", "AI", "Data analytics"],
       repo: "https://github.com/kennysmart830-spec/kinora",
+      repoPublic: false, // private: the page says "Private repository" instead of linking to it
       clip: "/assets/clips/kinora.mp4", poster: "/assets/clips/kinora.jpg",
       // screenshots made by demos/record.js from the demo screens
       shots: [
@@ -107,6 +110,7 @@ window.SITE = {
       status: "Pre-launch", team: "Solo", year: "2026", mobileFirst: true,
       tools: ["Next.js", "TypeScript", "Postgres", "AI assistant"],
       repo: "https://github.com/kennysmart830-spec/MakeTide",
+      repoPublic: true,  // public: the page links to the repo
       clip: "/assets/clips/print-marketplace.mp4", poster: "/assets/clips/print-marketplace.jpg",
       // screenshots made by demos/record.js from the demo screens
       shots: [
@@ -125,6 +129,7 @@ window.SITE = {
       status: "Pre-launch", team: "Team project", year: "2026", mobileFirst: true,
       tools: ["Next.js", "TypeScript", "Postgres", "AI advisor", "Telegram bot"],
       repo: "https://github.com/jonathandestinec/melissa-branded", // team repo (public, owned by a teammate)
+      repoPublic: true,  // public: the page links to the repo
       clip: "/assets/clips/branding-studio.mp4", poster: "/assets/clips/branding-studio.jpg",
       // screenshots made by demos/record.js from the demo screens
       shots: [
@@ -143,6 +148,7 @@ window.SITE = {
       status: "In development", team: "Solo", year: "2026", mobileFirst: true,
       tools: ["Next.js", "React Native", "TypeScript", "Postgres", "Claude API"],
       repo: "https://github.com/kennysmart830-spec/aidra",
+      repoPublic: true,  // public: the page links to the repo
       clip: "/assets/clips/aidra.mp4", poster: "/assets/clips/aidra.jpg",
       // screenshots made by demos/record.js from the demo screens
       shots: [

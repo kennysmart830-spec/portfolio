@@ -102,28 +102,28 @@
   /* ---------- helpers for projects ---------- */
   const projectUrl = (p) => "/work/" + p.slug;
   const postUrl = (w) => "/writing/" + w.slug;
-  const isPrivateRepo = (p) => p.repo && p.repo.includes("/" + (P.githubUser || "kennysmart830-spec") + "/");
+  const isPrivateRepo = (p) => p.repo && p.repoPublic === false;
   const labels = (p) => `
     <span class="chip chip--kind" style="--c:${esc(p.accent)}">${esc((p.kind || "").replace(" project", ""))}</span>
     <span class="chip">${esc(p.team === "Team project" ? "Team" : p.team || "Solo")}</span>
     ${p.mobileFirst ? `<span class="chip chip--mobile">${icon("mobile")}Mobile first</span>` : ""}`;
   const media = (p, cls = "") => {
     if (!p.clip || saveData) return `<img class="${cls}" src="${esc(p.poster)}" alt="" loading="lazy" decoding="async" />`;
-    return `<video class="${cls}" data-src="${esc(p.clip)}" poster="${esc(p.poster)}" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true"></video>`;
+    return `<img class="poster ${cls}" src="${esc(p.poster)}" alt="" loading="lazy" decoding="async" /><video class="${cls}" data-src="${esc(p.clip)}" poster="${esc(p.poster)}" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true"></video>`;
   };
 
   /* clips play only while on screen (saves data and battery) */
   const io = "IntersectionObserver" in window ? new IntersectionObserver((entries) => {
     entries.forEach(({ target: v, isIntersecting }) => {
       if (isIntersecting) {
-        if (!v.src && v.dataset.src) v.src = v.dataset.src;
+        if (!v.src && v.dataset.src) { v.src = v.dataset.src; v.addEventListener("playing", () => v.classList.add("is-playing"), { once: true }); }
         if (!reduceMotion) v.play().catch(() => {});
       } else if (!v.paused) v.pause();
     });
   }, { rootMargin: "120px 0px" }) : null;
   const watchVideos = (rootEl) => $$("video[data-src]", rootEl).forEach((v) => {
     v.controls = false;
-    if (io) io.observe(v); else { v.src = v.dataset.src; v.play().catch(() => {}); }
+    if (io) io.observe(v); else { v.src = v.dataset.src; v.classList.add("is-playing"); v.play().catch(() => {}); }
   });
 
   /* ---------- Lately (hero) ---------- */
@@ -305,8 +305,8 @@
         .map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("");
       const post = WRITING.find((w) => w.project === p.slug);
       c("links").innerHTML = [
-        p.repo ? `<a class="btn btn--ghost btn--sm" href="${esc(p.repo)}" target="_blank" rel="noopener">${icon("github")}GitHub repo</a>` : "",
-        p.repo && isPrivateRepo(p) ? `<span class="private-note">${icon("lock").replace("<svg", '<svg style="width:12px;height:12px;display:inline;vertical-align:-1px"')} Private repository, code shared on request</span>` : "",
+        p.repo && !isPrivateRepo(p) ? `<a class="btn btn--ghost btn--sm" href="${esc(p.repo)}" target="_blank" rel="noopener">${icon("github")}GitHub repo</a>` : "",
+        p.repo && isPrivateRepo(p) ? `<span class="chip private-note">${icon("lock").replace("<svg", '<svg style="width:12px;height:12px"')}Private repository</span>` : "",
         post ? `<a class="link" href="${postUrl(post)}">${icon("read").replace("<svg", '<svg style="width:15px;height:15px"')}Read the story</a>` : "",
       ].join("");
       c("demo").style.setProperty("--c", p.accent);
