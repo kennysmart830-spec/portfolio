@@ -3,11 +3,22 @@
 //   RESEND_API_KEY  the Resend API key
 //   INQUIRY_TO      the inbox that should receive the messages
 // Optional: INQUIRY_FROM, a sender on a domain verified in Resend (default: Resend's test sender).
-const MAX = { name: 100, email: 150, need: 3000, budget: 100, timeline: 100, topic: 200, times: 200 };
+const MAX = { name: 100, email: 150, need: 3000, budget: 40, timeline: 40, timelineDate: 10, topic: 200, times: 200 };
 
 const clean = (v, n) => String(v == null ? "" : v).replace(/\r/g, "").trim().slice(0, n);
 const esc = (v) => v.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const emailOk = (v) => /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/.test(v);
+// budget: an optional currency sign or code, then a whole amount with thousands commas, e.g. "₦2,000,000" or "AED15,000"
+const budgetOk = (v) => /^[^\d\s,]{0,4}\d{1,3}(,\d{3})*$/.test(v);
+// timeline: a real calendar date that is after today in Nigeria (the form only offers those)
+const lagosToday = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Lagos" }).format(new Date());
+const dateOk = (v) => {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return false;
+  const d = new Date(v + "T00:00:00Z");
+  return !isNaN(d) && d.toISOString().slice(0, 10) === v && v > lagosToday();
+};
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const prettyDate = (v) => { const d = new Date(v + "T00:00:00Z"); return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`; };
 
 module.exports = async (req, res) => {
   res.setHeader("Cache-Control", "no-store");
@@ -30,6 +41,13 @@ module.exports = async (req, res) => {
   const required = type === "call" ? ["name", "email", "topic", "times"] : ["name", "email", "need"];
   if (required.some((k) => !f[k])) return res.status(400).json({ ok: false, error: "missing_fields" });
   if (!emailOk(f.email)) return res.status(400).json({ ok: false, error: "bad_email" });
+  if (type === "inquiry") {
+    if (f.budget && !budgetOk(f.budget)) return res.status(400).json({ ok: false, error: "bad_budget" });
+    if (f.timelineDate || f.timeline) {
+      if (!dateOk(f.timelineDate)) return res.status(400).json({ ok: false, error: "bad_date" });
+      f.timeline = prettyDate(f.timelineDate); // rebuilt from the checked date, never taken as typed
+    }
+  }
 
   const key = process.env.RESEND_API_KEY;
   const to = process.env.INQUIRY_TO;
