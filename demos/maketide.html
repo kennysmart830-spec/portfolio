@@ -31,12 +31,16 @@
   .biz.sel { border-color: var(--acc); box-shadow: 0 0 0 3px rgba(239,118,86,.16); }
   .track .t.on b { background: var(--forest); border-color: var(--forest); } .rail i { background: var(--forest); }
   .avatar { background: linear-gradient(135deg, #d9e2d4, #2e4b3f); color: #fff; }
+  /* Maketide has no logo file: its wordmark is the name set in Georgia, forest green, with a coral dot */
+  .wordmark { font: 400 26px/1 Georgia, "Times New Roman", serif !important; color: var(--forest); letter-spacing: -.01em; display: inline-flex; align-items: flex-end; gap: 3px; }
+  .wm-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--acc); margin-bottom: 4px; }
+  .big-wm { font-size: 84px !important; } .big-wm .wm-dot { width: 18px; height: 18px; margin-bottom: 12px; }
 </style></head>
 <body class="light">
 <div class="stage">
   <div class="app">
     <div class="top">
-      <div class="brand"><i>M</i>Maketide</div>
+      <div class="brand wordmark">Maketide<span class="wm-dot"></span></div>
       <div class="nav"><span>Find a printer</span><span>My orders</span><span>For businesses</span></div>
       <div class="avatar">IA</div>
     </div>
@@ -97,7 +101,7 @@
 
     <div class="toast" data-toast><span class="ic">✓</span><span>Quote accepted<br><small style="opacity:.7">PrintHub has started your order</small></span></div>
   </div>
-  <div class="outro"><div><div class="logo">M</div><h2>Maketide</h2><p>Print, packaging and gifts, delivered.</p></div></div>
+  <div class="outro"><div><h2 class="wordmark big-wm">Maketide<span class="wm-dot"></span></h2><p>Print, packaging and gifts, delivered.</p></div></div>
 </div>
 <script src="kit.js"></script>
 <script>

@@ -170,11 +170,11 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   border-bottom: 1px solid var(--line);
 }
 .nav__logo { display: inline-flex; align-items: center; gap: 0.55rem; font: 500 1.05rem/1 var(--sans); }
-.logo-block { display: grid; grid-template-columns: repeat(2, 7px); gap: 2px; }
-.logo-block i { width: 7px; height: 7px; border-radius: 2px; background: var(--safelight); }
-.logo-block i:nth-child(2) { background: var(--b-yellow); }
-.logo-block i:nth-child(3) { background: var(--b-blue); }
-.logo-block i:nth-child(4) { background: var(--b-green); }
+.mark-k {
+  position: relative; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 8px;
+  background: var(--ink); color: var(--ink-text); font: italic 500 20px/1 var(--serif); padding-right: 2px;
+}
+.mark-k i { position: absolute; top: 4px; right: 4px; width: 6px; height: 6px; border-radius: 50%; background: var(--safelight); box-shadow: 0 0 6px var(--safelight); }
 .nav__links { display: flex; gap: 1.4rem; font-size: 0.9rem; color: var(--muted); }
 .nav__links a:hover, .nav__links a[aria-current="page"] { color: var(--text); }
 .nav__right { display: flex; align-items: center; gap: 0.5rem; }
@@ -640,3 +640,13 @@ video.is-playing { opacity: 1; }
 .section > .wrap { position: relative; }
 .contact::before { background: radial-gradient(closest-side, var(--safe-red), var(--safe-amber) 50%, transparent 72%); }
 .eyebrow::before { box-shadow: 10px 0 0 var(--b-yellow), 0 0 12px var(--safelight); }
+
+/* project brand on cards and pages: real logo + the brand's own colours */
+.brand-logo { width: 28px; height: 28px; border-radius: 8px; object-fit: contain; background: var(--bl-bg, #fff); flex: none; }
+.brand-word { font: 400 1.05rem/1 Georgia, "Times New Roman", serif; color: var(--c); }
+.work__name { display: flex; align-items: center; gap: 0.6rem; min-width: 0; }
+.brand-bar { height: 4px; border-radius: 3px; }
+.case-title { display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; }
+.case-title .brand-logo { width: 52px; height: 52px; border-radius: 14px; }
+.swatches { display: flex; gap: 6px; margin-top: 0.8rem; }
+.swatches i { width: 22px; height: 22px; border-radius: 6px; border: 1px solid var(--line-2); }

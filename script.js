@@ -104,6 +104,15 @@
   const accent = (p) => (p && p.brand && p.brand.accent) || (p && p.accent) || "var(--safelight)"; // each project's real brand colour
   const postUrl = (w) => "/writing/" + w.slug;
   const isPrivateRepo = (p) => p.repo && p.repoPublic === false;
+  // the project's real brand colours (from data.js brand), used for the colour bar and swatches
+  const brandColours = (p) => {
+    const b = p.brand || {};
+    return [b.accent, b.gold, b.clay, b.amber, b.pink, b.success, b.sage, b.forest, b.bg].filter((c) => c && c.startsWith("#")).slice(0, 5);
+  };
+  const brandBar = (p) => { const c = brandColours(p); return c.length ? `<div class="brand-bar" style="background:linear-gradient(90deg,${c.map(esc).join(",")})"></div>` : ""; };
+  const brandMark = (p, big) => p.brand && p.brand.logo
+    ? `<img class="brand-logo" src="${esc(p.brand.logo)}" alt="" style="--bl-bg:${esc(p.brand.bg || "#fff")}" width="${big ? 52 : 28}" height="${big ? 52 : 28}" loading="lazy" />`
+    : "";
   const labels = (p) => `
     <span class="chip chip--kind" style="--c:${esc(accent(p))}">${esc((p.kind || "").replace(" project", ""))}</span>
     <span class="chip">${esc(p.team === "Team project" ? "Team" : p.team || "Solo")}</span>
@@ -143,7 +152,8 @@
     <article class="work" data-kind="${esc(p.kind)}" style="--c:${esc(accent(p))}">
       <div class="work__media">${media(p)}</div>
       <div class="work__body">
-        <div class="work__top"><h3><a class="work__stretch" href="${projectUrl(p)}">${esc(p.name)}</a></h3><span class="work__year">${esc(p.year)}</span></div>
+        ${brandBar(p)}
+        <div class="work__top"><div class="work__name">${brandMark(p)}<h3${p.brand && !p.brand.logo ? ' style="font-family:Georgia,serif"' : ""}><a class="work__stretch" href="${projectUrl(p)}">${esc(p.name)}</a></h3></div><span class="work__year">${esc(p.year)}</span></div>
         <p>${esc(p.tagline)}</p>
         <div class="chips">${labels(p)}</div>
       </div>
@@ -300,7 +310,9 @@
       const c = (k) => $(`[data-c="${k}"]`);
       document.body.style.setProperty("--c", accent(p));
       c("chips").innerHTML = labels(p);
-      c("name").textContent = p.name;
+      c("name").innerHTML = `<span class="case-title">${brandMark(p, true)}<span${p.brand && !p.brand.logo ? ' style="font-family:Georgia,serif"' : ""}>${esc(p.name)}</span></span>`;
+      const sw = brandColours(p);
+      if (sw.length) c("tagline").insertAdjacentHTML("afterend", `<div class="swatches" title="${esc(p.name)} brand colours">${sw.map((x) => `<i style="background:${esc(x)}"></i>`).join("")}</div>`);
       c("tagline").textContent = p.tagline;
       c("meta").innerHTML = [["Status", p.status], ["Built", p.team], ["Year", p.year], ["Made for", p.mobileFirst ? "Phone first, then desktop" : "Desktop and phone"]]
         .map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("");

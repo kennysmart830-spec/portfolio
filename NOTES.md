@@ -62,6 +62,17 @@ Newest session at the top. Update this file at the end of every task or when tol
 - Demo clips and screenshots re-recorded in each project's real brand: colours, fonts, logo in the top bar and on the end card, pill buttons and rounded cards where the brand uses them. Maketide has no logo file, so it uses a Georgia "M" on forest green.
 - Project cards and pages now take their colour from `brand.accent` (falling back to `accent`).
 
+### Update: Keno's two must-fixes (same pull request #3)
+- Header logo: the four coloured squares are gone (Keno said they looked like a well-known logo). The new mark is an original italic serif "K" on a dark rounded tile, with a small safelight-red dot. The favicon matches.
+- Brands, checked against the recorded clips:
+  - CashDey: navy #050e24, buttons #0b1d45→#1e4fd8, gold #ffc23d, Manrope and Plus Jakarta Sans, pin logo.
+  - OC Creatives: paper #f2eee6, ink #0a1a3f, blue #0b3f86, clay #b4532f, Fraunces and Plus Jakarta Sans, Unbounded for prices and numbers, logo plus wordmark on the end card.
+  - Kinora: #070708, tally red #ff453a, amber #e2b48a, Cormorant Garamond and Geist, logo.
+  - Maketide: paper #fbfaf6, coral #ef7656, sage and forest, Georgia/Arial. No logo file, so the wordmark is drawn as "Maketide" in Georgia, forest green, with a coral dot.
+  - Melissa Branded: paper, teal #0c4a5e, clay #a0522a, pink #f6a6d6, Source Serif 4 and Host Grotesk, Unbounded for prices, MB logo plus wordmark.
+  - Aidra: paper #f6f4ef, ink #15171c, evergreen #1e5b4a, amber #8a5a00 for "needs you", Fraunces and Inter, logo.
+- Works cards: each shows the project's real logo (Maketide's name in Georgia), a strip of its brand colours and its brand accent. Project pages show the logo next to the name and the brand swatches.
+
 ### Run / test
 - `npx vercel dev` runs the pages, rewrites and functions locally. Or use any static server with `/work.html?p=kinora`.
 - `node demos/record.js [slug]` remakes clips and screenshots (needs Playwright and ffmpeg).
