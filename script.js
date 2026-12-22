@@ -447,13 +447,22 @@
     $("[data-gh-link]", gh).href = "https://github.com/" + P.githubUser;
     fetch("/api/github?user=" + encodeURIComponent(P.githubUser)).then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then((data) => {
       if (!data || !Array.isArray(data.days) || !data.days.length) return;
-      const days = data.days;
+      // Show activity from P.githubSince (e.g. July 2026) until the window reaches a full year,
+      // then it rolls as a normal past-12-months window. Updates itself as GitHub's data grows.
+      const since = P.githubSince || "";
+      const days = since ? data.days.filter((d) => d.date >= since) : data.days;
+      if (!days.length) return;
+      const growing = !!since && days.length < data.days.length;
+      const total = days.reduce((a, d) => a + (d.count || 0), 0);
+      const period = growing ? "since " + new Date(since + "T00:00:00Z").toLocaleString("en", { month: "long", year: "numeric", timeZone: "UTC" }) : "in the past year";
+      const lbl = $("[data-gh-label]", gh);
+      if (lbl) lbl.textContent = "GitHub activity · " + (growing ? period : "past year");
       // pad the first week so rows line up with weekdays (Sunday first, like GitHub)
       const first = new Date(days[0].date + "T00:00:00Z").getUTCDay();
       const cells = Array(first).fill('<i style="visibility:hidden"></i>');
       days.forEach((d) => cells.push(`<i data-l="${d.level}" title="${d.count} contribution${d.count === 1 ? "" : "s"} on ${esc(d.date)}"></i>`));
       $("[data-gh-grid]", gh).innerHTML = cells.join("");
-      $("[data-gh-grid]", gh).setAttribute("aria-label", `${data.total} contributions in the past year`);
+      $("[data-gh-grid]", gh).setAttribute("aria-label", `${total} contributions ${period}`);
       // month labels above the first week of each month
       const months = [];
       let last = -1;
@@ -461,14 +470,23 @@
         const idx = Math.max(0, w * 7 - first);
         const d = days[idx]; if (!d) break;
         const m = new Date(d.date + "T00:00:00Z").getUTCMonth();
-        months.push(m !== last && w > 0 ? `<span>${new Date(d.date + "T00:00:00Z").toLocaleString("en", { month: "short", timeZone: "UTC" })}</span>` : "<span></span>");
+        months.push(m !== last && (w > 0 || growing) ? `<span>${new Date(d.date + "T00:00:00Z").toLocaleString("en", { month: "short", timeZone: "UTC" })}</span>` : "<span></span>");
         last = m;
       }
       $("[data-gh-months]", gh).innerHTML = months.join("");
-      $("[data-gh-total]", gh).innerHTML = `<b>${Number(data.total).toLocaleString()}</b> contributions in the past year`;
+      $("[data-gh-total]", gh).innerHTML = `<b>${Number(total).toLocaleString()}</b> contribution${total === 1 ? "" : "s"} ${period}`;
       gh.hidden = false;
       const sc = $("[data-gh-scroll]", gh);
-      sc.scrollLeft = sc.scrollWidth; // show the most recent weeks first on small screens
+      // size the squares to fill the card: bigger when fewer weeks are shown (e.g. since July),
+      // smaller on phones so the whole range fits; below 8px it scrolls instead, newest weeks first
+      const weeks = Math.ceil(cells.length / 7);
+      const fit = () => {
+        const size = Math.floor((sc.clientWidth + 3) / weeks) - 3;
+        gh.style.setProperty("--gh-cell", Math.max(8, Math.min(22, size)) + "px");
+        sc.scrollLeft = sc.scrollWidth;
+      };
+      fit();
+      window.addEventListener("resize", fit);
     }).catch(() => { /* calendar stays hidden if GitHub can't be reached */ });
   }
 

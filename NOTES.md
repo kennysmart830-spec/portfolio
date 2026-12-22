@@ -4,6 +4,19 @@ Newest session at the top. Update this file at the end of every task or when tol
 
 ---
 
+## 2026-12-22 (review) — branch `main-mwkcyn` (Claude Code, cloud) · review of Duet's pull request #6
+
+- Reviewed Duet's "GitHub activity since July 2026" change (duet/github-six-months, 44945af). The logic is right:
+  - filters to `person.githubSince`
+  - recounts the total from the shown days
+  - labels the first month while growing
+  - falls back to "past year" once GitHub's data starts after July 2026
+- Fixed the layout: the chart squares now size themselves to the card (`--gh-cell`, 8–22px, refit on resize).
+  - Laptop: the half-year chart is no longer a quarter-width strip.
+  - Phone: July to December fits without sideways scrolling, so "Jul" is visible.
+  - Full year later: fills the laptop card; on phones it scrolls with the newest weeks first, as before.
+- `main-mwkcyn` was put on top of Duet's branch, plus this fix. Not merged; Duet merges and deploys on Keno's go-ahead.
+
 ## 2026-12-22 (afternoon) — branch `main-mwkcyn` (Claude Code, cloud) · v3.2, pull request #5
 
 v3.1 is live from `main` (ec380d9); the branch was restarted from it.
