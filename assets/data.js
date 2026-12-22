@@ -197,13 +197,13 @@ window.SITE = {
     {
       mark: "GIZ",
       title: "Artificial Intelligence certificate",
-      org: "Tech for Youth Edo × GIZ",
+      org: "GIZ Digital Transformation Center Nigeria · Tech4Youth",
       date: "Dec 2026",
       type: "Certificate",
       summary: "Completed the three-month AI specialist programme, 21 Sep to 18 Dec 2026.",
       capstone: "cashdey", // shown as "Capstone project: CashDey" on one line, linking to /work/cashdey
       bullets: [],
-      certificate: "", // TODO: /assets/certificate-giz-ai.pdf once the owner sends the file; the Certificate button opens it
+      certificate: "/assets/docs/certificate-giz-ai.pdf", // Certificate ID DTC/NG/ISY/00336, issued Edo State, 11 Dec 2026
       link: "",
       linkLabel: "",
     },
