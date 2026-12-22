@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Works · Oghenekeno Amratefa (Keno)</title>
+  <meta name="description" content="Oghenekeno Amratefa (Keno), an AI automation and software developer in Benin City, Nigeria, building AI tools and web products that take work off people's plates." />
+  <meta name="theme-color" content="#050505" />
+  <meta property="og:title" content="Oghenekeno Amratefa · AI Automation &amp; Software Developer" />
+  <meta property="og:description" content="AI tools and web products, developed in the darkroom." />
+  <meta property="og:image" content="/assets/media/pos-film.jpg" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='50' fill='%23050505'/><circle cx='74' cy='28' r='8' fill='%23ff5a3c'/><text x='50' y='67' font-size='54' text-anchor='middle' fill='%23e5e5e5' font-family='Georgia,serif' font-style='italic'>K</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body data-page="works">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="loader" aria-hidden="true">
+    <span class="loader__name">Contact sheet<em>…</em></span>
+    <span class="loader__line"></span>
+  </div>
+
+  <div class="safelight" aria-hidden="true"></div>
+  <div class="cursor-light" aria-hidden="true"></div>
+
+  <!-- ================= NAV ================= -->
+  <header class="nav" id="top">
+    <a href="/" class="nav__logo"><i class="dot"></i>Keno</a>
+    <nav aria-label="Main">
+      <ul class="nav__links">
+        <li><a href="/works">Works</a></li>
+        <li><a href="/#experience">Experience</a></li>
+        <li><a href="/#education">Education</a></li>
+        <li><a href="/#stack">Stack</a></li>
+        <li><a href="/#writing">Writing</a></li>
+        <li><a href="/#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav__right">
+      <a class="nav__resume" data-resume href="/resume.pdf" hidden>Résumé ↓</a>
+      <button class="nav__toggle" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <div class="menu" id="menu" aria-hidden="true">
+    <ul>
+      <li><a href="/works">Works</a></li>
+      <li><a href="/#experience">Experience</a></li>
+      <li><a href="/#education">Education</a></li>
+      <li><a href="/#stack">Stack</a></li>
+      <li><a href="/#writing">Writing</a></li>
+      <li><a href="/#contact">Contact</a></li>
+    </ul>
+  </div>
+
+  <main id="main" class="page">
+    <section class="section page__head">
+      <p class="eyebrow reveal">Works</p>
+      <h1 class="display display--xl reveal">The contact <em>sheet.</em></h1>
+      <p class="lead reveal">Every frame I've developed: my own products, work for businesses, and the experiments in between. Hover a row to preview it; open one for the full story.</p>
+      <div class="tabs reveal" role="tablist" aria-label="Filter works">
+        <button role="tab" aria-selected="true" data-wfilter="all">All</button>
+        <button role="tab" aria-selected="false" data-wfilter="featured">Featured</button>
+        <button role="tab" aria-selected="false" data-wfilter="client">Client work</button>
+        <button role="tab" aria-selected="false" data-wfilter="experiment">Experiments</button>
+      </div>
+    </section>
+    <section class="section section--flush" data-works-list></section>
+    <div class="peek" aria-hidden="true"><div class="peek__inner"></div></div>
+  </main>
+
+  <footer class="footer">
+    <span>© <span id="year"></span> Oghenekeno Amratefa</span>
+    <span class="footer__mid">Developed slowly, in the dark.</span>
+    <span><a href="/works">Works</a> · <a href="#top">Back to top ↑</a></span>
+  </footer>
+
+  <script src="https://unpkg.com/lenis@1.3.31/dist/lenis.min.js" defer></script>
+  <script src="/assets/data.js" defer></script>
+  <script src="/script.js" defer></script>
+</body>
+</html>

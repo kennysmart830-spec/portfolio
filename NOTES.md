@@ -4,6 +4,27 @@ Newest session at the top. Update this file at the end of every task or when tol
 
 ---
 
+## 2026-12-22 — branch `duet/portfolio-story` (Claude Duet, cloud)
+
+### What was done
+- Rebuilt the site as three pages in the same dark studio look, with content structured like destine.dev (owner's friend consented):
+  - `index.html` home: hero with "Lately" (2 featured projects), a scroll story ("Notice → Develop → Reveal", a print that develops as you scroll), a Selected work carousel (drag, arrows, keyboard), Experience, Achievements, Education, Stack (filter tabs + GitHub chart), Writing, Contact.
+  - `works.html` (/works): Featured / Client work / Experiments, filter tabs, a preview that follows the cursor.
+  - `work.html` (/work/<slug>, via a rewrite in `vercel.json`): case study per project with demo video slot, problem, what I built, features, result, next, previous/next.
+- All content now lives in `assets/data.js` (projects, experience, achievements, education, stack, writing). The GitHub repo feed is gone because every repo is private.
+- Colour: a "safelight" glow that changes with what's on screen; each project has its own accent.
+- Résumé buttons stay hidden until `resume.pdf` exists at the repo root.
+- Added `assets/media/pos-film.mp4` and `.jpg` (from the CashDey repo) for the story and the POS app case study.
+- Checked: scripts run with no errors in a simulated browser (jsdom) on all three pages. Not checked in a real browser in the cloud.
+
+### Waiting on the owner
+- Headline and bio, photo, LinkedIn/YouTube links, dates for each job and for Uniben/Tech4Youth, achievements, whether to show names (CashDey, Maketide, client sites) and live links (`showName`/`showLive` in data.js), demo videos, writing.
+- keno.vercel.app: rename the Vercel project or add the domain only after the owner says yes.
+- GitHub chart counts private work only if "Include private contributions on my profile" is on in GitHub settings.
+
+### Next step
+- Fill the owner's details into `assets/data.js` and `index.html`, then merge into `main` when the owner approves.
+
 ## 2026-12-20 — branch `main-mwkcyn` (cloud session)
 
 ### What was done
