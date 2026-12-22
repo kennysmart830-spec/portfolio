@@ -34,6 +34,8 @@ window.SITE = {
     githubUser: "kennysmart830-spec",
   },
 
+  /* brand: each project's real look, read from its own repo (globals.css, fonts, logo).
+     Demo clips, screenshots, cards and project pages must use these, not the portfolio's theme. */
   /* Only these six go on the site (owner's rule, 22 Dec). Order matters: Melissa Branded and
      OC Creatives are near-identical sites, so they must never sit side by side.
      kind: "Personal project" or "Client project". team: "Solo" or "Team project".
@@ -42,6 +44,7 @@ window.SITE = {
   projects: [
     {
       slug: "cashdey", name: "CashDey", featured: true, kind: "Personal project", accent: "#2ee59d",
+      brand: { logo: "/assets/brands/cashdey/logo.png", fonts: ["Manrope", "Plus Jakarta Sans"], bg: "#050e24", surface: "#0b1d45", fg: "#f5f7ff", primary: "linear-gradient(135deg, #0b1d45 0%, #1e4fd8 100%)", accent: "#1e4fd8", gold: "#ffc23d", success: "#4be3a0", note: "Royal blue and gold on deep navy; light mode bg #f5f7fc, text #0a1a3f" },
       tagline: "Find a POS agent with cash, pay by QR, report failed transfers safely.",
       what: "A full-stack fintech web app for POS agents and their customers. See which agents near you have cash right now, pay with a one-time QR code instead of sharing account numbers, and report a failed transfer with a reference number.",
       problem: "People walk to POS stands that have run out of cash, and failed transfers turn into disputes.",
@@ -52,6 +55,7 @@ window.SITE = {
     },
     {
       slug: "oc-creatives", name: "OC Creatives", featured: false, kind: "Client project", accent: "#ffb38a",
+      brand: { logo: "/assets/brands/oc-creatives/logo.png", wordmark: "/assets/brands/oc-creatives/wordmark.png", fonts: ["Fraunces", "Plus Jakarta Sans", "Unbounded", "Geist Mono"], bg: "#f2eee6", surface: "#fcfbf7", fg: "#0a1a3f", accent: "#0b3f86", clay: "#b4532f", pink: "#f6e3cf", note: "Warm paper, navy ink, deep blue and clay; rounded cards (20px) and pill buttons" },
       tagline: "Custom gifts, branding and souvenirs, one piece or a thousand.",
       what: "A gift studio website with packages for each service, single items with bulk prices, an AI gift advisor, order tracking and a dashboard the owner runs without a developer.",
       problem: "Customers needed clear options for single and bulk orders, and the owner needed every order in one place.",
@@ -62,6 +66,7 @@ window.SITE = {
     },
     {
       slug: "kinora", name: "Kinora", featured: true, kind: "Personal project", accent: "#ff5a3c",
+      brand: { logo: "/assets/brands/kinora/logo.png", fonts: ["Cormorant Garamond", "Geist", "Geist Mono"], bg: "#070708", surface: "#0e0e10", fg: "#e8e8e6", accent: "#ff453a", amber: "#e2b48a", sage: "#5e8c84", note: "Near-black cinema UI, serif display, tally-light red, amber" },
       tagline: "Decode the style of any video, then make your own in that style.",
       what: "An AI video studio. Paste a video you love; Kinora reads its colour, camera moves, pacing and story shape, then writes an original story and shot-by-shot prompts for your own AI video tool.",
       problem: "Creators admire a video's look but can't describe it in words an AI video tool understands.",
@@ -72,6 +77,7 @@ window.SITE = {
     },
     {
       slug: "maketide", name: "Maketide", featured: false, kind: "Personal project", accent: "#4cc9f0",
+      brand: { logo: "", fonts: ["Georgia (serif)", "Arial (sans)"], bg: "#fbfaf6", surface: "#f0f3ea", fg: "#20241f", accent: "#ef7656", sage: "#d9e2d4", forest: "#2e4b3f", note: "Off-white paper, coral accent, sage and forest green; wordmark in Georgia" },
       tagline: "A marketplace for print, packaging and gift businesses.",
       what: "Customers find a print or packaging business that delivers to them, send an order with reference images, accept a quote and follow it to the door. Businesses manage orders from their own workspace.",
       problem: "Finding a printer who delivers to you is guesswork, and order details get lost in chats.",
@@ -82,6 +88,7 @@ window.SITE = {
     },
     {
       slug: "melissa-branded", name: "Melissa Branded", featured: false, kind: "Client project", accent: "#ff7ac6",
+      brand: { logo: "/assets/brands/melissa-branded/logo.png", wordmark: "/assets/brands/melissa-branded/wordmark.png", fonts: ["Source Serif 4", "Host Grotesk", "Unbounded", "Geist Mono"], bg: "#f2eee6", surface: "#fcfbf7", fg: "#1f1d1b", accent: "#0c4a5e", clay: "#a0522a", pink: "#f6a6d6", forest: "#0f2a1f", note: "Warm paper, dark teal, clay and pink; rounded cards and pill buttons" },
       tagline: "A branding studio website that shows prices before clients ask.",
       what: "Packages with starting prices, an AI advisor that recommends a fit and is honest about low budgets, an enquiry form with a budget check, Telegram alerts and an owner dashboard.",
       problem: "Clients kept naming budgets far below the branding they wanted.",
@@ -92,6 +99,7 @@ window.SITE = {
     },
     {
       slug: "aidra", name: "Aidra", featured: false, kind: "Personal project", accent: "#d4a85a",
+      brand: { logo: "/assets/brands/aidra/logo.png", fonts: ["Fraunces", "Inter"], bg: "#f6f4ef", surface: "#ffffff", fg: "#15171c", accent: "#1e5b4a", amber: "#8a5a00", note: "Calm paper and ink, evergreen accent, amber for items that need you" },
       tagline: "An AI executive assistant for your phone and desktop.",
       what: "Talk to it by voice or text and it handles your calendar, inbox, reminders and travel the way a top executive assistant would, and asks before anything important. Web app plus iPhone and Android apps on one account.",
       problem: "Busy people juggle their day across too many apps with no one to run it for them.",
