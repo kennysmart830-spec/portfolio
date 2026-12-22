@@ -477,7 +477,16 @@
       $("[data-gh-total]", gh).innerHTML = `<b>${Number(total).toLocaleString()}</b> contribution${total === 1 ? "" : "s"} ${period}`;
       gh.hidden = false;
       const sc = $("[data-gh-scroll]", gh);
-      sc.scrollLeft = sc.scrollWidth; // show the most recent weeks first on small screens
+      // size the squares to fill the card: bigger when fewer weeks are shown (e.g. since July),
+      // smaller on phones so the whole range fits; below 8px it scrolls instead, newest weeks first
+      const weeks = Math.ceil(cells.length / 7);
+      const fit = () => {
+        const size = Math.floor((sc.clientWidth + 3) / weeks) - 3;
+        gh.style.setProperty("--gh-cell", Math.max(8, Math.min(22, size)) + "px");
+        sc.scrollLeft = sc.scrollWidth;
+      };
+      fit();
+      window.addEventListener("resize", fit);
     }).catch(() => { /* calendar stays hidden if GitHub can't be reached */ });
   }
 
