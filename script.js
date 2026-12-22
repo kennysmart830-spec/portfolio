@@ -32,6 +32,8 @@
     lock: s('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'),
     mobile: s('<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>'),
     arrow: s('<path d="M5 12h14M13 6l6 6-6 6"/>'),
+    ext: s('<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>'),
+    copy: s('<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>'),
     chev: s('<path d="M7 10l5 5 5-5"/>'),
     calendar: s('<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'),
     read: s('<path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/>'),
@@ -171,172 +173,218 @@
     $$("[data-works] .work").forEach((c) => (c.hidden = k !== "all" && c.dataset.kind !== k));
   }));
 
-  /* ---------- How I work: a looping stick-figure story, synced to steps 01/02/03 ----------
-     01 a client is stuck with a broken site, Keno arrives and they talk;
-     02 Keno builds it piece by piece; 03 it works, they smile and shake hands.
-     Graphite lines plus the one safelight red. Pauses off screen; a still frame for reduced motion. */
+  /* ---------- How I work: a short illustrated story, synced to steps 01/02/03 ----------
+     01 the owner shows the problem on the shop screen, Keno offers a fix;
+     02 Keno builds it in phases on his laptop; 03 the owner's screen works, both smile and shake hands.
+     Soft-shaded characters in graphite and warm neutrals; the safelight red only for highlights.
+     Pauses off screen; a single still frame for reduced motion. */
   const story = $("[data-story]");
   if (story) {
+    // one character, facing right, feet at (0,0). kind: "owner" (shirt, tie, jacket) or "dev" (hoodie)
+    const person = (id, kind) => {
+      const owner = kind === "owner";
+      const skin = owner ? "url(#skinA)" : "url(#skinB)";
+      const top = owner ? "url(#suit)" : "url(#hoodie)";
+      const sleeve = owner ? "url(#suitArm)" : "url(#hoodieArm)";
+      const arm = (cls, shade) => `
+        <g class="${cls}" data-arm>
+          <rect x="-6" y="0" width="12" height="44" rx="6" fill="${sleeve}" ${shade ? 'opacity=".82"' : ""}/>
+          ${owner ? '<rect x="-5.5" y="38" width="11" height="5" rx="2" fill="#ece6db"/>' : '<rect x="-6" y="38" width="12" height="5" rx="2.5" fill="#2e2e34"/>'}
+          <ellipse cx="0" cy="48" rx="6" ry="6.5" fill="${skin}"/>
+        </g>`;
+      return `
+      <g id="${id}" data-person="${kind}">
+        <ellipse cx="0" cy="2" rx="30" ry="5.5" fill="#000" opacity=".22"/>
+        <g data-legs>
+          <rect data-leg="back" x="-11" y="-64" width="11" height="62" rx="5" fill="${owner ? "#2c2b30" : "#303036"}"/>
+          <rect data-leg="front" x="1" y="-64" width="11" height="62" rx="5" fill="${owner ? "#35343a" : "#3a3a41"}"/>
+          <rect x="-13" y="-6" width="17" height="7" rx="3.5" fill="#121214"/><rect x="0" y="-6" width="18" height="7" rx="3.5" fill="#18181b"/>
+        </g>
+        <g transform="translate(-2 -110)">${arm("arm-back", true)}</g>
+        ${owner ? "" : '<path d="M-16 -124 q16 -14 32 0 v10 h-32z" fill="#34343b"/>'}
+        <path d="M-19 -112 q0 -10 10 -10 h18 q10 0 10 10 v52 q0 4 -4 4 h-30 q-4 0 -4 -4z" fill="${top}"/>
+        ${owner
+          ? `<path d="M-6 -122 l6 22 l6 -22z" fill="#ece6db"/><path d="M-1.6 -118 h3.2 l1.8 20 l-3.4 5 l-3.4 -5z" fill="#5b4a3a"/>
+             <path d="M-9 -122 l9 26 l-12 -6z" fill="#3e3b37"/><path d="M9 -122 l-9 26 l12 -6z" fill="#46433e"/>
+             <circle cx="0" cy="-80" r="1.4" fill="#2a2825"/><circle cx="0" cy="-70" r="1.4" fill="#2a2825"/>`
+          : `<path d="M-3 -120 v14 M3 -120 v16" stroke="#d8d2c6" stroke-width="1.6" stroke-linecap="round"/>
+             <rect x="-12" y="-84" width="24" height="14" rx="5" fill="#3a3a41"/>`}
+        <rect x="-4.5" y="-130" width="9" height="10" rx="3" fill="${skin}"/>
+        <g data-head transform="translate(1 -146)">
+          <circle r="17" fill="${skin}"/>
+          <ellipse cx="-11" cy="2" rx="3.5" ry="5" fill="${skin}"/>
+          ${owner
+            ? '<path d="M-17 -2 q-1 -17 17 -17 q15 0 17 13 q-7 -6 -18 -5 q-10 1 -13 9z" fill="#1b1714"/>'
+            : '<path d="M-17 -1 q-2 -18 17 -18 q16 0 18 14 q-6 -3 -10 -2 q-12 -4 -22 4z" fill="#1b1714"/><path d="M-6 -15 q4 -2 8 0 M3 -16 q4 -1 7 1" stroke="#2c2622" stroke-width="1.4" fill="none"/>'}
+          <ellipse cx="8.5" cy="-1" rx="1.9" ry="2.4" fill="#1a1512"/>
+          <path data-brow d="M5.5 -7 q3 -1.5 6.5 0" stroke="#1a1512" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+          <path d="M15.5 2 q2.5 2 0 4" stroke="rgba(0,0,0,.25)" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+          <path data-mouth d="M6 9 q4 2 8 0" stroke="#3a2418" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+          <ellipse cx="-4" cy="-7" rx="6" ry="4" fill="#fff" opacity=".07"/>
+        </g>
+        <g transform="translate(-1 -110)">${arm("arm-front", false)}</g>
+      </g>`;
+    };
+
     story.innerHTML = `
-      <svg viewBox="0 0 420 300" role="img" aria-label="A client stuck with a broken website, Keno listening, building it piece by piece, then both shaking hands">
-        <line x1="10" y1="262" x2="410" y2="262" stroke="var(--line-2)" stroke-width="2"/>
-        <!-- desk and monitor -->
-        <g stroke="var(--muted)" stroke-width="2.5" fill="none" stroke-linecap="round">
-          <line x1="30" y1="200" x2="190" y2="200"/><line x1="42" y1="200" x2="42" y2="262"/><line x1="178" y1="200" x2="178" y2="262"/>
-          <line x1="110" y1="182" x2="110" y2="200"/><line x1="92" y1="200" x2="128" y2="200"/>
+      <svg viewBox="0 0 480 320" role="img" aria-label="A business owner shows Keno a problem on the shop screen, Keno builds a fix in phases on his laptop, the owner's screen works and they shake hands">
+        <defs>
+          <linearGradient id="skinA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a6644"/><stop offset="1" stop-color="#7a4f33"/></linearGradient>
+          <linearGradient id="skinB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7d5137"/><stop offset="1" stop-color="#5f3c28"/></linearGradient>
+          <linearGradient id="suit" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5e5a54"/><stop offset="1" stop-color="#403d39"/></linearGradient>
+          <linearGradient id="suitArm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#57534d"/><stop offset="1" stop-color="#46433e"/></linearGradient>
+          <linearGradient id="hoodie" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#55555e"/><stop offset="1" stop-color="#3a3a42"/></linearGradient>
+          <linearGradient id="hoodieArm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4e4e57"/><stop offset="1" stop-color="#3d3d45"/></linearGradient>
+          <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8a68c"/><stop offset="1" stop-color="#9c8b73"/></linearGradient>
+          <linearGradient id="woodFront" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8c7b64"/><stop offset="1" stop-color="#6f604d"/></linearGradient>
+          <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a4a52"/><stop offset="1" stop-color="#2a2a30"/></linearGradient>
+          <radialGradient id="stageGlow" cx="50%" cy="85%" r="60%"><stop offset="0" stop-color="var(--safelight)" stop-opacity=".10"/><stop offset="1" stop-color="var(--safelight)" stop-opacity="0"/></radialGradient>
+          <radialGradient id="pulse" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="var(--safelight)" stop-opacity=".45"/><stop offset="1" stop-color="var(--safelight)" stop-opacity="0"/></radialGradient>
+        </defs>
+        <!-- stage -->
+        <rect x="4" y="8" width="472" height="304" rx="22" fill="var(--card)" stroke="var(--line)"/>
+        <rect x="4" y="8" width="472" height="304" rx="22" fill="url(#stageGlow)"/>
+        <path d="M4 262 H476" stroke="var(--line-2)" stroke-width="1.5"/>
+
+        <!-- the owner's shop counter and screen -->
+        <ellipse data-s="pulse" cx="98" cy="140" rx="70" ry="52" fill="url(#pulse)" opacity="0"/>
+        <path d="M30 200 L44 188 H176 L162 200Z" fill="url(#wood)"/>
+        <path d="M162 200 L176 188 V246 L162 258Z" fill="#6a5c4a"/>
+        <rect x="30" y="200" width="132" height="58" fill="url(#woodFront)"/>
+        <path d="M44 214 h104 M44 230 h104" stroke="#5f523f" stroke-width="1.2" opacity=".6"/>
+        <rect x="90" y="172" width="14" height="18" fill="#2a2a30"/><path d="M78 190 h38 l-4 -4 h-30z" fill="#2a2a30"/>
+        <rect x="54" y="108" width="86" height="66" rx="6" fill="url(#metal)"/>
+        <path d="M140 110 l6 -4 v62 l-6 6z" fill="#1d1d22"/>
+        <rect x="59" y="113" width="76" height="56" rx="3" fill="#141418"/>
+        <g data-s="bad">
+          <rect x="64" y="118" width="30" height="5" rx="2" fill="#3a3a42"/>
+          <polyline points="66,160 78,146 88,152 100,140 112,156 126,162" fill="none" stroke="#6f6f78" stroke-width="2" stroke-linejoin="round"/>
+          <rect x="64" y="128" width="20" height="4" rx="2" fill="#2e2e35"/>
+          <g data-s="warn"><path d="M118 118 l10 17 h-20z" fill="none" stroke="var(--safelight)" stroke-width="2" stroke-linejoin="round"/><path d="M118 124 v5" stroke="var(--safelight)" stroke-width="2" stroke-linecap="round"/><circle cx="118" cy="132" r="1.2" fill="var(--safelight)"/></g>
         </g>
-        <rect x="52" y="104" width="116" height="78" rx="7" fill="var(--card)" stroke="var(--muted)" stroke-width="2.5"/>
-        <g data-s="broken">
-          <path d="M62 120l22 14-10 10 24 18" fill="none" stroke="var(--dim)" stroke-width="2" stroke-linecap="round"/>
-          <g data-s="warn"><path d="M128 124l16 28h-32z" fill="none" stroke="var(--safelight)" stroke-width="2.5" stroke-linejoin="round"/><line x1="128" y1="134" x2="128" y2="142" stroke="var(--safelight)" stroke-width="2.5" stroke-linecap="round"/><circle cx="128" cy="147" r="1.6" fill="var(--safelight)"/></g>
+        <g data-s="good" opacity="0">
+          <rect x="64" y="118" width="30" height="5" rx="2" fill="#d8d2c6"/>
+          <rect x="64" y="128" width="20" height="10" rx="2" fill="#2e2e35"/><rect x="88" y="128" width="20" height="10" rx="2" fill="#2e2e35"/>
+          <polyline points="66,162 80,156 92,150 104,146 116,138 128,128" fill="none" stroke="#e8e2d6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="128" cy="128" r="3" fill="var(--safelight)"/>
+          <circle cx="124" cy="146" r="7" fill="var(--safelight)"/><path d="M120.5 146 l2.6 2.6 4.6 -5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
         </g>
-        <g data-s="slots">
-          <rect x="60" y="112" width="48" height="14" rx="3" fill="var(--card-2)" stroke="var(--line-2)" stroke-dasharray="3 3"/>
-          <rect x="112" y="112" width="48" height="30" rx="3" fill="var(--card-2)" stroke="var(--line-2)" stroke-dasharray="3 3"/>
-          <rect x="60" y="130" width="48" height="12" rx="3" fill="var(--card-2)" stroke="var(--line-2)" stroke-dasharray="3 3"/>
-          <rect x="60" y="148" width="100" height="24" rx="3" fill="var(--card-2)" stroke="var(--line-2)" stroke-dasharray="3 3"/>
+
+        <!-- Keno's desk and laptop -->
+        <path d="M340 214 L354 202 H466 L452 214Z" fill="url(#wood)"/>
+        <path d="M452 214 L466 202 V256 L452 268Z" fill="#6a5c4a"/>
+        <rect x="340" y="214" width="112" height="10" fill="url(#woodFront)"/>
+        <rect x="346" y="224" width="8" height="38" fill="#5f523f"/><rect x="440" y="224" width="8" height="38" fill="#5f523f"/>
+        <path d="M362 210 L372 200 H440 L430 210Z" fill="#8e8e96"/>
+        <path d="M372 200 L380 146 H446 L440 200Z" fill="#3c3c43"/>
+        <path d="M376 197 L383 150 H442 L436 197Z" fill="#141418"/>
+        <g data-s="laptop">
+          <g data-phase="1"><path d="M387 156 h12 M387 162 h9" stroke="#55555e" stroke-width="2" stroke-dasharray="3 2"/><rect x="386" y="168" width="22" height="20" rx="2" fill="none" stroke="#55555e" stroke-dasharray="3 2"/><rect x="412" y="168" width="22" height="20" rx="2" fill="none" stroke="#55555e" stroke-dasharray="3 2"/></g>
+          <g data-phase="2"><rect x="386" y="168" width="22" height="20" rx="2" fill="#4a4a52"/><rect x="412" y="168" width="22" height="20" rx="2" fill="#4a4a52"/><rect x="386" y="154" width="13" height="5" rx="2" fill="#d8d2c6"/></g>
+          <g data-phase="3"><polyline points="414,184 420,180 426,176 432,171" fill="none" stroke="#e8e2d6" stroke-width="1.8" stroke-linecap="round"/><circle cx="397" cy="178" r="5" fill="var(--safelight)"/><path d="M394.6 178 l1.8 1.8 3.2 -3.4" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></g>
+          <rect x="382" y="192" width="54" height="2.5" rx="1.2" fill="#2a2a30"/><rect data-s="progress" x="382" y="192" width="0" height="2.5" rx="1.2" fill="var(--safelight)"/>
+          <text data-s="phaseLabel" x="434" y="159" text-anchor="end" font-family="Geist Mono, monospace" font-size="5.6" fill="#8a8a92"></text>
         </g>
-        <g data-s="blocks" fill="var(--muted)">
-          <rect data-b="0" x="60" y="112" width="48" height="14" rx="3"/>
-          <rect data-b="1" x="112" y="112" width="48" height="30" rx="3"/>
-          <rect data-b="2" x="60" y="130" width="48" height="12" rx="3"/>
-          <rect data-b="3" x="60" y="148" width="100" height="24" rx="3" fill="var(--safelight)"/>
-        </g>
-        <g data-s="ok"><circle cx="110" cy="160" r="9" fill="var(--safelight)"/><path d="M105 160l3.5 3.5 6.5-7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
-        <!-- frustration scribble over the client's head -->
-        <path data-s="scribble" d="M222 96q6-10 12 0t12 0 12 0" fill="none" stroke="var(--safelight)" stroke-width="2.5" stroke-linecap="round"/>
+
         <!-- speech bubbles -->
-        <g data-s="say1"><rect x="196" y="78" width="44" height="30" rx="10" fill="var(--card)" stroke="var(--line-2)" stroke-width="1.5"/><path d="M212 108l-4 9 12-9" fill="var(--card)" stroke="var(--line-2)" stroke-width="1.5"/>
-          <path d="M207 88h22M207 96h14" stroke="var(--muted)" stroke-width="2.5" stroke-linecap="round"/></g>
-        <g data-s="say2"><rect x="300" y="76" width="44" height="32" rx="10" fill="var(--card)" stroke="var(--line-2)" stroke-width="1.5"/><path d="M326 108l6 9-14-9" fill="var(--card)" stroke="var(--line-2)" stroke-width="1.5"/>
-          <circle cx="322" cy="89" r="6" fill="none" stroke="var(--safelight)" stroke-width="2"/><path d="M319 97h6M322 72v-4M310 80l-3-3M334 80l3-3" stroke="var(--safelight)" stroke-width="2" stroke-linecap="round"/></g>
-        <g data-s="spark" stroke="var(--safelight)" stroke-width="2.5" stroke-linecap="round"><path d="M281 184v-11M270 190l-8-5M292 190l8-5"/></g>
-        <!-- the two people -->
-        <g data-fig="client"></g>
-        <g data-fig="keno"></g>
-        <!-- a block in flight, from Keno's hand to the screen -->
-        <rect data-s="fly" width="16" height="10" rx="2" fill="var(--muted)"/>
+        <g data-s="say1" opacity="0">
+          <rect x="150" y="52" width="66" height="42" rx="12" fill="var(--bg)" stroke="var(--line-2)"/><path d="M178 94 l-6 10 l14 -10z" fill="var(--bg)" stroke="var(--line-2)"/>
+          <polyline points="162,82 172,70 180,76 190,64 202,80" fill="none" stroke="var(--muted)" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M204 60 v8" stroke="var(--safelight)" stroke-width="2.5" stroke-linecap="round"/><circle cx="204" cy="73" r="1.5" fill="var(--safelight)"/>
+        </g>
+        <g data-s="say2" opacity="0">
+          <rect x="262" y="48" width="78" height="44" rx="12" fill="var(--bg)" stroke="var(--line-2)"/><path d="M300 92 l8 10 l-2 -10z" fill="var(--bg)" stroke="var(--line-2)"/>
+          <circle cx="278" cy="70" r="6" fill="none" stroke="var(--muted)" stroke-width="1.8"/><text x="278" y="72.5" text-anchor="middle" font-family="Geist Mono, monospace" font-size="7" fill="var(--muted)">1</text>
+          <path d="M285 70 h6" stroke="var(--line-2)" stroke-width="1.8"/>
+          <circle cx="299" cy="70" r="6" fill="none" stroke="var(--muted)" stroke-width="1.8"/><text x="299" y="72.5" text-anchor="middle" font-family="Geist Mono, monospace" font-size="7" fill="var(--muted)">2</text>
+          <path d="M306 70 h6" stroke="var(--line-2)" stroke-width="1.8"/>
+          <circle cx="320" cy="70" r="6.5" fill="var(--safelight)"/><path d="M317 70 l2 2 3.6 -4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+        </g>
+
+        <g data-s="owner">${person("owner", "owner")}</g>
+        <g data-s="dev">${person("dev", "dev")}</g>
+        <g data-s="shine" opacity="0" stroke="var(--safelight)" stroke-width="2" stroke-linecap="round"><path d="M280 150 v-10 M268 156 l-7 -5 M292 156 l7 -5"/></g>
       </svg>`;
-    const NS = "http://www.w3.org/2000/svg";
+
     const q = (k) => story.querySelector(`[data-s="${k}"]`);
     const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
     const seg = (t, a, b) => clamp((t - a) / (b - a));
     const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
     const inout = (x) => { x = clamp(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
-    const op = (el, v) => el && el.setAttribute("opacity", v.toFixed(3));
-
-    // a stick figure: head, body, two arms (2 segments), two legs; Keno also wears a headset mic
-    const makeFig = (g, mic) => {
-      const mk = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); g.appendChild(e); return e; };
-      const st = { stroke: "var(--text)", "stroke-width": 3, "stroke-linecap": "round", "stroke-linejoin": "round", fill: "none" };
-      const f = {
-        legL: mk("polyline", st), legR: mk("polyline", st), body: mk("line", st),
-        head: mk("circle", { r: 13, fill: "var(--bg)", stroke: "var(--text)", "stroke-width": 3 }),
-        armL: mk("polyline", st), armR: mk("polyline", st),
-        eyeL: mk("circle", { r: 1.8, fill: "var(--text)" }), eyeR: mk("circle", { r: 1.8, fill: "var(--text)" }),
-        mouth: mk("path", { ...st, "stroke-width": 2 }),
-      };
-      if (mic) { f.mic = mk("path", { ...st, "stroke-width": 2 }); f.micDot = mk("circle", { r: 2.4, fill: "var(--safelight)" }); }
-      return f;
+    const op = (el, v) => el && el.setAttribute("opacity", clamp(v).toFixed(3));
+    const parts = (root) => ({
+      root, armF: root.querySelector(".arm-front"), armB: root.querySelector(".arm-back"),
+      legF: root.querySelector('[data-leg="front"]'), legB: root.querySelector('[data-leg="back"]'),
+      head: root.querySelector("[data-head]"), mouth: root.querySelector("[data-mouth]"), brow: root.querySelector("[data-brow]"),
+    });
+    const owner = parts(q("owner")), dev = parts(q("dev"));
+    // mouth from -1 (worried) to 1 (big smile); brows lift with the smile
+    const face = (p, m) => {
+      p.mouth.setAttribute("d", `M6 ${9 - m * 0.6} q4 ${m * 3.4} 8 0`);
+      p.brow.setAttribute("d", `M5.5 ${-7 - m * 0.8} q3 ${-1.5 - m * 0.4} 6.5 ${m < 0 ? 1.4 : 0}`);
     };
-    const P = (x, y) => `${x.toFixed(1)},${y.toFixed(1)}`;
-    // pose: x, facing (1 right / -1 left), arm angles [upper, fore] in degrees from hanging down (+ = forward), step (walk phase), smile (-1..1), tilt
-    const drawFig = (f, o) => {
-      const { x, face } = o, ground = 262, hipY = 212, neckY = 168, headY = 150 + (o.bob || 0);
-      // legs: a small stance when standing, a swing when walking
-      const leg = (side, ph) => { const sw = o.step ? Math.sin(ph) * 11 * face : side * 7; return `${P(x, hipY)} ${P(x + sw * 0.5, hipY + 25)} ${P(x + sw, ground)}`; };
-      f.legL.setAttribute("points", leg(-1, o.step || 0));
-      f.legR.setAttribute("points", leg(1, (o.step || 0) + Math.PI));
-      f.body.setAttribute("x1", x); f.body.setAttribute("y1", neckY); f.body.setAttribute("x2", x); f.body.setAttribute("y2", hipY);
-      // arms: [upper, fore] angles from hanging down; the left arm swings out to screen-left, the right to screen-right
-      const arm = (a1, a2, dir) => {
-        const r1 = (a1 * Math.PI) / 180, r2 = ((a1 + a2) * Math.PI) / 180;
-        const sx = x, sy = neckY + 6, ex = sx + Math.sin(r1) * 22 * dir, ey = sy + Math.cos(r1) * 22;
-        return `${P(sx, sy)} ${P(ex, ey)} ${P(ex + Math.sin(r2) * 20 * dir, ey + Math.cos(r2) * 20)}`;
-      };
-      f.armL.setAttribute("points", arm(o.armL[0], o.armL[1], -1));
-      f.armR.setAttribute("points", arm(o.armR[0], o.armR[1], 1));
-      const hx = x + (o.tilt || 0);
-      f.head.setAttribute("cx", hx); f.head.setAttribute("cy", headY);
-      f.eyeL.setAttribute("cx", hx + face * 2); f.eyeL.setAttribute("cy", headY - 3);
-      f.eyeR.setAttribute("cx", hx + face * 8); f.eyeR.setAttribute("cy", headY - 3);
-      const s = o.smile || 0, mx = hx + face * 5;
-      f.mouth.setAttribute("d", `M${mx - 5} ${headY + 5 - s * 1.5} Q${mx} ${headY + 5 + s * 4} ${mx + 5} ${headY + 5 - s * 1.5}`);
-      if (f.mic) {
-        f.mic.setAttribute("d", `M${hx - face * 12} ${headY - 2} Q${hx - face * 10} ${headY + 12} ${hx + face * 4} ${headY + 11}`);
-        f.micDot.setAttribute("cx", hx + face * 5); f.micDot.setAttribute("cy", headY + 11);
-      }
+    const pose = (p, { x, flip, armF = 8, armB = -6, walk = 0, nod = 0 }) => {
+      p.root.setAttribute("transform", `translate(${x.toFixed(1)} 262) scale(${flip ? -1 : 1} 1)`);
+      p.armF.setAttribute("transform", `rotate(${armF.toFixed(1)})`);
+      p.armB.setAttribute("transform", `rotate(${armB.toFixed(1)})`);
+      const sw = Math.sin(walk) * 7;
+      p.legF.setAttribute("transform", `rotate(${sw.toFixed(1)} 6 -64)`);
+      p.legB.setAttribute("transform", `rotate(${(-sw).toFixed(1)} -5 -64)`);
+      p.head.setAttribute("transform", `translate(1 ${(-146 + nod).toFixed(1)})`);
     };
-    const client = makeFig(story.querySelector('[data-fig="client"]'));
-    const keno = makeFig(story.querySelector('[data-fig="keno"]'), true);
     const steps = $$(".how__step");
     const DUR = 16;
-    const slots = [[60, 112], [112, 112], [60, 130], [60, 148]];
     let lastStep = -1;
 
     const render = (t) => {
-      // which step is on screen
       const step = t < 5.5 ? 0 : t < 10.5 ? 1 : 2;
       if (step !== lastStep) { steps.forEach((s, i) => s.classList.toggle("is-active", i === step)); lastStep = step; }
-      const fadeAll = 1 - seg(t, 15.4, 16);
-      story.querySelector("svg").style.opacity = Math.min(ease(seg(t, 0, 0.5)), fadeAll);
+      story.querySelector("svg").style.opacity = Math.min(ease(seg(t, 0, 0.5)), 1 - seg(t, 15.4, 16));
 
-      // screen: broken -> slots -> blocks -> ok
-      op(q("broken"), 1 - seg(t, 5.6, 6.1));
-      op(q("warn"), t < 5.6 ? (Math.floor(t * 2.5) % 2 ? 0.35 : 1) : 0);
-      op(q("slots"), seg(t, 5.8, 6.2) * (1 - seg(t, 10.2, 10.6)));
-      const fly = q("fly");
-      let flying = false;
-      story.querySelectorAll("[data-b]").forEach((b, i) => {
-        const t0 = 6.2 + i * 0.95, p = seg(t, t0, t0 + 0.7);
-        op(b, p >= 1 && t < 15.4 ? 1 : 0);
-        if (p > 0 && p < 1) {
-          flying = true;
-          const sx = 278, sy = 160, [ex, ey] = slots[i], e = inout(p);
-          fly.setAttribute("x", sx + (ex + 10 - sx) * e);
-          fly.setAttribute("y", sy + (ey + 2 - sy) * e - Math.sin(Math.PI * e) * 40);
-          fly.setAttribute("fill", i === 3 ? "var(--safelight)" : "var(--muted)");
-        }
-      });
-      op(fly, flying ? 1 : 0);
-      op(q("ok"), ease(seg(t, 10.6, 11)));
-      op(q("scribble"), t < 3.6 ? 1 : 1 - seg(t, 3.6, 4));
-      q("scribble").setAttribute("transform", `translate(${Math.sin(t * 9) * 2} 0)`);
-      op(q("say1"), seg(t, 3.7, 3.9) * (1 - seg(t, 4.6, 4.8)));
-      op(q("say2"), seg(t, 4.7, 4.9) * (1 - seg(t, 5.6, 5.8)));
-      op(q("spark"), seg(t, 12.7, 12.9) * (1 - seg(t, 14.2, 14.6)));
+      // the shop screen: broken, then working after the reveal
+      op(q("warn"), t < 10.6 ? (Math.floor(t * 2) % 2 ? 0.35 : 1) : 0);
+      op(q("bad"), 1 - seg(t, 10.6, 11.1));
+      op(q("good"), seg(t, 10.8, 11.3));
+      op(q("pulse"), Math.sin(Math.PI * seg(t, 10.7, 12)) * 0.9);
 
-      // the client: frustrated at the desk, then turns to talk, watches, then walks over and shakes hands
-      const cWalk = inout(seg(t, 11.2, 12.4));
-      const cx = 222 + cWalk * 30;
-      const frustrated = t < 3.6;
-      const handshake = seg(t, 12.4, 12.8) * (1 - seg(t, 14.6, 15));
-      const shake = Math.sin(t * 14) * 5 * handshake;
-      drawFig(client, {
-        x: cx, face: t < 3.6 || (t > 5.5 && t < 10.8) ? -1 : 1,
-        armL: frustrated ? [125, 85] : [14, 6], armR: frustrated ? [125, 85] : handshake ? [52 + shake, -4] : [14, 6],
-        step: cWalk > 0 && cWalk < 1 ? t * 9 : 0,
-        smile: t < 10.6 ? -0.8 : ease(seg(t, 10.6, 11.2)) * 1.6 - 0.8,
-        tilt: frustrated ? Math.sin(t * 6) * 2.5 : 0,
-        bob: t > 6 && t < 10.5 ? Math.sin(t * 3) * 1 : 0,
-      });
+      // Keno's laptop: three phases with a progress bar
+      const ph = t < 5.8 ? 0 : t < 7.3 ? 1 : t < 8.8 ? 2 : 3;
+      story.querySelectorAll("[data-phase]").forEach((g) => op(g, t > 5.6 && t < 15.4 ? (Number(g.dataset.phase) <= ph ? 1 : 0) : 0));
+      q("progress").setAttribute("width", (54 * clamp((t - 5.8) / 4.4)).toFixed(1));
+      q("phaseLabel").textContent = ph && t < 15.4 ? `PHASE ${ph}/3` : "";
 
-      // Keno: walks in, talks, builds (arm out toward the screen), walks over, shakes hands
-      const kIn = inout(seg(t, 2.2, 3.6)), kWalk = inout(seg(t, 11.2, 12.4));
-      const kx = 440 - kIn * 120 - kWalk * 12;
-      const walking = (kIn > 0 && kIn < 1) || (kWalk > 0 && kWalk < 1);
-      const building = t > 6 && t < 10.2;
-      const toss = building ? Math.max(0, Math.sin(((t - 6.2) / 0.95) * Math.PI * 2)) * 25 : 0;
-      drawFig(keno, {
-        x: kx, face: -1,
-        armL: building ? [62 + toss, 8] : handshake ? [52 - shake, -4] : t > 4.7 && t < 5.6 ? [40, 95] : [14, 6], armR: [14, 6],
-        step: walking ? t * 9 : 0,
-        smile: t > 10.6 ? 0.9 : 0.4,
+      // bubbles: the owner shows the problem, Keno offers a plan
+      op(q("say1"), seg(t, 1.0, 1.3) * (1 - seg(t, 3.0, 3.3)));
+      op(q("say2"), seg(t, 3.3, 3.6) * (1 - seg(t, 5.3, 5.6)));
+      op(q("shine"), seg(t, 13.1, 13.3) * (1 - seg(t, 14.6, 15)));
+
+      // the owner: points back at the screen, listens, then walks over to shake hands
+      const oWalk = inout(seg(t, 11.9, 12.9));
+      const shake = Math.sin(t * 13) * 5 * seg(t, 13, 13.3) * (1 - seg(t, 14.7, 15));
+      const shaking = t > 12.9 && t < 15;
+      pose(owner, {
+        x: 206 + oWalk * 26, flip: false,
+        armB: t > 0.6 && t < 3.2 ? 118 + Math.sin(t * 3) * 4 : -6, // points back at the broken screen
+        armF: shaking ? -76 + shake : t > 3.4 && t < 5.4 ? 14 : 8,
+        walk: oWalk > 0 && oWalk < 1 ? t * 10 : 0,
+        nod: t > 3.5 && t < 5.3 ? Math.sin(t * 6) * 1.2 : 0,
       });
+      face(owner, t < 10.8 ? -0.8 : -0.8 + ease(seg(t, 10.8, 11.5)) * 1.8);
+
+      // Keno: listens and offers the plan, turns to type in phases, turns back, walks over, shakes hands
+      const typing = t > 5.7 && t < 10.3;
+      const dWalk = inout(seg(t, 11.9, 12.9));
+      pose(dev, {
+        x: 316 + dWalk * 12, flip: !typing,
+        armF: shaking ? -76 - shake : typing ? -72 + Math.sin(t * 16) * 5 : t > 3.4 && t < 5.4 ? -62 + Math.sin(t * 4) * 4 : 8,
+        armB: typing ? -64 + Math.sin(t * 16 + 2) * 5 : -6,
+        walk: dWalk > 0 && dWalk < 1 ? t * 10 : 0,
+        nod: typing ? Math.sin(t * 4) * 0.8 : 0,
+      });
+      face(dev, t > 10.8 ? 1 : 0.35);
     };
 
-    const reduce = reduceMotion;
-    if (reduce) { render(13.4); }
+    if (reduceMotion) render(13.6);
     else {
       let running = false, start = performance.now(), pausedAt = 0;
       const loop = (now) => { if (!running) return; render(((now - start) / 1000) % DUR); requestAnimationFrame(loop); };
@@ -658,6 +706,86 @@
   });
   // Escape inside a dialog closes an open popover first, not the whole dialog
   $$("dialog").forEach((d) => d.addEventListener("cancel", (e) => { if (openPops.size) { e.preventDefault(); closeAllPops(); } }));
+
+  /* ---------- "Email me": a small menu instead of a bare mailto ----------
+     (a mailto does nothing on computers with no mail app set up) */
+  if (P.email) {
+    const addr = P.email, enc = encodeURIComponent(addr);
+    const phoneLike = () => window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 760;
+    const OPTIONS = {
+      gmail: { label: "Gmail", sub: "Opens in a new tab", href: `https://mail.google.com/mail/?view=cm&fs=1&to=${enc}`, ext: true, icon: "ext" },
+      outlook: { label: "Outlook", sub: "Opens in a new tab", href: `https://outlook.live.com/mail/0/deeplink/compose?to=${enc}`, ext: true, icon: "ext" },
+      app: { label: "Your email app", sub: "Mail, Outlook app and others", href: `mailto:${addr}`, icon: "email" },
+      copy: { label: "Copy address", sub: addr, icon: "copy" },
+    };
+    const menu = document.createElement("div");
+    menu.className = "pop mail-menu";
+    menu.setAttribute("role", "menu");
+    menu.setAttribute("aria-label", "Email Keno");
+    menu.hidden = true;
+    document.body.appendChild(menu);
+    let trigger = null;
+    const items = () => $$("[role=menuitem]", menu);
+    const close = (refocus) => {
+      if (menu.hidden) return;
+      menu.hidden = true; openPops.delete(close);
+      if (trigger) trigger.setAttribute("aria-expanded", "false");
+      if (refocus === true && trigger) trigger.focus();
+    };
+    // copy with the clipboard API, or a hidden text box as a fallback for older browsers
+    const copy = async (btn) => {
+      let ok = false;
+      try { await navigator.clipboard.writeText(addr); ok = true; } catch (e) {
+        const ta = document.createElement("textarea");
+        ta.value = addr; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        try { ok = document.execCommand("copy"); } catch (e2) { ok = false; }
+        document.body.removeChild(ta);
+      }
+      $(".mail-menu__label", btn).textContent = ok ? "Copied ✓" : "Copy didn't work";
+      $(".mail-menu__sub", btn).textContent = ok ? addr : "Select it: " + addr;
+      btn.classList.toggle("is-done", ok);
+      setTimeout(() => close(true), ok ? 1100 : 2600);
+    };
+    const open = (btn) => {
+      closeAllPops(close);
+      trigger = btn;
+      const order = phoneLike() ? ["app", "gmail", "outlook", "copy"] : ["gmail", "outlook", "app", "copy"];
+      menu.innerHTML = order.map((k) => {
+        const o = OPTIONS[k];
+        const inner = `<span class="mail-menu__icon">${icon(o.icon)}</span><span><span class="mail-menu__label">${esc(o.label)}</span><span class="mail-menu__sub">${esc(o.sub)}</span></span>`;
+        return o.href
+          ? `<a role="menuitem" tabindex="-1" href="${esc(o.href)}"${o.ext ? ' target="_blank" rel="noopener"' : ""} data-k="${k}">${inner}</a>`
+          : `<button role="menuitem" tabindex="-1" type="button" data-k="${k}">${inner}</button>`;
+      }).join("");
+      menu.hidden = false;
+      btn.setAttribute("aria-expanded", "true");
+      placePop(menu, btn, 250);
+      openPops.set(close, () => placePop(menu, btn, 250));
+      items()[0].focus({ preventScroll: true });
+    };
+    menu.addEventListener("click", (e) => {
+      const it = e.target.closest("[role=menuitem]");
+      if (!it) return;
+      if (it.dataset.k === "copy") { e.preventDefault(); copy(it); }
+      else setTimeout(() => close(), 0); // let the link open, then tidy up
+    });
+    menu.addEventListener("keydown", (e) => {
+      const list = items(), i = list.indexOf(document.activeElement);
+      if (e.key === "ArrowDown") { list[(i + 1) % list.length].focus(); e.preventDefault(); }
+      else if (e.key === "ArrowUp") { list[(i - 1 + list.length) % list.length].focus(); e.preventDefault(); }
+      else if (e.key === "Home") { list[0].focus(); e.preventDefault(); }
+      else if (e.key === "End") { list[list.length - 1].focus(); e.preventDefault(); }
+      else if (e.key === "Escape" || e.key === "Tab") { close(true); e.preventDefault(); }
+    });
+    document.addEventListener("pointerdown", (e) => { if (!menu.hidden && !menu.contains(e.target) && !(trigger && trigger.contains(e.target))) close(); });
+    // every "Email me" button and the email icon under Contact
+    $$('[data-mailto], [data-socials] a[href^="mailto:"]').forEach((a) => {
+      a.setAttribute("aria-haspopup", "menu");
+      a.setAttribute("aria-expanded", "false");
+      a.addEventListener("click", (e) => { e.preventDefault(); if (menu.hidden || trigger !== a) open(a); else close(true); });
+    });
+  }
 
   const emailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
   $$("form[data-form]").forEach((form) => {

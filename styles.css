@@ -291,7 +291,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .how__step h3 { font: 400 1.35rem/1.1 var(--serif); }
 .how__step h3 em { color: var(--muted); }
 .how__step p { color: var(--muted); font-size: 0.9rem; margin-top: 0.3rem; }
-.story-anim { width: 100%; max-width: 480px; margin-inline: auto; aspect-ratio: 420 / 300; }
+.story-anim { width: 100%; max-width: 520px; margin-inline: auto; aspect-ratio: 480 / 320; }
 .story-anim svg { width: 100%; height: 100%; overflow: visible; }
 .how__step { transition: border-color 0.3s, box-shadow 0.3s; }
 .how__step.is-active { border-color: var(--safelight); box-shadow: 3px 3px 0 var(--safelight); }
@@ -662,3 +662,17 @@ video.is-playing { opacity: 1; }
 .cal__grid button:disabled { color: var(--dim); opacity: 0.45; text-decoration: line-through; cursor: not-allowed; }
 .cal__grid button[aria-pressed="true"] { background: var(--safelight); color: #fff; }
 .cal__foot { display: flex; justify-content: space-between; align-items: center; margin-top: 0.5rem; font-size: 0.78rem; }
+
+/* "Email me" menu */
+.mail-menu { width: 264px; padding: 0.35rem; }
+.mail-menu [role="menuitem"] {
+  display: grid; grid-template-columns: 30px 1fr; gap: 0.55rem; align-items: center; width: 100%;
+  padding: 0.6rem 0.6rem; border-radius: 8px; text-align: left; color: var(--text); text-decoration: none;
+}
+.mail-menu [role="menuitem"]:hover, .mail-menu [role="menuitem"]:focus-visible { background: var(--card-2); outline: none; }
+.mail-menu__icon { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 8px; border: 1px solid var(--line-2); color: var(--muted); }
+.mail-menu__icon svg { width: 15px; height: 15px; }
+.mail-menu__label { display: block; font-size: 0.9rem; font-weight: 500; }
+.mail-menu__sub { display: block; font-size: 0.76rem; color: var(--muted); overflow-wrap: anywhere; }
+.mail-menu .is-done .mail-menu__icon { background: var(--safelight); border-color: var(--safelight); color: #fff; }
+.mail-menu .is-done .mail-menu__label { color: var(--safelight); }
