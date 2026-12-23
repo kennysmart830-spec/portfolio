@@ -30,6 +30,8 @@ create index if not exists events_ts_idx on events (ts);
 create index if not exists events_type_ts_idx on events (type, ts);
 create index if not exists events_visitor_ts_idx on events (visitor, ts);
 create index if not exists events_session_idx on events (session);
+-- the dashboard filters by type + page + time range (sections, projects, funnel)
+create index if not exists events_type_path_ts_idx on events (type, path, ts);
 
 -- one-time sign-in codes for the owner (only a hash is kept)
 create table if not exists auth_codes (
@@ -40,6 +42,7 @@ create table if not exists auth_codes (
   attempts    integer not null default 0,
   used        boolean not null default false
 );
+create index if not exists auth_codes_open_idx on auth_codes (used, expires_at);
 
 -- signed-in owner sessions (only a hash of the cookie token is kept)
 create table if not exists auth_sessions (
@@ -47,3 +50,4 @@ create table if not exists auth_sessions (
   created_at  timestamptz not null default now(),
   expires_at  timestamptz not null
 );
+create index if not exists auth_sessions_expires_idx on auth_sessions (expires_at);
