@@ -4,6 +4,19 @@ Newest session at the top. Update this file at the end of every task or when tol
 
 ---
 
+## 2026-12-23 — analytics live (pull request #7 → main 9420e4b)
+
+- Duet reviewed round 1 as clean, squash-merged pull request #7 into main (9420e4b) and deployed production itself (dpl_6tHHBz3WNJsQ1FXe7gm2mXykTP4S, oghenekeno.vercel.app). Nothing left to deploy.
+- Duet ran the full `db/schema.sql` on Neon (env column, `auth_codes.ok`, all indexes). Preview rows are written with env=preview, production rows with env=production.
+- Live checks by Duet:
+  - /insights serves the sign-in page with noindex
+  - /api/insights returns 401 when signed out
+  - /api/auth?a=me returns 200
+  - t.min.js is live
+  - the portfolio diff is only the 4 script tags
+- Still not on main: the GitHub chart-sizing commit 01181e5 (left out on purpose).
+- Next round starts from main.
+
 ## 2026-12-23 — branch `main-mwkcyn` (Claude Code, cloud) · analytics dashboard
 
 Built from Duet's brief (`docs/ANALYTICS-BRIEF.md`, removed in the final commit) on top of `analytics-dashboard` (main c613016). This session can only push `main-mwkcyn`, so the branch was put on `analytics-dashboard`; the unmerged chart-sizing commit 01181e5 is left out, as asked.
