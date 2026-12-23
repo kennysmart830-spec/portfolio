@@ -82,8 +82,19 @@
     else if ((m = h.match(/^\/writing\/([a-z0-9-]+)/))) n = "read:" + m[1];
     if (n) { add("click", n); send(); }
   }, true);
-  // a sent inquiry or call request (the page fires this after the server says it went)
-  addEventListener("kn:sent", function (e) { add("inquiry", e.detail && e.detail.type === "call" ? "call" : "inquiry"); send(); });
+  // a sent inquiry or call request: noticed when /api/inquiry answers ok, so the site's own code needs no change.
+  // Only the form type ("inquiry" or "call") is read; nothing the visitor typed is sent.
+  var F = W.fetch;
+  if (F) W.fetch = function (u, o) {
+    var p = F.apply(this, arguments);
+    try {
+      if (String(u && u.url || u).indexOf("/api/inquiry") > -1 && o && o.method === "POST") {
+        var kind = /"type"\s*:\s*"call"/.test(String(o.body || "")) ? "call" : "inquiry";
+        p.then(function (r) { if (r.ok) r.clone().json().then(function (j) { if (j && j.ok) { add("inquiry", kind); send(); } }).catch(function () {}); }).catch(function () {});
+      }
+    } catch (e) {}
+    return p;
+  };
 
   // on leaving or hiding: time on page and section dwell since the last send
   var active = 0, since = D.hidden ? 0 : Date.now();

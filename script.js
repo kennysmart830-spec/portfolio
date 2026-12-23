@@ -838,7 +838,6 @@
         if (!r.ok || !out.ok) throw new Error(out.error || "send_failed");
         form.reset();
         status.textContent = "";
-        window.dispatchEvent(new CustomEvent("kn:sent", { detail: { type } })); // counted by the analytics (no form contents)
         const d = form.closest("dialog");
         $("[data-form-view]", d).hidden = true;
         $("[data-thanks-view]", d).hidden = false;

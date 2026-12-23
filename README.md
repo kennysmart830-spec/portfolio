@@ -10,7 +10,8 @@ Keno's portfolio: darkroom look, light/dark toggle, six projects with looping de
 - `api/inquiry.js`: emails the Inquiry and Book-a-call forms through Resend
 - `api/github.js`: the GitHub activity calendar data
 - `demos/`: sources for the demo clips and screenshots (not published)
-- `assets/t.js` (served minified as `assets/t.min.js`): the cookie-free analytics tracker on every public page
+- `assets/t.js` (served minified as `assets/t.min.js`): the cookie-free analytics tracker. **Not on the pages yet**: it starts counting once this one line is added before `</body>` in index, works, work and writing (waiting for the owner's OK):
+  `<script src="/assets/t.min.js" defer></script>`
 - `api/collect.js`: receives tracker events · `api/auth.js`: owner sign-in by emailed code · `api/insights.js`: dashboard data and CSV
 - `insights.html` + `assets/insights.{js,css}`: the owner-only dashboard at /insights
 - `db/schema.sql`: the analytics tables (run once on Neon) · `tests/`: `npm test`

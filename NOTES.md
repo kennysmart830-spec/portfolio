@@ -8,13 +8,18 @@ Newest session at the top. Update this file at the end of every task or when tol
 
 Built from Duet's brief (`docs/ANALYTICS-BRIEF.md`, removed in the final commit) on top of `analytics-dashboard` (main c613016). This session can only push `main-mwkcyn`, so the branch was put on `analytics-dashboard`; the unmerged chart-sizing commit 01181e5 is left out, as asked.
 
+### Update: the portfolio itself is untouched
+- Keno: "The main portfolio website is already perfect. Do not change anything on there." So index, works, work, writing, script.js, styles.css, data.js and demos/ are now **identical to main**.
+- The tracker is a separate file and is **not on the pages yet**. It starts counting once this one line goes before `</body>` on index, works, work and writing, after Keno's OK through Duet: `<script src="/assets/t.min.js" defer></script>`
+- Sent inquiries are now noticed by the tracker itself, by watching for an ok reply from /api/inquiry. Only the form type is read, so script.js needs no change. The tracker is 4.1 KB minified (under 2 KB gzipped).
+
 ### What was done
-- **Tracker** `assets/t.js` (served as `assets/t.min.js`, 3.9 KB minified / 1.8 KB gzipped) on index, works, work and writing:
+- **Tracker** `assets/t.js` (served as `assets/t.min.js`; not on the pages yet, see the update above):
   - cookie-free; anonymous random visitor id in localStorage; 30-minute session
   - page views (referrer host, UTM tags, screen class, language)
   - section reach and seconds on screen; scroll depth 25/50/75/100; time on page (sendBeacon on hide)
   - clicks: project cards, next project, repo, certificate/résumé, Email menu choices, socials, WhatsApp, Inquiry/Book a call opens, theme
-  - inquiry/call sent: `script.js` fires `kn:sent` only after the server says it went; no form contents
+  - inquiry/call sent: noticed when /api/inquiry answers ok (the tracker watches fetch); no form contents
   - off for Do Not Track / GPC, automated browsers and `localStorage kn-optout`
 - **`api/collect.js`:**
   - POST only, whitelisted event types, max 40 events per request, 400 per visitor per minute
