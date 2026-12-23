@@ -9,7 +9,16 @@ const { readJson, cookies, sha256 } = require("./_lib/util");
 const COOKIE = "kn_insights";
 const SESSION_DAYS = 30;
 const CODE_MINUTES = 10;
-const MAX_TRIES = 5;
+const MAX_TRIES = 5;          // per code
+const MAX_CODES_DAY = 10;     // codes per 24 hours
+const MAX_FAILS_DAY = 20;     // wrong tries per 24 hours, then sign-in pauses
+
+// over the last 24 hours: how many codes were sent and how many wrong tries were made
+async function dayUse() {
+  const r = await db.query(`select count(*)::int as codes, coalesce(sum(attempts), 0)::int - count(*) filter (where ok)::int as fails
+                            from auth_codes where created_at > now() - interval '24 hours'`);
+  return r[0];
+}
 
 const json = (res, code, body) => { res.setHeader("Cache-Control", "no-store"); res.setHeader("X-Robots-Tag", "noindex"); return res.status(code).json(body); };
 const setCookie = (res, token, maxAge) =>
@@ -54,6 +63,8 @@ async function handler(req, res) {
     if (a === "request" && req.method === "POST") {
       if (!process.env.RESEND_API_KEY || !process.env.INQUIRY_TO) return json(res, 503, { ok: false, error: "no_email" });
       // at most 3 codes in 10 minutes, so the inbox can't be flooded
+      const day = await dayUse();
+      if (day.codes >= MAX_CODES_DAY || day.fails >= MAX_FAILS_DAY) return json(res, 429, { ok: false, error: "paused" });
       const recent = await db.query("select count(*)::int as n from auth_codes where created_at > now() - interval '10 minutes'");
       if (recent && recent[0].n >= 3) return json(res, 429, { ok: false, error: "too_many" });
       const code = String(crypto.randomInt(0, 1000000)).padStart(6, "0");
@@ -68,18 +79,21 @@ async function handler(req, res) {
       const body = (await readJson(req, 1024)) || {};
       const code = String(body.code || "").replace(/\D/g, "");
       if (code.length !== 6) return json(res, 400, { ok: false, error: "bad_code" });
-      const rows = await db.query("select id, code_hash, attempts from auth_codes where used = false and expires_at > now() order by id desc limit 1");
+      if ((await dayUse()).fails >= MAX_FAILS_DAY) return json(res, 429, { ok: false, error: "paused" });
+      const rows = await db.query("select id, code_hash from auth_codes where used = false and expires_at > now() order by id desc limit 1");
       const row = rows && rows[0];
       if (!row) return json(res, 400, { ok: false, error: "expired" });
-      if (row.attempts >= MAX_TRIES) { await db.query("update auth_codes set used = true where id = $1", [row.id]); return json(res, 400, { ok: false, error: "too_many_tries" }); }
-      await db.query("update auth_codes set attempts = attempts + 1 where id = $1", [row.id]);
+      // count the try first, in one step, so parallel guesses can't get past the limit
+      const tried = await db.query("update auth_codes set attempts = attempts + 1 where id = $1 and attempts < $2 returning attempts", [row.id, MAX_TRIES]);
+      if (!tried || !tried.length) { await db.query("update auth_codes set used = true where id = $1", [row.id]); return json(res, 400, { ok: false, error: "too_many_tries" }); }
+      const attempts = tried[0].attempts;
       const [salt, hash] = String(row.code_hash).split(":");
       if (!safeEqual(sha256(salt + code), hash || "")) {
-        const left = MAX_TRIES - row.attempts - 1;
+        const left = MAX_TRIES - attempts;
         if (left <= 0) await db.query("update auth_codes set used = true where id = $1", [row.id]);
         return json(res, 400, { ok: false, error: "wrong_code", left: Math.max(0, left) });
       }
-      await db.query("update auth_codes set used = true where id = $1", [row.id]);
+      await db.query("update auth_codes set used = true, ok = true where id = $1", [row.id]);
       const token = crypto.randomBytes(32).toString("hex");
       await db.query(`insert into auth_sessions (token_hash, expires_at) values ($1, now() + interval '${SESSION_DAYS} days')`, [sha256(token)]);
       await db.query("delete from auth_sessions where expires_at < now()");

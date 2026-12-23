@@ -8,6 +8,19 @@ Newest session at the top. Update this file at the end of every task or when tol
 
 Built from Duet's brief (`docs/ANALYTICS-BRIEF.md`, removed in the final commit) on top of `analytics-dashboard` (main c613016). This session can only push `main-mwkcyn`, so the branch was put on `analytics-dashboard`; the unmerged chart-sizing commit 01181e5 is left out, as asked.
 
+### Update: Duet review round 1 fixed
+1. Preview and production share one database, so each event now stores `env` (VERCEL_ENV: production / preview / development). Every dashboard query, the CSV, "tracking since" and live now only show the current deployment's rows. Rows with no env (early tests) drop out.
+2. Sign-in limits:
+   - per 24 hours, at most 10 codes and 20 wrong tries; after that, sign-in pauses with a clear message
+   - each try is counted in one step (`... where attempts < 5 returning attempts`) before the code is compared
+   - `auth_codes.ok` marks codes that signed someone in
+3. "Don't count my visits" now shows on right after sign-in.
+4. Wording: no "Longest look … 0s"; plurals fixed (1 page view, 1 card click, 1 visitor…).
+5. The whole tracker, and each of its event handlers, sits in try/catch: no error can show on the public site.
+6. `api/collect.js` also stops above 3,000 events a minute from everyone together.
+- Schema (run again; idempotent): `events.env` + three env indexes, `auth_codes.ok` + created_at index.
+- `npm test`: 16/16 on a fresh and an upgraded Postgres 16.
+
 ### Update: tracker tag added (owner said yes)
 - Keno said "Yes, add the tracker". Each of index, works, work and writing gets exactly one line before `</body>`: `<script src="/assets/t.min.js" defer></script>`. Nothing else in the portfolio differs from main (script.js, styles.css, data.js and demos/ are untouched).
 - The tracker no longer writes anything to the page. It used to tag sections with `data-kn`; it now remembers them in a Map, found by their existing ids and classes.

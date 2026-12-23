@@ -1,7 +1,7 @@
 /* Keno portfolio analytics: tiny, cookie-free, anonymous. Sends to /api/collect.
    Off for Do Not Track / Global Privacy Control, automated browsers, and the owner's
    "Don't count my visits" switch (localStorage kn-optout). No form contents are ever sent. */
-(function () {
+(function () { try { // one safety net: nothing the tracker does can ever show an error on the site
   var N = navigator, L = localStorage, W = window, D = document;
   try {
     if (N.doNotTrack == "1" || W.doNotTrack == "1" || N.globalPrivacyControl || N.webdriver || L.getItem("kn-optout") == "1") return;
@@ -12,7 +12,7 @@
   else if (+L.getItem("kn-new") > now - 18e5) isNew = true; // still the first session
   try { s = JSON.parse(L.getItem("kn-s") || "null"); } catch (e) { s = null; }
   if (!s || now - s.t > 18e5) s = { id: rid(), t: now }; // a new session after 30 min idle
-  var touch = function () { s.t = Date.now(); L.setItem("kn-s", JSON.stringify(s)); };
+  var touch = function () { s.t = Date.now(); try { L.setItem("kn-s", JSON.stringify(s)); } catch (e) {} };
   touch();
 
   var P = location.pathname.replace(/\.html$/, "").replace(/\/index$/, "/") || "/";
@@ -63,13 +63,13 @@
 
   // scroll depth milestones
   var depth = 0;
-  addEventListener("scroll", function () {
+  addEventListener("scroll", function () { try {
     var h = D.documentElement, pct = Math.round(((scrollY + innerHeight) / h.scrollHeight) * 100);
     [25, 50, 75, 100].forEach(function (m) { if (pct >= m - 1 && depth < m) { depth = m; add("scroll", null, m); } });
-  }, { passive: true });
+  } catch (e) {} }, { passive: true });
 
   // clicks on things that matter (links and buttons only, never form contents)
-  D.addEventListener("click", function (e) {
+  D.addEventListener("click", function (e) { try {
     var a = e.target.closest && e.target.closest("a,button"); if (!a) return;
     var h = a.getAttribute("href") || "", n = null, m;
     if (a.closest(".mail-menu") && a.dataset.k) n = "email:" + a.dataset.k;
@@ -83,7 +83,7 @@
     else if (a.hasAttribute("data-theme-toggle")) n = "theme";
     else if ((m = h.match(/^\/writing\/([a-z0-9-]+)/))) n = "read:" + m[1];
     if (n) { add("click", n); send(); }
-  }, true);
+  } catch (x) {} }, true);
   // a sent inquiry or call request: noticed when /api/inquiry answers ok, so the site's own code needs no change.
   // Only the form type ("inquiry" or "call") is read; nothing the visitor typed is sent.
   var F = W.fetch;
@@ -100,7 +100,7 @@
 
   // on leaving or hiding: time on page and section dwell since the last send
   var active = 0, since = D.hidden ? 0 : Date.now();
-  var flush = function () {
+  var flush = function () { try {
     tick();
     if (since) active += Date.now() - since;
     since = D.hidden ? 0 : Date.now();
@@ -109,8 +109,8 @@
     if (secs > 0) add("time", null, Math.min(secs, 1800));
     for (var k in dwell) { var d = Math.round(dwell[k] / 1000); if (d > 0) add("dwell", k, Math.min(d, 1800)); dwell[k] = 0; }
     send(true);
-  };
+  } catch (e) {} };
   D.addEventListener("visibilitychange", function () { if (D.hidden) flush(); else { since = Date.now(); for (var k in inView) if (inView[k]) vis[k] = Date.now(); } });
   addEventListener("pagehide", flush);
   setInterval(function () { if (!D.hidden) send(); }, 15000);
-})();
+} catch (e) { /* stay silent */ } })();

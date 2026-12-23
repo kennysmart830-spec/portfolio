@@ -12,8 +12,10 @@ const addDays = (iso, n) => isoDay(new Date(Date.parse(iso + "T00:00:00Z") + n *
 const daysBetween = (a, b) => Math.round((Date.parse(b + "T00:00:00Z") - Date.parse(a + "T00:00:00Z")) / DAY);
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
-// events in [from, to) where from/to are Lagos calendar days ($1, $2)
-const F = `ts >= ($1::date::timestamp at time zone '${TZ}') and ts < ($2::date::timestamp at time zone '${TZ}')`;
+// only this deployment's rows ($3 = production on the live site, preview on previews), in [from, to)
+// where from/to are Lagos calendar days ($1, $2)
+const ENV = () => process.env.VERCEL_ENV || "development";
+const F = `env = $3 and ts >= ($1::date::timestamp at time zone '${TZ}') and ts < ($2::date::timestamp at time zone '${TZ}')`;
 
 async function kpis(from, to) {
   const r = await db.query(`
@@ -25,7 +27,7 @@ async function kpis(from, to) {
            (select count(*) from s)::int as sessions,
            (select count(*) from s where n = 1 and session not in (select session from clicked))::int as bounces,
            (select coalesce(sum(value), 0) from events where type = 'time' and ${F})::int as secs,
-           (select count(*) from events where type = 'inquiry' and ${F})::int as inquiries`, [from, to]);
+           (select count(*) from events where type = 'inquiry' and ${F})::int as inquiries`, [from, to, ENV()]);
   const k = r[0];
   return {
     views: k.views, visitors: k.visitors, sessions: k.sessions, inquiries: k.inquiries,
@@ -35,7 +37,7 @@ async function kpis(from, to) {
 }
 
 async function dashboard(from, to, prev) {
-  const p = [from, to];
+  const p = [from, to, ENV()];
   const hourly = daysBetween(from, to) <= 1;
   const q = (text) => db.query(text, p);
   const [now, before, trend, homeSec, pageSec, pViews, pDemo, pTime, clicks, sources, utm, countries, cities, devices, oses, browsers, fresh, funnel, heat, scroll, journeys, live, first] = await Promise.all([
@@ -80,8 +82,8 @@ async function dashboard(from, to, prev) {
        select e.session, e.visitor, e.ts, e.type, e.path, e.name, e.value, e.country, e.city, e.device, e.os, e.browser, e.ref_host, s.last
        from events e join s using (session) where e.type in ('pv', 'time', 'click', 'inquiry') and ${F.replace(/ts/g, "e.ts")} order by s.last desc, e.ts`),
     db.query(`select visitor, max(ts) as last, (array_agg(path order by ts desc))[1] as path, max(city) as city, max(country) as country, max(device) as device
-              from events where ts > now() - interval '5 minutes' group by visitor order by 2 desc limit 20`),
-    db.query(`select min(ts) as first, count(*)::int as total from events where type = 'pv'`),
+              from events where env = $1 and ts > now() - interval '5 minutes' group by visitor order by 2 desc limit 20`, [ENV()]),
+    db.query(`select min(ts) as first, count(*)::int as total from events where env = $1 and type = 'pv'`, [ENV()]),
   ]);
 
   // journeys: one line per session
@@ -133,7 +135,7 @@ async function handler(req, res) {
     if (qs.range === "custom" && DATE_RE.test(qs.from || "") && DATE_RE.test(qs.to || "") && qs.from <= qs.to) {
       from = qs.from; to = addDays(qs.to < today ? qs.to : today, 1);
     } else if (qs.range === "all") {
-      const f = await db.query("select min(ts) as first from events");
+      const f = await db.query("select min(ts) as first from events where env = $1", [ENV()]);
       from = f[0] && f[0].first ? new Intl.DateTimeFormat("en-CA", { timeZone: TZ }).format(new Date(f[0].first)) : today;
     } else {
       const n = RANGES[qs.range] || 7;
@@ -143,7 +145,7 @@ async function handler(req, res) {
 
     if (qs.format === "csv") {
       const rows = await db.query(`select ts, visitor, session, type, path, name, value, is_new, ref_host, utm_source, utm_medium, utm_campaign,
-        country, region, city, device, os, browser, screen, lang from events where ${F} order by ts limit 100000`, [from, to]);
+        country, region, city, device, os, browser, screen, lang from events where ${F} order by ts limit 100000`, [from, to, ENV()]);
       const cols = ["ts", "visitor", "session", "type", "path", "name", "value", "is_new", "ref_host", "utm_source", "utm_medium", "utm_campaign", "country", "region", "city", "device", "os", "browser", "screen", "lang"];
       const out = [cols.join(",")].concat(rows.map((r) => cols.map((c) => csvCell(r[c])).join(","))).join("\n");
       res.setHeader("Content-Type", "text/csv; charset=utf-8");

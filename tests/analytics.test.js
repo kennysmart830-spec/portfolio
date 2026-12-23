@@ -161,12 +161,49 @@ test("with a database", { skip: !URL_ && "set TEST_DATABASE_URL to run" }, async
   });
 
   await t.test("CSV export works and neutralises spreadsheet formulas", async () => {
-    await pool.query("insert into events (visitor, session, type, path, name) values ('visitorcsv01', 'sessioncsv01', 'click', '/', '=HYPERLINK(1)')");
+    await pool.query("insert into events (visitor, session, type, path, name, env) values ('visitorcsv01', 'sessioncsv01', 'click', '/', '=HYPERLINK(1)', 'development')");
     const r = res(); await insights(req({ query: { range: "all", format: "csv" }, headers: { cookie } }), r);
     assert.equal(r.code, 200);
     assert.match(r.headers["content-type"], /text\/csv/);
     assert.ok(r.body.split("\n")[0].startsWith("ts,visitor,session,type"));
     assert.ok(r.body.includes("'=HYPERLINK(1)"));
+  });
+
+  await t.test("each deployment only sees its own rows (preview tests stay out of production numbers)", async () => {
+    const before = (await pool.query("select count(*)::int n from events where env = 'development'")).rows[0].n;
+    assert.ok(before > 0, "collect tags rows with the environment");
+    await pool.query("insert into events (visitor, session, type, path, env) values ('visitorprev01', 'sessionprev01', 'pv', '/', 'preview'), ('visitornull01', 'sessionnull01', 'pv', '/', null)");
+    const r = res(); await insights(req({ query: { range: "7d" }, headers: { cookie } }), r);
+    assert.equal(r.body.kpis.views, 3, "the preview row and the row with no env are left out");
+    process.env.VERCEL_ENV = "preview";
+    const r2 = res(); await insights(req({ query: { range: "7d" }, headers: { cookie } }), r2);
+    delete process.env.VERCEL_ENV;
+    assert.equal(r2.body.kpis.views, 1, "a preview sees only preview rows");
+  });
+
+  await t.test("sign-in pauses after 20 wrong tries in 24 hours", async () => {
+    await pool.query("delete from auth_codes");
+    await pool.query("insert into auth_codes (code_hash, expires_at, attempts, used) select 'x:y', now() + interval '10 minutes', 5, true from generate_series(1, 4)");
+    const r = res(); await auth(req({ method: "POST", query: { a: "request" } }), r);
+    assert.equal(r.code, 429); assert.equal(r.body.error, "paused");
+    const r2 = res(); await auth(req({ method: "POST", query: { a: "verify" }, body: { code: "123456" } }), r2);
+    assert.equal(r2.body.error, "paused");
+    await pool.query("delete from auth_codes");
+  });
+
+  await t.test("at most 10 sign-in codes in 24 hours", async () => {
+    await pool.query("insert into auth_codes (code_hash, created_at, expires_at, used) select 'x:y', now() - interval '2 hours', now(), true from generate_series(1, 10)");
+    const r = res(); await auth(req({ method: "POST", query: { a: "request" } }), r);
+    assert.equal(r.body.error, "paused");
+    await pool.query("delete from auth_codes");
+  });
+
+  await t.test("collect stops when everyone together sends more than 3,000 events a minute", async () => {
+    await pool.query("insert into events (visitor, session, type, path, env) select 'flood' || g, 'floodses' || g, 'click', '/', 'development' from generate_series(1, 3001) g");
+    const before = (await pool.query("select count(*)::int n from events")).rows[0].n;
+    await send({ v: "visitorlate01", s: "sessionlate01", e: [{ t: "pv", p: "/" }] });
+    assert.equal((await pool.query("select count(*)::int n from events")).rows[0].n, before);
+    await pool.query("delete from events where visitor like 'flood%'");
   });
 
   await t.test("sign-out ends the session", async () => {

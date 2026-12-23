@@ -12,9 +12,12 @@ const HOST_RE = /^[a-z0-9.-]{1,100}$/i;
 const LANG_RE = /^[a-z]{2,3}(-[a-z0-9]{2,4})?$/i;
 const MAX_EVENTS = 40;           // per request
 const MAX_PER_MINUTE = 400;      // per visitor
+const MAX_ALL_PER_MINUTE = 3000; // all visitors together, so made-up ids can't fill the database
 const COLS = ["visitor", "session", "type", "path", "name", "value", "is_new", "ref_host", "utm_source", "utm_medium", "utm_campaign",
-  "country", "region", "city", "device", "os", "browser", "screen", "lang"];
+  "country", "region", "city", "device", "os", "browser", "screen", "lang", "env"];
 
+// which deployment wrote the row: production, preview or development (local)
+const ENV = () => process.env.VERCEL_ENV || "development";
 const header = (req, k) => {
   const v = req.headers[k];
   if (!v) return null;
@@ -74,12 +77,12 @@ async function handler(req, res) {
       const r = await db.query("select 1 from auth_sessions where token_hash = $1 and expires_at > now()", [sha256(owner)]);
       if (r && r.length) return done();
     }
-    // light rate limit per visitor
-    const recent = await db.query("select count(*)::int as n from events where visitor = $1 and ts > now() - interval '1 minute'", [body.v]);
-    if (recent && recent[0] && recent[0].n > MAX_PER_MINUTE) return done();
+    // light rate limits: per visitor, and for everyone together
+    const recent = await db.query("select count(*) filter (where visitor = $1)::int as mine, count(*)::int as everyone from events where ts > now() - interval '1 minute'", [body.v]);
+    if (recent && recent[0] && (recent[0].mine > MAX_PER_MINUTE || recent[0].everyone > MAX_ALL_PER_MINUTE)) return done();
 
     const geo = { country: clip(header(req, "x-vercel-ip-country"), 3), region: clip(header(req, "x-vercel-ip-country-region"), 40), city: clip(header(req, "x-vercel-ip-city"), 60) };
-    const base = { visitor: body.v, session: body.s, is_new: body.n === true };
+    const base = { visitor: body.v, session: body.s, is_new: body.n === true, env: ENV() };
     const rows = body.e.slice(0, MAX_EVENTS).map((e) => toRow(e, base, geo, parseUA(ua))).filter(Boolean);
     if (!rows.length) return done();
 
@@ -94,3 +97,4 @@ async function handler(req, res) {
 
 module.exports = handler;
 module.exports.toRow = toRow; // for tests
+module.exports.ENV = ENV;

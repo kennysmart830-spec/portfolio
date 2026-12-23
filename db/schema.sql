@@ -24,14 +24,20 @@ create table if not exists events (
   os          text,
   browser     text,
   screen      text,                   -- s | m | l (width class)
-  lang        text
+  lang        text,
+  env         text                    -- production | preview | development (from VERCEL_ENV), so test visits stay apart
 );
+alter table events add column if not exists env text;
 create index if not exists events_ts_idx on events (ts);
 create index if not exists events_type_ts_idx on events (type, ts);
 create index if not exists events_visitor_ts_idx on events (visitor, ts);
 create index if not exists events_session_idx on events (session);
 -- the dashboard filters by type + page + time range (sections, projects, funnel)
 create index if not exists events_type_path_ts_idx on events (type, path, ts);
+-- every dashboard query is limited to one environment
+create index if not exists events_env_type_ts_idx on events (env, type, ts);
+create index if not exists events_env_type_path_ts_idx on events (env, type, path, ts);
+create index if not exists events_env_ts_idx on events (env, ts);
 
 -- one-time sign-in codes for the owner (only a hash is kept)
 create table if not exists auth_codes (
@@ -40,8 +46,11 @@ create table if not exists auth_codes (
   created_at  timestamptz not null default now(),
   expires_at  timestamptz not null,
   attempts    integer not null default 0,
-  used        boolean not null default false
+  used        boolean not null default false,
+  ok          boolean not null default false   -- true once it signed someone in
 );
+alter table auth_codes add column if not exists ok boolean not null default false;
+create index if not exists auth_codes_created_idx on auth_codes (created_at);
 create index if not exists auth_codes_open_idx on auth_codes (used, expires_at);
 
 -- signed-in owner sessions (only a hash of the cookie token is kept)

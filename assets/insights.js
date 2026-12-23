@@ -6,6 +6,8 @@
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const n = (v) => Number(v || 0).toLocaleString("en");
+  // "1 page view", "3 page views"
+  const many = (v, one, more) => `${n(v)} ${Number(v) === 1 ? one : more || one + "s"}`;
   const SITE = window.SITE || {};
   const PROJECTS = SITE.projects || [];
   const projectName = (slug) => (PROJECTS.find((p) => p.slug === slug) || {}).name || slug;
@@ -54,7 +56,7 @@
       $("[data-step=ask]").hidden = true; $("[data-step=code]").hidden = false; $("#ins-code").value = ""; $("#ins-code").focus();
       codeStatus.textContent = "Code sent. Check your inbox (and spam). It expires in 10 minutes.";
     } else {
-      const msg = { too_many: "Too many codes asked for. Wait a few minutes and try again.", no_email: "Email isn't set up on the server yet (RESEND_API_KEY and INQUIRY_TO).", no_database: "The database isn't connected yet." }[out.error] || "Couldn't send a code. Try again in a moment.";
+      const msg = { too_many: "Too many codes asked for. Wait a few minutes and try again.", paused: "Sign-in is paused for 24 hours after too many codes or wrong tries. It unlocks by itself.", no_email: "Email isn't set up on the server yet (RESEND_API_KEY and INQUIRY_TO).", no_database: "The database isn't connected yet." }[out.error] || "Couldn't send a code. Try again in a moment.";
       (askStatus.offsetParent ? askStatus : codeStatus).textContent = msg;
     }
   };
@@ -69,9 +71,10 @@
     const out = r ? await r.json().catch(() => ({})) : {};
     if (r && r.ok) {
       try { localStorage.setItem("kn-optout", "1"); } catch (e2) { /* ignore */ } // your own browser stops being counted
+      syncOptout();
       codeStatus.textContent = ""; load();
     } else {
-      codeStatus.textContent = { wrong_code: `That code isn't right. ${out.left} ${out.left === 1 ? "try" : "tries"} left.`, too_many_tries: "Too many wrong tries. Send a new code.", expired: "That code has expired. Send a new one." }[out.error] || "Couldn't sign in. Try again.";
+      codeStatus.textContent = { wrong_code: `That code isn't right. ${out.left} ${out.left === 1 ? "try" : "tries"} left.`, too_many_tries: "Too many wrong tries. Send a new code.", expired: "That code has expired. Send a new one.", paused: "Sign-in is paused for 24 hours after too many wrong tries. It unlocks by itself." }[out.error] || "Couldn't sign in. Try again.";
       $("#ins-code").select();
     }
   });
@@ -197,7 +200,7 @@
   const KPIS = [["views", "Views"], ["visitors", "Unique visitors"], ["sessions", "Sessions"], ["avgTime", "Avg time on site", dur], ["bounce", "Bounce rate", (v) => v + "%", true], ["inquiries", "Inquiries sent"]];
   function render(d) {
     trackingSince = d.tracking.since ? new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Lagos" }).format(new Date(d.tracking.since)) : null;
-    $("[data-since]").textContent = trackingSince ? `Tracking since ${dateFmt(trackingSince)} · ${n(d.tracking.totalViews)} page views in total. Earlier visits weren't recorded.` : "Tracking is on. No visits have been recorded yet.";
+    $("[data-since]").textContent = trackingSince ? `Tracking since ${dateFmt(trackingSince)} · ${many(d.tracking.totalViews, "page view")} in total. Earlier visits weren't recorded.` : "Tracking is on. No visits have been recorded yet.";
     const lastDay = new Date(Date.parse(d.range.to + "T00:00:00Z") - 864e5).toISOString().slice(0, 10);
     $("[data-range-label]").textContent = (d.range.from === lastDay ? dateFmt(d.range.from) : `${dateFmt(d.range.from)} – ${dateFmt(lastDay)}`) + (d.range.prev ? " · compared with the period before" : "");
 
@@ -245,7 +248,7 @@
     // sources and campaigns
     const src = new Map();
     d.sources.forEach((s) => { const k = SOURCE(s.src); const o = src.get(k) || { v: 0 }; o.v += s.visitors; src.set(k, o); });
-    $("[data-sources]").innerHTML = bars([...src.entries()].sort((a, b) => b[1].v - a[1].v).map(([k, o]) => ({ label: esc(k), v: o.v, text: `${n(o.v)} visitors` })), { empty: "No visits in this range." });
+    $("[data-sources]").innerHTML = bars([...src.entries()].sort((a, b) => b[1].v - a[1].v).map(([k, o]) => ({ label: esc(k), v: o.v, text: many(o.v, "visitor") })), { empty: "No visits in this range." });
     $("[data-utm]").innerHTML = d.utm.length ? `<p class="kpi__label" style="margin:1rem 0 .4rem">Campaign links (utm)</p><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Source</th><th>Medium</th><th>Campaign</th><th>Views</th></tr></thead><tbody>
       ${d.utm.map((u) => `<tr><td>${esc(u.s)}</td><td>${esc(u.m || "–")}</td><td>${esc(u.c || "–")}</td><td>${n(u.views)}</td></tr>`).join("")}</tbody></table></div>`
       : `<p class="muted" style="font-size:.72rem;margin-top:.7rem">Tip: share links like <span class="mono">?utm_source=linkedin</span> to see which posts bring visitors.</p>`;
@@ -306,18 +309,21 @@
     const k = d.kpis, p = d.previous;
     if (!k.views) notes.push("No visits in this range yet. Share the site link, and they'll show up here within seconds.");
     else {
-      if (p && p.visitors) { const ch = Math.round(((k.visitors - p.visitors) / p.visitors) * 100); notes.push(`${n(k.visitors)} ${k.visitors === 1 ? "person" : "people"} visited, ${ch >= 0 ? "up" : "down"} ${Math.abs(ch)}% on the period before.`); }
-      else notes.push(`${n(k.visitors)} ${k.visitors === 1 ? "person" : "people"} visited, viewing ${n(k.views)} pages.`);
+      if (p && p.visitors) { const ch = Math.round(((k.visitors - p.visitors) / p.visitors) * 100); notes.push(`${many(k.visitors, "person", "people")} visited, ${ch === 0 ? "the same as" : (ch > 0 ? "up " : "down ") + Math.abs(ch) + "% on"} the period before.`); }
+      else notes.push(`${many(k.visitors, "person", "people")} visited, viewing ${many(k.views, "page")}.`);
       const topSec = ranked[0];
-      if (base && topSec && topSec.reach) { const longest = [...secRows].sort((a, b) => b.dwell - a.dwell)[0]; notes.push(`Most seen section: ${topSec.label} (${topSec.reach}% of home visits). Longest look: ${longest.label}, ${dur(longest.dwell)} on average.`); }
+      if (base && topSec && topSec.reach) {
+        const longest = [...secRows].sort((a, b) => b.dwell - a.dwell)[0];
+        notes.push(`Most seen section: ${topSec.label} (${topSec.reach}% of home visits).` + (longest && longest.dwell >= 1 ? ` Longest look: ${longest.label}, ${dur(longest.dwell)} on average.` : ""));
+      }
       const topP = prows[0];
-      if (topP && topP.views + topP.cards) notes.push(`Most interesting project: ${topP.p.name}, with ${n(topP.views)} page views and ${n(topP.cards)} card clicks.`);
+      if (topP && topP.views + topP.cards) notes.push(`Most interesting project: ${topP.p.name}, with ${many(topP.views, "page view")} and ${many(topP.cards, "card click")}.`);
       const topSrc = [...src.entries()].filter(([s]) => s !== "Direct / unknown").sort((a, b) => b[1].v - a[1].v)[0];
-      if (topSrc) notes.push(`Top referrer: ${topSrc[0]} (${n(topSrc[1].v)} visitors).`);
+      if (topSrc) notes.push(`Top referrer: ${topSrc[0]} (${many(topSrc[1].v, "visitor")}).`);
       if (d.countries[0]) notes.push(`Most visitors are in ${countryName(d.countries[0].k)}${d.cities[0] ? `, led by ${d.cities[0].k}` : ""}.`);
       const peak = [...d.heatmap].sort((a, b) => b.n - a.n)[0];
       if (peak && d.heatmap.length > 3) notes.push(`Busiest time: ${["Mondays", "Tuesdays", "Wednesdays", "Thursdays", "Fridays", "Saturdays", "Sundays"][peak.d - 1]} around ${String(peak.h).padStart(2, "0")}:00 Nigeria time.`);
-      if (fl) notes.push(`${pct(f.contact, fl)}% of visits showed contact intent, and ${n(f.sent)} ${f.sent === 1 ? "inquiry was" : "inquiries were"} sent.`);
+      if (fl) notes.push(`${pct(f.contact, fl)}% of visits showed contact intent, and ${f.sent === 1 ? "1 inquiry was" : n(f.sent) + " inquiries were"} sent.`);
     }
     $("[data-notes]").innerHTML = `<div class="ins-card__head"><h2>In short</h2></div><ul>${notes.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
 
@@ -342,7 +348,8 @@
 
   // owner settings
   const opt = $("[data-optout]");
-  try { opt.checked = localStorage.getItem("kn-optout") === "1"; } catch (e) { /* ignore */ }
+  function syncOptout() { try { opt.checked = localStorage.getItem("kn-optout") === "1"; } catch (e) { /* ignore */ } }
+  syncOptout();
   opt.addEventListener("change", () => { try { if (opt.checked) localStorage.setItem("kn-optout", "1"); else localStorage.removeItem("kn-optout"); } catch (e) { /* ignore */ } });
   $("[data-signout]").addEventListener("click", async () => { await fetch("/api/auth?a=logout", { method: "POST" }).catch(() => null); clearTimeout(timer); show("signin"); $("[data-step=ask]").hidden = false; $("[data-step=code]").hidden = true; askStatus.textContent = "Signed out."; });
 
