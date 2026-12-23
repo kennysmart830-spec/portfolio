@@ -45,7 +45,7 @@
     var io = new IntersectionObserver(function (es) {
       tick();
       es.forEach(function (e) {
-        var k = e.target.getAttribute("data-kn");
+        var k = names.get(e.target);
         // "seen" = 30% of the section on screen, or it fills 40% of the screen (tall sections never reach 30%)
         var on = e.isIntersecting && (e.intersectionRatio >= 0.3 || e.intersectionRect.height >= innerHeight * 0.4);
         if (inView[k] === on) return;
@@ -54,8 +54,10 @@
         else vis[k] = 0;
       });
     }, { threshold: [0, 0.05, 0.1, 0.2, 0.3, 0.5] });
+    // sections are found by the page's existing ids and classes; the page itself is never changed
+    var names = new Map();
     setTimeout(function () {
-      for (var sel in SEC) { var el = D.querySelector(sel); if (el && !el.hidden && !el.getAttribute("data-kn")) { el.setAttribute("data-kn", SEC[sel]); io.observe(el); } }
+      for (var sel in SEC) { var el = D.querySelector(sel); if (el && !el.hidden && !names.has(el)) { names.set(el, SEC[sel]); io.observe(el); } }
     }, 400);
   }
 

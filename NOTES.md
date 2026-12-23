@@ -8,13 +8,18 @@ Newest session at the top. Update this file at the end of every task or when tol
 
 Built from Duet's brief (`docs/ANALYTICS-BRIEF.md`, removed in the final commit) on top of `analytics-dashboard` (main c613016). This session can only push `main-mwkcyn`, so the branch was put on `analytics-dashboard`; the unmerged chart-sizing commit 01181e5 is left out, as asked.
 
-### Update: the portfolio itself is untouched
+### Update: tracker tag added (owner said yes)
+- Keno said "Yes, add the tracker". Each of index, works, work and writing gets exactly one line before `</body>`: `<script src="/assets/t.min.js" defer></script>`. Nothing else in the portfolio differs from main (script.js, styles.css, data.js and demos/ are untouched).
+- The tracker no longer writes anything to the page. It used to tag sections with `data-kn`; it now remembers them in a Map, found by their existing ids and classes.
+- Checked: every page on laptop and phone, loaded with and without the tracker, gives identical page markup and identical screenshots, with no errors.
+
+### Update: the portfolio itself is untouched (earlier)
 - Keno: "The main portfolio website is already perfect. Do not change anything on there." So index, works, work, writing, script.js, styles.css, data.js and demos/ are now **identical to main**.
 - The tracker is a separate file and is **not on the pages yet**. It starts counting once this one line goes before `</body>` on index, works, work and writing, after Keno's OK through Duet: `<script src="/assets/t.min.js" defer></script>`
 - Sent inquiries are now noticed by the tracker itself, by watching for an ok reply from /api/inquiry. Only the form type is read, so script.js needs no change. The tracker is 4.1 KB minified (under 2 KB gzipped).
 
 ### What was done
-- **Tracker** `assets/t.js` (served as `assets/t.min.js`; not on the pages yet, see the update above):
+- **Tracker** `assets/t.js` (served as `assets/t.min.js`, 4.1 KB minified, under 2 KB gzipped; one deferred tag per page, see above):
   - cookie-free; anonymous random visitor id in localStorage; 30-minute session
   - page views (referrer host, UTM tags, screen class, language)
   - section reach and seconds on screen; scroll depth 25/50/75/100; time on page (sendBeacon on hide)
