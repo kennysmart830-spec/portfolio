@@ -4,6 +4,76 @@ Newest session at the top. Update this file at the end of every task or when tol
 
 ---
 
+## 2026-12-23 — branch `main-mwkcyn` (Claude Code, cloud) · analytics dashboard
+
+Built from Duet's brief (`docs/ANALYTICS-BRIEF.md`, removed in the final commit) on top of `analytics-dashboard` (main c613016). This session can only push `main-mwkcyn`, so the branch was put on `analytics-dashboard`; the unmerged chart-sizing commit 01181e5 is left out, as asked.
+
+### Update: Duet review round 1 fixed
+1. Preview and production share one database, so each event now stores `env` (VERCEL_ENV: production / preview / development). Every dashboard query, the CSV, "tracking since" and live now only show the current deployment's rows. Rows with no env (early tests) drop out.
+2. Sign-in limits:
+   - per 24 hours, at most 10 codes and 20 wrong tries; after that, sign-in pauses with a clear message
+   - each try is counted in one step (`... where attempts < 5 returning attempts`) before the code is compared
+   - `auth_codes.ok` marks codes that signed someone in
+3. "Don't count my visits" now shows on right after sign-in.
+4. Wording: no "Longest look … 0s"; plurals fixed (1 page view, 1 card click, 1 visitor…).
+5. The whole tracker, and each of its event handlers, sits in try/catch: no error can show on the public site.
+6. `api/collect.js` also stops above 3,000 events a minute from everyone together.
+- Schema (run again; idempotent): `events.env` + three env indexes, `auth_codes.ok` + created_at index.
+- `npm test`: 16/16 on a fresh and an upgraded Postgres 16.
+
+### Update: tracker tag added (owner said yes)
+- Keno said "Yes, add the tracker". Each of index, works, work and writing gets exactly one line before `</body>`: `<script src="/assets/t.min.js" defer></script>`. Nothing else in the portfolio differs from main (script.js, styles.css, data.js and demos/ are untouched).
+- The tracker no longer writes anything to the page. It used to tag sections with `data-kn`; it now remembers them in a Map, found by their existing ids and classes.
+- Checked: every page on laptop and phone, loaded with and without the tracker, gives identical page markup and identical screenshots, with no errors.
+
+### Update: the portfolio itself is untouched (earlier)
+- Keno: "The main portfolio website is already perfect. Do not change anything on there." So index, works, work, writing, script.js, styles.css, data.js and demos/ are now **identical to main**.
+- The tracker is a separate file and is **not on the pages yet**. It starts counting once this one line goes before `</body>` on index, works, work and writing, after Keno's OK through Duet: `<script src="/assets/t.min.js" defer></script>`
+- Sent inquiries are now noticed by the tracker itself, by watching for an ok reply from /api/inquiry. Only the form type is read, so script.js needs no change. The tracker is 4.1 KB minified (under 2 KB gzipped).
+
+### What was done
+- **Tracker** `assets/t.js` (served as `assets/t.min.js`, 4.1 KB minified, under 2 KB gzipped; one deferred tag per page, see above):
+  - cookie-free; anonymous random visitor id in localStorage; 30-minute session
+  - page views (referrer host, UTM tags, screen class, language)
+  - section reach and seconds on screen; scroll depth 25/50/75/100; time on page (sendBeacon on hide)
+  - clicks: project cards, next project, repo, certificate/résumé, Email menu choices, socials, WhatsApp, Inquiry/Book a call opens, theme
+  - inquiry/call sent: noticed when /api/inquiry answers ok (the tracker watches fetch); no form contents
+  - off for Do Not Track / GPC, automated browsers and `localStorage kn-optout`
+- **`api/collect.js`:**
+  - POST only, whitelisted event types, max 40 events per request, 400 per visitor per minute
+  - drops bots, DNT and GPC; skips the signed-in owner (cookie)
+  - stores country/region/city from `x-vercel-ip-*` and device/OS/browser words; never the IP or user-agent
+- **`api/auth.js`:**
+  - 6-digit code to `INQUIRY_TO` through Resend; salted hash only; 10 minutes; 5 tries; only the newest code works; max 3 codes per 10 minutes
+  - session: 32-byte random token, stored as a hash, in an HttpOnly, Secure, SameSite=Strict cookie for 30 days; sign-out
+- **`api/insights.js`:** owner-only; Nigeria-time days; today / 7d / 30d / 90d / all / custom, with the previous period for comparison; CSV export with spreadsheet-formula escaping.
+- **`/insights`** (`insights.html`, `assets/insights.{js,css}`), noindex (meta and X-Robots-Tag), Darkroom style, light and dark, phones first:
+  - KPI tiles with change vs before; "In short" insight lines
+  - trend chart with hover readout; section interest (attention strip + leaderboard, plus project-page parts)
+  - funnel to inquiry; project table (views, card clicks, demo seen, repo clicks, avg time)
+  - sources + UTM; countries/cities; devices donut + OS/browser; new vs returning; scroll depth
+  - day × hour heatmap; clicks; live now + recent visit journeys
+  - CSV, "Don't count my visits" switch, sign-out
+  - "Tracking since <first date>"
+- `db/schema.sql` (events, auth_codes, auth_sessions; safe to re-run); `package.json` with `@neondatabase/serverless` (+ `pg` for tests); `tests/analytics.test.js`.
+
+### Checked
+- `npm test` against a local Postgres 16: 12/12 (collect validation and privacy, sign-in, lockout, owner exclusion, every dashboard number, CSV, sign-out, no-database no-ops).
+- End to end with a local stand-in for Vercel: real browsing recorded correctly (geo, device, LinkedIn source and UTM, sections, scroll, email menu, repo click, inquiry sent); Do Not Track recorded nothing.
+- Dashboard with a month of sample data at 360 px, 390 px and 1366 px, light and dark: no sideways scroll, no errors; every range, the custom range and CSV work.
+- Public site re-checked on laptop and phone, light and dark: no problems.
+
+### Needs the owner (or Duet)
+- Vercel → Environment Variables (production and preview): `DATABASE_URL` (Neon). `RESEND_API_KEY` and `INQUIRY_TO` are already set for the forms and are reused for the sign-in code.
+- Run `db/schema.sql` once on the Neon database.
+- After the first sign-in on each browser or phone you use, that browser is excluded automatically ("Don't count my visits" switch on the dashboard).
+
+### Not checked
+- Real Neon over HTTP and the real Vercel geo headers (checked with local Postgres and simulated headers). Check on the preview once `DATABASE_URL` is set.
+
+### Next step
+- Duet reviews; fix findings; Duet merges and deploys.
+
 ## 2026-12-22 (review) — branch `main-mwkcyn` (Claude Code, cloud) · review of Duet's pull request #6
 
 - Reviewed Duet's "GitHub activity since July 2026" change (duet/github-six-months, 44945af). The logic is right:
