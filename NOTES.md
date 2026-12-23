@@ -4,6 +4,53 @@ Newest session at the top. Update this file at the end of every task or when tol
 
 ---
 
+## 2026-12-23 — branch `main-mwkcyn` (Claude Code, cloud) · analytics dashboard
+
+Built from Duet's brief (`docs/ANALYTICS-BRIEF.md`, removed in the final commit) on top of `analytics-dashboard` (main c613016). This session can only push `main-mwkcyn`, so the branch was put on `analytics-dashboard`; the unmerged chart-sizing commit 01181e5 is left out, as asked.
+
+### What was done
+- **Tracker** `assets/t.js` (served as `assets/t.min.js`, 3.9 KB minified / 1.8 KB gzipped) on index, works, work and writing:
+  - cookie-free; anonymous random visitor id in localStorage; 30-minute session
+  - page views (referrer host, UTM tags, screen class, language)
+  - section reach and seconds on screen; scroll depth 25/50/75/100; time on page (sendBeacon on hide)
+  - clicks: project cards, next project, repo, certificate/résumé, Email menu choices, socials, WhatsApp, Inquiry/Book a call opens, theme
+  - inquiry/call sent: `script.js` fires `kn:sent` only after the server says it went; no form contents
+  - off for Do Not Track / GPC, automated browsers and `localStorage kn-optout`
+- **`api/collect.js`:**
+  - POST only, whitelisted event types, max 40 events per request, 400 per visitor per minute
+  - drops bots, DNT and GPC; skips the signed-in owner (cookie)
+  - stores country/region/city from `x-vercel-ip-*` and device/OS/browser words; never the IP or user-agent
+- **`api/auth.js`:**
+  - 6-digit code to `INQUIRY_TO` through Resend; salted hash only; 10 minutes; 5 tries; only the newest code works; max 3 codes per 10 minutes
+  - session: 32-byte random token, stored as a hash, in an HttpOnly, Secure, SameSite=Strict cookie for 30 days; sign-out
+- **`api/insights.js`:** owner-only; Nigeria-time days; today / 7d / 30d / 90d / all / custom, with the previous period for comparison; CSV export with spreadsheet-formula escaping.
+- **`/insights`** (`insights.html`, `assets/insights.{js,css}`), noindex (meta and X-Robots-Tag), Darkroom style, light and dark, phones first:
+  - KPI tiles with change vs before; "In short" insight lines
+  - trend chart with hover readout; section interest (attention strip + leaderboard, plus project-page parts)
+  - funnel to inquiry; project table (views, card clicks, demo seen, repo clicks, avg time)
+  - sources + UTM; countries/cities; devices donut + OS/browser; new vs returning; scroll depth
+  - day × hour heatmap; clicks; live now + recent visit journeys
+  - CSV, "Don't count my visits" switch, sign-out
+  - "Tracking since <first date>"
+- `db/schema.sql` (events, auth_codes, auth_sessions; safe to re-run); `package.json` with `@neondatabase/serverless` (+ `pg` for tests); `tests/analytics.test.js`.
+
+### Checked
+- `npm test` against a local Postgres 16: 12/12 (collect validation and privacy, sign-in, lockout, owner exclusion, every dashboard number, CSV, sign-out, no-database no-ops).
+- End to end with a local stand-in for Vercel: real browsing recorded correctly (geo, device, LinkedIn source and UTM, sections, scroll, email menu, repo click, inquiry sent); Do Not Track recorded nothing.
+- Dashboard with a month of sample data at 360 px, 390 px and 1366 px, light and dark: no sideways scroll, no errors; every range, the custom range and CSV work.
+- Public site re-checked on laptop and phone, light and dark: no problems.
+
+### Needs the owner (or Duet)
+- Vercel → Environment Variables (production and preview): `DATABASE_URL` (Neon). `RESEND_API_KEY` and `INQUIRY_TO` are already set for the forms and are reused for the sign-in code.
+- Run `db/schema.sql` once on the Neon database.
+- After the first sign-in on each browser or phone you use, that browser is excluded automatically ("Don't count my visits" switch on the dashboard).
+
+### Not checked
+- Real Neon over HTTP and the real Vercel geo headers (checked with local Postgres and simulated headers). Check on the preview once `DATABASE_URL` is set.
+
+### Next step
+- Duet reviews; fix findings; Duet merges and deploys.
+
 ## 2026-12-22 (review) — branch `main-mwkcyn` (Claude Code, cloud) · review of Duet's pull request #6
 
 - Reviewed Duet's "GitHub activity since July 2026" change (duet/github-six-months, 44945af). The logic is right:
