@@ -28,6 +28,7 @@ window.SITE = {
     // Social icons: an empty link hides that icon.
     socials: {
       github: "https://github.com/kennysmart830-spec",
+      linkedin: "https://www.linkedin.com/in/oghenekeno-amratefa-214006459",
       x: "",        // EDIT: https://x.com/yourhandle
       youtube: "",  // EDIT: https://youtube.com/@yourchannel
       telegram: "https://t.me/kenoreeves",

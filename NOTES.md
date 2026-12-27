@@ -299,7 +299,7 @@ v3 is live from `main` (2bccb41). The branch was restarted from that `main` for 
 - **Guesses to confirm with the owner:**
   - "Projects built" stat (`data-count="5"`) is an estimate.
   - Accounting and customer-service Journey rows say "Earlier" because no dates are known.
-- **LinkedIn:** the owner will send the link later. Add it to `.socials` in `index.html`.
+- **LinkedIn:** done 2026-12-27. `person.socials.linkedin` in assets/data.js shows a LinkedIn icon after GitHub in the contact icons (opens in a new tab).
 - **Résumé:** add `resume.pdf` at the repo root, then uncomment the button in the Journey section.
 - **Work section:** it shows "New work is on the way" because every repo is private. Either make repos public, or add projects by hand to `extraProjects` at the top of `script.js`. Candidates are the client and personal sites on Vercel.
 - **Optional:** a nicer Vercel project name, or a custom domain.
