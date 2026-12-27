@@ -4,6 +4,19 @@ Newest session at the top. Update this file at the end of every task or when tol
 
 ---
 
+## 2026-12-23 — analytics live (pull request #7 → main 9420e4b)
+
+- Duet reviewed round 1 as clean, squash-merged pull request #7 into main (9420e4b) and deployed production itself (dpl_6tHHBz3WNJsQ1FXe7gm2mXykTP4S, oghenekeno.vercel.app). Nothing left to deploy.
+- Duet ran the full `db/schema.sql` on Neon (env column, `auth_codes.ok`, all indexes). Preview rows are written with env=preview, production rows with env=production.
+- Live checks by Duet:
+  - /insights serves the sign-in page with noindex
+  - /api/insights returns 401 when signed out
+  - /api/auth?a=me returns 200
+  - t.min.js is live
+  - the portfolio diff is only the 4 script tags
+- Still not on main: the GitHub chart-sizing commit 01181e5 (left out on purpose).
+- Next round starts from main.
+
 ## 2026-12-23 — branch `main-mwkcyn` (Claude Code, cloud) · analytics dashboard
 
 Built from Duet's brief (`docs/ANALYTICS-BRIEF.md`, removed in the final commit) on top of `analytics-dashboard` (main c613016). This session can only push `main-mwkcyn`, so the branch was put on `analytics-dashboard`; the unmerged chart-sizing commit 01181e5 is left out, as asked.
@@ -286,7 +299,7 @@ v3 is live from `main` (2bccb41). The branch was restarted from that `main` for 
 - **Guesses to confirm with the owner:**
   - "Projects built" stat (`data-count="5"`) is an estimate.
   - Accounting and customer-service Journey rows say "Earlier" because no dates are known.
-- **LinkedIn:** the owner will send the link later. Add it to `.socials` in `index.html`.
+- **LinkedIn:** done 2026-12-27. `person.socials.linkedin` in assets/data.js shows a LinkedIn icon after GitHub in the contact icons (opens in a new tab).
 - **Résumé:** add `resume.pdf` at the repo root, then uncomment the button in the Journey section.
 - **Work section:** it shows "New work is on the way" because every repo is private. Either make repos public, or add projects by hand to `extraProjects` at the top of `script.js`. Candidates are the client and personal sites on Vercel.
 - **Optional:** a nicer Vercel project name, or a custom domain.

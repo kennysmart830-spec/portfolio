@@ -285,7 +285,7 @@
       if (k === "email-menu") return "Opened the email menu";
       let m;
       if ((m = k.match(/^email:(.+)/))) return "Email · " + ({ gmail: "Gmail", outlook: "Outlook", app: "email app", copy: "copied address" }[m[1]] || m[1]);
-      if ((m = k.match(/^social:(.+)/))) return "Social · " + ({ github: "GitHub", whatsapp: "WhatsApp", x: "X", youtube: "YouTube", telegram: "Telegram", facebook: "Facebook", email: "Email", discord: "Discord" }[m[1]] || m[1]);
+      if ((m = k.match(/^social:(.+)/))) return "Social · " + ({ github: "GitHub", linkedin: "LinkedIn", whatsapp: "WhatsApp", x: "X", youtube: "YouTube", telegram: "Telegram", facebook: "Facebook", email: "Email", discord: "Discord" }[m[1]] || m[1]);
       if ((m = k.match(/^next:(.+)/))) return "Next project → " + projectName(m[1]);
       if ((m = k.match(/^read:(.+)/))) return "Read · " + postTitle(m[1]);
       return { certificate: "Opened the certificate", resume: "Downloaded the résumé", whatsapp: "WhatsApp", "inquiry-open": "Opened Inquiry", "call-open": "Opened Book a call", theme: "Switched light/dark", github: "GitHub profile" }[k] || null;
