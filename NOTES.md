@@ -14,7 +14,13 @@ Newest session at the top. Update this file at the end of every task or when tol
   - 4 hidden cells before Thu 1 Oct, and "Oct" over the first column; months Oct Nov Dec
   - squares 17 px at 360 px, 19 px at 390 px, 22 px (the cap) on desktop, light and dark
   - no sideways scroll, no errors
-- npm test 16/16. Nothing else on the site changed: no /insights, tracker or api/ changes.
+- **Widened, same day (owner):**
+  - The grid starts 1 Oct 2026, grows, then shows only the latest 12 months and rolls forward (unchanged logic).
+  - The count is always every contribution since 1 Oct 2026, even years later, and always reads "N contributions since October 2026". The heading always says "GitHub activity · since October 2026".
+  - `api/github.js` takes `?since=YYYY-MM-DD` (format and real-date checked; still only the allowed user). It returns `sinceTotal`. When `since` is inside the past-year page, that page is used as is. Otherwise it fetches GitHub's year pages (`?from=YYYY-01-01&to=YYYY-12-31`, at most 6), merges them by date so no day counts twice, and sums the dates ≥ since. Same 6-hour cache.
+  - If a year page fails, `sinceTotal` is null. The page then uses the grid's own sum only while the grid still covers every day since 1 Oct; otherwise the count line is hidden, so a wrong number is never shown.
+  - `tests/github.test.js`: inside the past year; year pages that overlap the rolling page; days before since left out; a failed year page; bad input.
+- npm test 20/20. Nothing else on the site changed: no /insights or tracker changes.
 - Also carries the 2026-12-23 note that analytics went live, which never reached main.
 
 ## 2026-12-23 — analytics live (pull request #7 → main 9420e4b)

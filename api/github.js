@@ -1,20 +1,51 @@
-// GET /api/github?user=<name>: the past year of GitHub contributions as JSON,
-// read from GitHub's public contributions page and cached for a few hours.
+// GET /api/github?user=<name>[&since=YYYY-MM-DD]: GitHub contributions as JSON, cached for a few hours.
+//   days       the past year, day by day (GitHub's default contributions page), for the chart grid
+//   total      sum of `days`
+//   sinceTotal (only with ?since) every contribution from `since` up to today, even when that is more
+//              than a year back: each calendar year's page is fetched and merged by date.
+//              null when a year page couldn't be read, so a wrong number is never shown.
 const ALLOWED = new Set(["kennysmart830-spec"]); // only this profile, so the function can't be used for others
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+const MAX_YEARS = 6; // a safety limit on how many year pages one request fetches
+
+const page = async (user, qs = "") => {
+  const r = await fetch(`https://github.com/users/${user}/contributions${qs}`, { headers: { "User-Agent": "portfolio-contributions", Accept: "text/html" } });
+  if (!r.ok) throw new Error("github_" + r.status);
+  return parse(await r.text());
+};
+
+// every contribution from `since` to today, merging the year pages by date (no double counting)
+async function sinceTotal(user, since, days) {
+  if (days.length && since >= days[0].date) return sum(days, since); // the past-year page already covers it
+  const first = Number(since.slice(0, 4)), last = Number(days[days.length - 1].date.slice(0, 4)); // the year GitHub's data reaches
+  if (last - first + 1 > MAX_YEARS) return null;
+  const byDate = new Map();
+  for (const d of days) byDate.set(d.date, d.count);
+  for (let y = first; y <= last; y++) {
+    const yearDays = await page(user, `?from=${y}-01-01&to=${y}-12-31`);
+    for (const d of yearDays) byDate.set(d.date, d.count);
+  }
+  return sum([...byDate].map(([date, count]) => ({ date, count })), since);
+}
+const sum = (days, since) => days.reduce((a, d) => a + (d.date >= since ? d.count : 0), 0);
 
 module.exports = async (req, res) => {
-  const user = String((req.query && req.query.user) || "kennysmart830-spec");
+  const q = req.query || {};
+  const user = String(q.user || "kennysmart830-spec");
   if (!ALLOWED.has(user)) return res.status(400).json({ error: "unknown_user" });
+  const since = q.since == null ? null : String(q.since);
+  if (since != null && (!DATE_RE.test(since) || isNaN(Date.parse(since + "T00:00:00Z")))) return res.status(400).json({ error: "bad_since" });
   try {
-    const r = await fetch(`https://github.com/users/${user}/contributions`, {
-      headers: { "User-Agent": "portfolio-contributions", Accept: "text/html" },
-    });
-    if (!r.ok) return res.status(502).json({ error: "github_" + r.status });
-    const days = parse(await r.text());
+    const days = await page(user);
     if (!days.length) return res.status(502).json({ error: "parse_failed" });
     const total = days.reduce((a, d) => a + d.count, 0);
+    const out = { user, total, days };
+    if (since) {
+      out.since = since;
+      try { out.sinceTotal = await sinceTotal(user, since, days); } catch (e) { out.sinceTotal = null; }
+    }
     res.setHeader("Cache-Control", "public, s-maxage=21600, stale-while-revalidate=86400");
-    return res.status(200).json({ user, total, days });
+    return res.status(200).json(out);
   } catch (e) {
     return res.status(502).json({ error: "fetch_failed" });
   }
@@ -44,3 +75,4 @@ function parse(html) {
   return days;
 }
 module.exports.parse = parse;
+module.exports.sinceTotal = sinceTotal;
