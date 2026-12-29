@@ -448,7 +448,7 @@
     $("[data-gh-link]", gh).href = "https://github.com/" + P.githubUser;
     fetch("/api/github?user=" + encodeURIComponent(P.githubUser)).then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then((data) => {
       if (!data || !Array.isArray(data.days) || !data.days.length) return;
-      // Show activity from P.githubSince (e.g. July 2026) until the window reaches a full year,
+      // Show activity from P.githubSince (e.g. October 2026) until the window reaches a full year,
       // then it rolls as a normal past-12-months window. Updates itself as GitHub's data grows.
       const since = P.githubSince || "";
       const days = since ? data.days.filter((d) => d.date >= since) : data.days;
@@ -478,11 +478,11 @@
       $("[data-gh-total]", gh).innerHTML = `<b>${Number(total).toLocaleString()}</b> contribution${total === 1 ? "" : "s"} ${period}`;
       gh.hidden = false;
       const sc = $("[data-gh-scroll]", gh);
-      // size the squares to fill the card: bigger when fewer weeks are shown (e.g. since July),
+      // size the squares to fill the card: bigger when fewer weeks are shown (e.g. since October),
       // smaller on phones so the whole range fits; below 8px it scrolls instead, newest weeks first
       const weeks = Math.ceil(cells.length / 7);
       const fit = () => {
-        const size = Math.floor((sc.clientWidth + 3) / weeks) - 3;
+        const size = Math.floor(sc.clientWidth / weeks) - 3; // month labels take cell + 3px per week, so they fit too
         gh.style.setProperty("--gh-cell", Math.max(8, Math.min(22, size)) + "px");
         sc.scrollLeft = sc.scrollWidth;
       };

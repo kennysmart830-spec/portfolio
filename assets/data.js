@@ -38,7 +38,7 @@ window.SITE = {
       email: "mailto:kennysmart830@gmail.com",
     },
     githubUser: "kennysmart830-spec",
-    githubSince: "2026-07-01", // activity chart starts here and grows until it covers a full year
+    githubSince: "2026-10-01", // activity chart starts here and grows until it covers a full year
   },
 
   /* brand: each project's real look, read from its own repo (globals.css, fonts, logo).

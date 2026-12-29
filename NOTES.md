@@ -4,6 +4,19 @@ Newest session at the top. Update this file at the end of every task or when tol
 
 ---
 
+## 2026-12-29 — branch `main-mwkcyn` (Claude Code, cloud) · GitHub chart from October 2026
+
+- `assets/data.js`: `githubSince` "2026-07-01" → "2026-10-01". The heading and total now read "GitHub activity · since October 2026" and "N contributions since October 2026". The chart still switches to a rolling past year by itself once GitHub's data covers a full year.
+- `script.js`: the two "July" comments say October.
+- `script.js` fit: the square size is now `floor(width / weeks) - 3`. Before it was `floor((width + 3) / weeks) - 3`, which made the month-label row 3 px wider than the box, so the chart could slide sideways at 360 px. This was already the case on main.
+- Checked with the live /api/github data from 29 Dec:
+  - 80 contributions, all from 1 Oct onward; the shown total matches the sum
+  - 4 hidden cells before Thu 1 Oct, and "Oct" over the first column; months Oct Nov Dec
+  - squares 17 px at 360 px, 19 px at 390 px, 22 px (the cap) on desktop, light and dark
+  - no sideways scroll, no errors
+- npm test 16/16. Nothing else on the site changed: no /insights, tracker or api/ changes.
+- Also carries the 2026-12-23 note that analytics went live, which never reached main.
+
 ## 2026-12-23 — analytics live (pull request #7 → main 9420e4b)
 
 - Duet reviewed round 1 as clean, squash-merged pull request #7 into main (9420e4b) and deployed production itself (dpl_6tHHBz3WNJsQ1FXe7gm2mXykTP4S, oghenekeno.vercel.app). Nothing left to deploy.
