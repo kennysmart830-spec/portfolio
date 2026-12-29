@@ -446,24 +446,31 @@
   const gh = $("[data-gh]");
   if (gh && P.githubUser) {
     $("[data-gh-link]", gh).href = "https://github.com/" + P.githubUser;
-    fetch("/api/github?user=" + encodeURIComponent(P.githubUser)).then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then((data) => {
+    const since = P.githubSince || "";
+    fetch("/api/github?user=" + encodeURIComponent(P.githubUser) + (since ? "&since=" + encodeURIComponent(since) : "")).then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then((data) => {
       if (!data || !Array.isArray(data.days) || !data.days.length) return;
-      // Show activity from P.githubSince (e.g. July 2026) until the window reaches a full year,
-      // then it rolls as a normal past-12-months window. Updates itself as GitHub's data grows.
-      const since = P.githubSince || "";
+      // Grid: activity from P.githubSince (e.g. October 2026), growing until it covers a full year,
+      // then the latest 12 months, rolling forward as GitHub's data grows.
+      // Count: always every contribution since P.githubSince (the server adds up each year), and the
+      // heading always says "since October 2026", even years later.
       const days = since ? data.days.filter((d) => d.date >= since) : data.days;
       if (!days.length) return;
       const growing = !!since && days.length < data.days.length;
-      const total = days.reduce((a, d) => a + (d.count || 0), 0);
-      const period = growing ? "since " + new Date(since + "T00:00:00Z").toLocaleString("en", { month: "long", year: "numeric", timeZone: "UTC" }) : "in the past year";
+      const sinceLabel = since ? "since " + new Date(since + "T00:00:00Z").toLocaleString("en", { month: "long", year: "numeric", timeZone: "UTC" }) : "in the past year";
+      // If the server couldn't read every year, fall back to the grid's sum only while the grid still
+      // covers every day since the start; otherwise show no number rather than a wrong one.
+      let total = null;
+      if (!since) total = data.total;
+      else if (Number.isFinite(data.sinceTotal)) total = data.sinceTotal;
+      else if (growing) total = days.reduce((a, d) => a + (d.count || 0), 0);
       const lbl = $("[data-gh-label]", gh);
-      if (lbl) lbl.textContent = "GitHub activity · " + (growing ? period : "past year");
+      if (lbl) lbl.textContent = "GitHub activity · " + (since ? sinceLabel : "past year");
       // pad the first week so rows line up with weekdays (Sunday first, like GitHub)
       const first = new Date(days[0].date + "T00:00:00Z").getUTCDay();
       const cells = Array(first).fill('<i style="visibility:hidden"></i>');
       days.forEach((d) => cells.push(`<i data-l="${d.level}" title="${d.count} contribution${d.count === 1 ? "" : "s"} on ${esc(d.date)}"></i>`));
       $("[data-gh-grid]", gh).innerHTML = cells.join("");
-      $("[data-gh-grid]", gh).setAttribute("aria-label", `${total} contributions ${period}`);
+      $("[data-gh-grid]", gh).setAttribute("aria-label", total == null ? `GitHub contributions ${sinceLabel}` : `${total} contribution${total === 1 ? "" : "s"} ${sinceLabel}`);
       // month labels above the first week of each month
       const months = [];
       let last = -1;
@@ -475,14 +482,16 @@
         last = m;
       }
       $("[data-gh-months]", gh).innerHTML = months.join("");
-      $("[data-gh-total]", gh).innerHTML = `<b>${Number(total).toLocaleString()}</b> contribution${total === 1 ? "" : "s"} ${period}`;
+      const totalEl = $("[data-gh-total]", gh);
+      if (total == null) totalEl.hidden = true;
+      else totalEl.innerHTML = `<b>${Number(total).toLocaleString()}</b> contribution${total === 1 ? "" : "s"} ${sinceLabel}`;
       gh.hidden = false;
       const sc = $("[data-gh-scroll]", gh);
-      // size the squares to fill the card: bigger when fewer weeks are shown (e.g. since July),
+      // size the squares to fill the card: bigger when fewer weeks are shown (e.g. since October),
       // smaller on phones so the whole range fits; below 8px it scrolls instead, newest weeks first
       const weeks = Math.ceil(cells.length / 7);
       const fit = () => {
-        const size = Math.floor((sc.clientWidth + 3) / weeks) - 3;
+        const size = Math.floor(sc.clientWidth / weeks) - 3; // month labels take cell + 3px per week, so they fit too
         gh.style.setProperty("--gh-cell", Math.max(8, Math.min(22, size)) + "px");
         sc.scrollLeft = sc.scrollWidth;
       };
